@@ -32,7 +32,7 @@ jobs:
           sudo install -m 755 cook /usr/local/bin/cook
 
       - name: Build recipe website
-        run: cook build web --repo-url "https://github.com/${{ github.repository }}"
+        run: cook build web --base-url /recipes/ --repo-url "https://github.com/${{ github.repository }}"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
