@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turkey Burgers - Cook</title>
+    <link rel="icon" type="image/x-icon" href="../../static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/apple-touch-icon.png">
+    <link rel="manifest" href="../../static/site.webmanifest">
+    
+    <link href="../../static/css/output.css" rel="stylesheet">
+    <script>
+        // Check for saved theme preference, or check for prefers-color-scheme, or default to light
+        const theme = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        // False for a guest, or a role below shopper, on a server that requires signing in.
+        window.__CAN_EDIT_LISTS__ = true;
+        // `--recipes-only` and nobody signed in: no shopping list or pantry.
+        window.__RECIPES_ONLY__ = false;
+    </script>
+    
+    <style>
+        .viewport {
+            width: 100%;
+            max-width: 72rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search result keyboard selection. --surface-sunk alone is barely
+           visible against --surface in dark mode, so the accent bar carries
+           the signal. */
+        #search-results a.search-selected {
+            background: var(--accent-soft);
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        @media print {
+            /* Token values are reset to light in input.css; this resets the
+               browser's own defaults so unstyled text is dark too. */
+            html.dark, html {
+                color-scheme: light !important;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .viewport {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide navigation and non-essential elements */
+            nav, #search-container, #search-input, #search-results, .print\:hidden, .breadcrumb {
+                display: none !important;
+            }
+
+            /* Hide all navigation links */
+            a[href="../../"] {
+                display: none !important;
+            }
+
+            /* Recipe layout for print: one column */
+            .grid {
+                display: block !important;
+            }
+
+            .md\:col-span-1, .md\:col-span-2 {
+                page-break-inside: avoid;
+                width: 100% !important;
+            }
+
+            /* Square corners on paper */
+            .card, .step-box, .ingredient-row, .recipe-note, .rounded-xl {
+                border-radius: 0 !important;
+            }
+
+            /* Step numbers */
+            .step-number {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Images */
+            img {
+                max-height: 300px !important;
+                max-width: 100% !important;
+                height: auto !important;
+                object-fit: contain !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            /* Recipe sections on same page if possible */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ol, ul {
+                page-break-inside: avoid;
+            }
+
+            /* Compact spacing */
+            .mb-8, .mb-6, .mb-4 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .p-6 {
+                padding: 0.5rem !important;
+            }
+
+            /* Recipe header */
+            h1 {
+                color: #000 !important;
+                font-size: 1.5rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Shopping list print styles */
+            .lg\:w-2\/5, .xl\:w-1\/3 {
+                display: none !important;
+            }
+
+            #shopping-list-results {
+                font-size: 11pt !important;
+                line-height: 1.2 !important;
+            }
+
+            #shopping-list-results input[type="checkbox"] {
+                display: none !important;
+            }
+
+            #shopping-list-results li .flex-1 {
+                width: auto !important;
+                flex: 1 1 0% !important;
+            }
+
+            #shopping-list-results label {
+                cursor: default !important;
+            }
+
+            #shopping-list-results h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #shopping-list-results .space-y-2 > * + *,
+            #shopping-list-results ul > * + * {
+                margin-top: 0 !important;
+            }
+
+            #shopping-list-results li {
+                padding: 0 !important;
+                line-height: 1.3 !important;
+                border-bottom: 1px dotted #ccc;
+            }
+
+            #shopping-list-results .card {
+                margin-bottom: 0.15rem !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            /* Menu print styles */
+            #menu-content {
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+            }
+
+            #menu-content h1 {
+                font-size: 14pt !important;
+                margin-bottom: 0.25rem !important;
+                color: #000 !important;
+            }
+
+            #menu-content .space-y-6 > * + * {
+                margin-top: 0.3rem !important;
+            }
+
+            #menu-content .menu-section {
+                border: 1px solid #ccc !important;
+                border-radius: 0 !important;
+                page-break-inside: avoid;
+            }
+
+            #menu-content .menu-section-header {
+                background: #eee !important;
+                color: #000 !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-header h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+            }
+
+            #menu-content .menu-section-body {
+                padding: 0.25rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-body .space-y-2 > * + *,
+            #menu-content .menu-section-body > * + * {
+                margin-top: 0.05rem !important;
+            }
+
+            #menu-content .menu-section-body h3 {
+                font-size: 10pt !important;
+                margin-top: 0.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            #menu-content .menu-section-body .pl-6 {
+                padding-left: 1rem !important;
+            }
+
+            /* Preserve word spacing in flex lines */
+            #menu-content .menu-section-body .flex {
+                gap: 0.25em !important;
+            }
+
+            #menu-content .ingredient-badge {
+                font-weight: bold !important;
+                color: #000 !important;
+            }
+
+            #menu-content a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-text">
+    <div class="viewport">
+        <nav class="nav-card relative">
+            <div class="px-3 lg:px-6 py-4 relative">
+                <div class="flex items-center justify-between flex-wrap gap-y-3">
+                    <a href="../../index.html" class="order-1 hidden md:flex items-center space-x-2">
+                        <img src="../../static/android-chrome-192x192.png" alt="Cook" class="brand-mark h-8 w-8 rounded-md" width="32" height="32">
+                    </a>
+
+                    <div class="relative z-50 order-2 flex-1 min-w-0 mr-2 md:ml-2 md:mr-4" id="search-container">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <input type="text"
+                               id="search-input"
+                               
+                               placeholder="Search recipes..."
+                               aria-label="Search recipes"
+                               class="search-input">
+                        
+                        <div id="search-results"
+                             class="absolute top-full mt-2 w-full card shadow-[var(--shadow-overlay)] hidden max-h-96 overflow-y-auto"
+                             style="z-index: 9999;">
+                        </div>
+                    </div>
+
+                    <div class="order-3 flex items-center gap-1 lg:gap-2">
+                        
+                        <div class="hidden md:flex items-center gap-1 mr-2 lg:mr-4">
+                            <a href="../../index.html"
+                               class="nav-pill active">
+                                Recipes
+                            </a>
+                            
+                            
+                        </div>
+                        
+                        <!-- Inline buttons on md+ screens -->
+                        
+                        <button onclick="showShortcutsHelp()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="toggleTheme()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Toggle theme">
+                            <svg class="hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <svg class="block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Overflow menu for small screens -->
+                        <div class="relative md:hidden ml-auto" id="more-menu-container">
+                            <button onclick="document.getElementById('more-dropdown').classList.toggle('hidden')" class="icon-btn" aria-label="More options">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                </svg>
+                            </button>
+                            <div id="more-dropdown" class="hidden absolute right-0 mt-2 w-56 card shadow-[var(--shadow-overlay)] z-50 py-1">
+                                
+                                <a href="../../index.html" class="menu-item active">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 3.5h12a2 2 0 0 1 2 2V21H7a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 18a3 3 0 0 1 3-3h12M9 8h5M9 11h5"/>
+                                    </svg>
+                                    <span>Recipes</span>
+                                </a>
+                                
+                                
+                                <div class="border-t border-line my-1"></div>
+                                
+                                
+                                
+                                <button onclick="showShortcutsHelp(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Keyboard Shortcuts</span>
+                                </button>
+                                <button onclick="toggleTheme(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                                    <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                                    <span>Toggle Theme</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","cookTime":"PT10M","description":"The best Turkey Burger recipe is juicy, flavorful, and can rival any beef burger! It can be cooked on the grill, stove, or in the oven and is ready in just 20 minutes!","image":"https://tastesbetterfromscratch.com/wp-content/uploads/2020/07/Turkey-Burgers-1.jpg","keywords":"Best turkey burger recipe, Grilled turkey burger recipe, Ground turkey burger recipe, Healthy turkey burger recipe, Homemade turkey burger, How to make a turkey burger, Juicy turkey burger recipe, Simple turkey burger recipe, turkey burger, turkey burger recipe","name":"Turkey Burgers","prepTime":"PT10M","recipeCategory":"Main Course","recipeCuisine":"American","recipeIngredient":["? BBQ sauce","1 tablespoon Dijon mustard","1 teaspoon Worcestershire sauce","avocado","? bacon","1/3 cup bread crumbs","1 egg","½ teaspoon freshly ground pepper","1/2 teaspoon garlic powder","1 pound ground turkey","4 hamburger buns","? jalapeños","1 1/2 tablespoons ketchup","lettuce","? mayonnaise","onion","1/2 teaspoon onion powder","pickles","¾ teaspoon salt","? sauteed mushrooms","tomato"],"recipeInstructions":[{"@type":"HowToStep","text":"Mix together ground turkey, garlic powder, onion powder, ketchup, Dijon mustard, Worcestershire sauce, salt, freshly ground pepper, bread crumbs, egg in a mixing bowl, just until combined."},{"@type":"HowToStep","text":"Shape into 4 turkey burger patties about ½ inch thick. They will be really wet. Use your thumb to make a depression in the center of each patty and place on a plate lined with parchment."},{"@type":"HowToStep","text":"Freeze patties for 20 minutes to help them hold their shape on the grill."},{"@type":"HowToStep","text":"Clean grill grates and grease well with oil. Heat to medium-high. Add turkey burgers and grill for a few minutes on each side, until 160 degrees F."},{"@type":"HowToStep","text":"Heat canola oil in a nonstick griddle or large nonstick frying pan over medium-high heat. Once hot, cook the patties for 4 - 5 minutes on each side."},{"@type":"HowToStep","text":"Bake at 375 F for 25 - 30 minutes. Then sear on a hot pan for 2 minutes on each side."},{"@type":"HowToStep","text":"Serve on hamburger buns with the condiments: ketchup, Dijon mustard, mayonnaise, BBQ sauce and toppings: lettuce, tomato, onion, pickles, avocado, bacon, sauteed mushrooms, jalapeños."}],"recipeYield":"4"}</script>
+<div>
+    <nav class="mb-4 breadcrumb print:hidden">
+        <ol class="flex items-center space-x-2 text-sm text-muted">
+            <li><a href="../../index.html" class="hover:text-text">Recipes</a></li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <a href="../../directory/Dinner.html" class="hover:text-text">Dinner</a>
+                
+            </li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <span class="text-text">Turkey Burgers</span>
+                
+            </li>
+            
+        </ol>
+    </nav>
+
+    <div class="mb-8">
+        <!-- Recipe image if available -->
+        
+        <div class="mb-6 max-w-4xl mx-auto flex justify-center">
+            <img src="https://tastesbetterfromscratch.com/wp-content/uploads/2020/07/Turkey-Burgers-1.jpg" alt="Turkey Burgers" class="rounded-xl shadow-[var(--shadow-card)] max-w-full h-auto max-h-[500px]">
+        </div>
+        
+
+        <!-- Title bar with scale and shopping list button -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 print:flex-row print:items-center">
+            <h1 class="text-display font-bold text-text print:text-2xl">
+                Turkey Burgers
+            </h1>
+            
+            <div class="flex flex-wrap items-center gap-2 lg:gap-3 print:hidden">
+                
+                <button id="start-cooking-btn" onclick="startCookingMode()" class="btn btn-primary" title="Start Cooking">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="hidden lg:inline">Cook</span>
+                </button>
+                
+                <a href="../../recipe/Dinner/Turkey Burgers.cook" download class="btn" title="Download .cook source">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                    <span class="hidden lg:inline">.cook</span>
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Recipe info section -->
+        <div class="space-y-4">
+            <!-- Tags row -->
+            
+            <div class="flex flex-wrap gap-2">
+                
+                <a href="../../tag/best%20turkey%20burger%20recipe.html" class="tag tag-link">#Best turkey burger recipe</a>
+                
+                <a href="../../tag/grilled%20turkey%20burger%20recipe.html" class="tag tag-link">#Grilled turkey burger recipe</a>
+                
+                <a href="../../tag/ground%20turkey%20burger%20recipe.html" class="tag tag-link">#Ground turkey burger recipe</a>
+                
+                <a href="../../tag/healthy%20turkey%20burger%20recipe.html" class="tag tag-link">#Healthy turkey burger recipe</a>
+                
+                <a href="../../tag/homemade%20turkey%20burger.html" class="tag tag-link">#Homemade turkey burger</a>
+                
+                <a href="../../tag/how%20to%20make%20a%20turkey%20burger.html" class="tag tag-link">#How to make a turkey burger</a>
+                
+                <a href="../../tag/juicy%20turkey%20burger%20recipe.html" class="tag tag-link">#Juicy turkey burger recipe</a>
+                
+                <a href="../../tag/simple%20turkey%20burger%20recipe.html" class="tag tag-link">#Simple turkey burger recipe</a>
+                
+                <a href="../../tag/turkey%20burger.html" class="tag tag-link">#turkey burger</a>
+                
+                <a href="../../tag/turkey%20burger%20recipe.html" class="tag tag-link">#turkey burger recipe</a>
+                
+            </div>
+            
+
+            
+
+            <!-- Description if present -->
+            
+            <div class="recipe-note">
+                <p class="m-0">The best Turkey Burger recipe is juicy, flavorful, and can rival any beef burger! It can be cooked on the grill, stove, or in the oven and is ready in just 20 minutes!</p>
+            </div>
+            
+
+            <!-- Metadata row -->
+            <div id="metadata-container" class="flex flex-wrap gap-3">
+                
+                <span class="metadata-pill metadata-servings">👥 4 servings</span>
+                
+                
+                
+                
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-course">🍽️ Main Course</span>
+                
+
+                
+                <span class="metadata-pill metadata-prep">⏱️ Prep Time: 10 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cook">🔥 Cook Time: 10 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cuisine">🌍 American</span>
+                
+
+                
+                
+
+                
+                
+
+                
+<span class="metadata-pill metadata-source">📖 <a href="https://tastesbetterfromscratch.com/turkey-burgers/#wprm-recipe-container-29537" class="text-info hover:underline ml-1" target="_blank" rel="noopener noreferrer">tastesbetterfromscratch.com</a></span>
+
+
+                <!-- Custom metadata -->
+                
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div id="recipe-body" class="grid md:grid-cols-3 gap-8 mb-8">
+        <div class="md:col-span-1">
+            <div class="card p-6">
+                <h2 class="text-title font-bold mb-4 text-accent-text">🥘 Ingredients</h2>
+                
+                <!-- Display ingredients grouped by section -->
+                
+                
+                
+                
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">Dijon mustard</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tablespoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">Worcestershire sauce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">bread crumbs</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/3 cup
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">egg</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">freshly ground pepper</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ½ teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">garlic powder</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/2 teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">ground turkey</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 pound
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">ketchup</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 1/2 tablespoons
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">onion powder</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/2 teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ¾ teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Oven Method</h3>
+                
+                <ul class="ingredient-list space-y-3 ">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">BBQ sauce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ?
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">Dijon mustard</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">avocado</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">bacon</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ?
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">hamburger buns</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            4
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">jalapeños</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ?
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">ketchup</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">lettuce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">mayonnaise</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ?
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">onion</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">pickles</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">sauteed mushrooms</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ?
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">tomato</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+
+                
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="card p-6" data-recipe-path="Dinner/Turkey Burgers">
+                
+                
+                
+                <ol class="step-list space-y-4 ">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Mix together 
+                                        <span class="ingredient-badge">ground turkey</span>
+                                        , 
+                                        <span class="ingredient-badge">garlic powder</span>
+                                        , 
+                                        <span class="ingredient-badge">onion powder</span>
+                                        , 
+                                        <span class="ingredient-badge">ketchup</span>
+                                        , 
+                                        <span class="ingredient-badge">Dijon mustard</span>
+                                        , 
+                                        <span class="ingredient-badge">Worcestershire sauce</span>
+                                        , 
+                                        <span class="ingredient-badge">salt</span>
+                                        , 
+                                        <span class="ingredient-badge">freshly ground pepper</span>
+                                        , 
+                                        <span class="ingredient-badge">bread crumbs</span>
+                                        , 
+                                        <span class="ingredient-badge">egg</span>
+                                         in a mixing bowl, just until combined.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            ground turkey: 1 pound,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            garlic powder: 1/2 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            onion powder: 1/2 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            ketchup: 1 1/2 tablespoons,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            Dijon mustard: 1 tablespoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            Worcestershire sauce: 1 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt: ¾ teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            freshly ground pepper: ½ teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            bread crumbs: 1/3 cup,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            egg: 1
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Shape into 4 turkey burger patties about ½ inch thick. They will be really wet. Use your thumb to make a depression in the center of each patty and place on a plate lined with parchment.
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">3</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Freeze patties for 
+                                        <span class="timer-badge" data-timer data-timer-key="0-3-1" data-seconds="1200" data-display="20 minutes" data-section="" data-step="3" role="button" tabindex="0">⏱️ 20 minutes</span>
+                                         to help them hold their shape on the grill.
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Grill Method</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Clean grill grates and grease well with oil. Heat to medium-high. Add turkey burgers and grill for a few minutes on each side, until 160 degrees F.
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Skillet Method</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Heat canola oil in a nonstick griddle or large nonstick frying pan over medium-high heat. Once hot, cook the patties for 
+                                        <span class="timer-badge">⏱️ 4 - 5 minutes</span>
+                                         on each side.
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Oven Method</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Bake at 375 F for 
+                                        <span class="timer-badge">⏱️ 25 - 30 minutes</span>
+                                        . Then sear on a hot pan for 
+                                        <span class="timer-badge" data-timer data-timer-key="3-1-3" data-seconds="120" data-display="2 minutes" data-section="Oven Method" data-step="1" role="button" tabindex="0">⏱️ 2 minutes</span>
+                                         on each side.
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Serve on 
+                                        <span class="ingredient-badge">hamburger buns</span>
+                                         with the condiments: 
+                                        <span class="ingredient-badge">ketchup</span>
+                                        , 
+                                        <span class="ingredient-badge">Dijon mustard</span>
+                                        , 
+                                        <span class="ingredient-badge">mayonnaise</span>
+                                        , 
+                                        <span class="ingredient-badge">BBQ sauce</span>
+                                         and toppings: 
+                                        <span class="ingredient-badge">lettuce</span>
+                                        , 
+                                        <span class="ingredient-badge">tomato</span>
+                                        , 
+                                        <span class="ingredient-badge">onion</span>
+                                        , 
+                                        <span class="ingredient-badge">pickles</span>
+                                        , 
+                                        <span class="ingredient-badge">avocado</span>
+                                        , 
+                                        <span class="ingredient-badge">bacon</span>
+                                        , 
+                                        <span class="ingredient-badge">sauteed mushrooms</span>
+                                        , 
+                                        <span class="ingredient-badge">jalapeños</span>
+                                        .
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            hamburger buns: 4,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            ketchup,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            Dijon mustard,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            mayonnaise: ?,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            BBQ sauce: ?,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            lettuce,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            tomato,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            onion,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            pickles,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            avocado,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            bacon: ?,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            sauteed mushrooms: ?,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            jalapeños: ?
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="cooking-mode-data" type="application/json">
+{"image":"https://tastesbetterfromscratch.com/wp-content/uploads/2020/07/Turkey-Burgers-1.jpg","name":"Turkey Burgers","noteLabel":"Note","optionalLabel":"(optional)","scale":1.0,"sections":[{"ingredients":[{"name":"egg","note":null,"optional":false,"quantity":"1","unit":null},{"name":"salt","note":null,"optional":false,"quantity":"¾","unit":"teaspoon"},{"name":"Dijon mustard","note":null,"optional":false,"quantity":"1","unit":"tablespoon"},{"name":"Worcestershire sauce","note":null,"optional":false,"quantity":"1","unit":"teaspoon"},{"name":"bread crumbs","note":null,"optional":false,"quantity":"1/3","unit":"cup"},{"name":"freshly ground pepper","note":null,"optional":false,"quantity":"½","unit":"teaspoon"},{"name":"garlic powder","note":null,"optional":false,"quantity":"1/2","unit":"teaspoon"},{"name":"ground turkey","note":null,"optional":false,"quantity":"1","unit":"pound"},{"name":"ketchup","note":null,"optional":false,"quantity":"1 1/2","unit":"tablespoons"},{"name":"onion powder","note":null,"optional":false,"quantity":"1/2","unit":"teaspoon"}],"items":[{"globalNumber":1,"image":null,"ingredients":[{"name":"ground turkey","note":null,"quantity":"1","unit":"pound"},{"name":"garlic powder","note":null,"quantity":"1/2","unit":"teaspoon"},{"name":"onion powder","note":null,"quantity":"1/2","unit":"teaspoon"},{"name":"ketchup","note":null,"quantity":"1 1/2","unit":"tablespoons"},{"name":"Dijon mustard","note":null,"quantity":"1","unit":"tablespoon"},{"name":"Worcestershire sauce","note":null,"quantity":"1","unit":"teaspoon"},{"name":"salt","note":null,"quantity":"¾","unit":"teaspoon"},{"name":"freshly ground pepper","note":null,"quantity":"½","unit":"teaspoon"},{"name":"bread crumbs","note":null,"quantity":"1/3","unit":"cup"},{"name":"egg","note":null,"quantity":"1","unit":null}],"number":1,"type":"step"},{"globalNumber":2,"image":null,"ingredients":[],"number":2,"type":"step"},{"globalNumber":3,"image":null,"ingredients":[],"number":3,"type":"step"}],"name":null,"stepOffset":0},{"ingredients":[],"items":[{"globalNumber":4,"image":null,"ingredients":[],"number":1,"type":"step"}],"name":"Grill Method","stepOffset":3},{"ingredients":[],"items":[{"globalNumber":5,"image":null,"ingredients":[],"number":1,"type":"step"}],"name":"Skillet Method","stepOffset":4},{"ingredients":[{"name":"avocado","note":null,"optional":false,"quantity":null,"unit":null},{"name":"BBQ sauce","note":null,"optional":false,"quantity":"?","unit":null},{"name":"Dijon mustard","note":null,"optional":false,"quantity":null,"unit":null},{"name":"bacon","note":null,"optional":false,"quantity":"?","unit":null},{"name":"hamburger buns","note":null,"optional":false,"quantity":"4","unit":null},{"name":"jalapeños","note":null,"optional":false,"quantity":"?","unit":null},{"name":"ketchup","note":null,"optional":false,"quantity":null,"unit":null},{"name":"lettuce","note":null,"optional":false,"quantity":null,"unit":null},{"name":"mayonnaise","note":null,"optional":false,"quantity":"?","unit":null},{"name":"onion","note":null,"optional":false,"quantity":null,"unit":null},{"name":"pickles","note":null,"optional":false,"quantity":null,"unit":null},{"name":"sauteed mushrooms","note":null,"optional":false,"quantity":"?","unit":null},{"name":"tomato","note":null,"optional":false,"quantity":null,"unit":null}],"items":[{"globalNumber":6,"image":null,"ingredients":[],"number":1,"type":"step"},{"globalNumber":7,"image":null,"ingredients":[{"name":"hamburger buns","note":null,"quantity":"4","unit":null},{"name":"ketchup","note":null,"quantity":null,"unit":null},{"name":"Dijon mustard","note":null,"quantity":null,"unit":null},{"name":"mayonnaise","note":null,"quantity":"?","unit":null},{"name":"BBQ sauce","note":null,"quantity":"?","unit":null},{"name":"lettuce","note":null,"quantity":null,"unit":null},{"name":"tomato","note":null,"quantity":null,"unit":null},{"name":"onion","note":null,"quantity":null,"unit":null},{"name":"pickles","note":null,"quantity":null,"unit":null},{"name":"avocado","note":null,"quantity":null,"unit":null},{"name":"bacon","note":null,"quantity":"?","unit":null},{"name":"sauteed mushrooms","note":null,"quantity":"?","unit":null},{"name":"jalapeños","note":null,"quantity":"?","unit":null}],"number":2,"type":"step"}],"name":"Oven Method","stepOffset":5}]}
+</script>
+
+
+
+        </main>
+
+        
+
+        
+        <footer class="mt-12 mb-6 text-center text-sm text-faint print:hidden">
+            Built with
+            <a href="https://cooklang.org/cli/" class="text-accent-text hover:underline" target="_blank" rel="noopener">CookCLI</a>
+            
+            &middot;
+            <a href="https://github.com/robwhitlock666/recipes" class="text-accent-text hover:underline" target="_blank" rel="noopener">View source</a>
+            
+        </footer>
+        
+    </div>
+
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+
+    
+    <script>window.__PREFIX__ = "../..";</script>
+    <script src="../../static/js/search.js"></script>
+    
+
+    <!-- URL prefix for JavaScript -->
+    <script>
+        window.__PREFIX__ = "../..";
+        window.__STATIC_MODE__ = true;
+        window.__STRINGS__ = { close: "Close" };
+        // Bring the visitor back to this page after signing in.
+        document.querySelectorAll('[data-login-link]').forEach((link) => {
+            const prefix = window.__PREFIX__;
+            const path = location.pathname.startsWith(prefix)
+                ? location.pathname.slice(prefix.length)
+                : location.pathname;
+            if (path === '/login') return;
+            link.href = `${prefix}/login?next=${encodeURIComponent((path || '/') + location.search)}`;
+        });
+    </script>
+
+    <!-- Keyboard shortcuts -->
+    <script src="../../static/js/keyboard-shortcuts.js"></script>
+    <!-- Expose showShortcutsHelp globally for the help button -->
+    <script>
+        // showShortcutsHelp is defined in keyboard-shortcuts.js
+        // This ensures it's available for the onclick handler
+        if (typeof showShortcutsHelp === 'undefined') {
+            window.showShortcutsHelp = function() {
+                console.warn('Keyboard shortcuts not loaded');
+            };
+        }
+    </script>
+
+    
+<link rel="stylesheet" href="../../static/css/cooking-mode.css">
+<script src="../../static/js/cooking-mode.js"></script>
+<script src="../../static/js/timers.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slow Cooker Lentil Soup With Sausage and Greens - Cook</title>
+    <link rel="icon" type="image/x-icon" href="../../static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/apple-touch-icon.png">
+    <link rel="manifest" href="../../static/site.webmanifest">
+    
+    <link href="../../static/css/output.css" rel="stylesheet">
+    <script>
+        // Check for saved theme preference, or check for prefers-color-scheme, or default to light
+        const theme = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        // False for a guest, or a role below shopper, on a server that requires signing in.
+        window.__CAN_EDIT_LISTS__ = true;
+        // `--recipes-only` and nobody signed in: no shopping list or pantry.
+        window.__RECIPES_ONLY__ = false;
+    </script>
+    
+    <style>
+        .viewport {
+            width: 100%;
+            max-width: 72rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search result keyboard selection. --surface-sunk alone is barely
+           visible against --surface in dark mode, so the accent bar carries
+           the signal. */
+        #search-results a.search-selected {
+            background: var(--accent-soft);
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        @media print {
+            /* Token values are reset to light in input.css; this resets the
+               browser's own defaults so unstyled text is dark too. */
+            html.dark, html {
+                color-scheme: light !important;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .viewport {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide navigation and non-essential elements */
+            nav, #search-container, #search-input, #search-results, .print\:hidden, .breadcrumb {
+                display: none !important;
+            }
+
+            /* Hide all navigation links */
+            a[href="../../"] {
+                display: none !important;
+            }
+
+            /* Recipe layout for print: one column */
+            .grid {
+                display: block !important;
+            }
+
+            .md\:col-span-1, .md\:col-span-2 {
+                page-break-inside: avoid;
+                width: 100% !important;
+            }
+
+            /* Square corners on paper */
+            .card, .step-box, .ingredient-row, .recipe-note, .rounded-xl {
+                border-radius: 0 !important;
+            }
+
+            /* Step numbers */
+            .step-number {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Images */
+            img {
+                max-height: 300px !important;
+                max-width: 100% !important;
+                height: auto !important;
+                object-fit: contain !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            /* Recipe sections on same page if possible */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ol, ul {
+                page-break-inside: avoid;
+            }
+
+            /* Compact spacing */
+            .mb-8, .mb-6, .mb-4 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .p-6 {
+                padding: 0.5rem !important;
+            }
+
+            /* Recipe header */
+            h1 {
+                color: #000 !important;
+                font-size: 1.5rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Shopping list print styles */
+            .lg\:w-2\/5, .xl\:w-1\/3 {
+                display: none !important;
+            }
+
+            #shopping-list-results {
+                font-size: 11pt !important;
+                line-height: 1.2 !important;
+            }
+
+            #shopping-list-results input[type="checkbox"] {
+                display: none !important;
+            }
+
+            #shopping-list-results li .flex-1 {
+                width: auto !important;
+                flex: 1 1 0% !important;
+            }
+
+            #shopping-list-results label {
+                cursor: default !important;
+            }
+
+            #shopping-list-results h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #shopping-list-results .space-y-2 > * + *,
+            #shopping-list-results ul > * + * {
+                margin-top: 0 !important;
+            }
+
+            #shopping-list-results li {
+                padding: 0 !important;
+                line-height: 1.3 !important;
+                border-bottom: 1px dotted #ccc;
+            }
+
+            #shopping-list-results .card {
+                margin-bottom: 0.15rem !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            /* Menu print styles */
+            #menu-content {
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+            }
+
+            #menu-content h1 {
+                font-size: 14pt !important;
+                margin-bottom: 0.25rem !important;
+                color: #000 !important;
+            }
+
+            #menu-content .space-y-6 > * + * {
+                margin-top: 0.3rem !important;
+            }
+
+            #menu-content .menu-section {
+                border: 1px solid #ccc !important;
+                border-radius: 0 !important;
+                page-break-inside: avoid;
+            }
+
+            #menu-content .menu-section-header {
+                background: #eee !important;
+                color: #000 !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-header h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+            }
+
+            #menu-content .menu-section-body {
+                padding: 0.25rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-body .space-y-2 > * + *,
+            #menu-content .menu-section-body > * + * {
+                margin-top: 0.05rem !important;
+            }
+
+            #menu-content .menu-section-body h3 {
+                font-size: 10pt !important;
+                margin-top: 0.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            #menu-content .menu-section-body .pl-6 {
+                padding-left: 1rem !important;
+            }
+
+            /* Preserve word spacing in flex lines */
+            #menu-content .menu-section-body .flex {
+                gap: 0.25em !important;
+            }
+
+            #menu-content .ingredient-badge {
+                font-weight: bold !important;
+                color: #000 !important;
+            }
+
+            #menu-content a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-text">
+    <div class="viewport">
+        <nav class="nav-card relative">
+            <div class="px-3 lg:px-6 py-4 relative">
+                <div class="flex items-center justify-between flex-wrap gap-y-3">
+                    <a href="../../index.html" class="order-1 hidden md:flex items-center space-x-2">
+                        <img src="../../static/android-chrome-192x192.png" alt="Cook" class="brand-mark h-8 w-8 rounded-md" width="32" height="32">
+                    </a>
+
+                    <div class="relative z-50 order-2 flex-1 min-w-0 mr-2 md:ml-2 md:mr-4" id="search-container">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <input type="text"
+                               id="search-input"
+                               
+                               placeholder="Search recipes..."
+                               aria-label="Search recipes"
+                               class="search-input">
+                        
+                        <div id="search-results"
+                             class="absolute top-full mt-2 w-full card shadow-[var(--shadow-overlay)] hidden max-h-96 overflow-y-auto"
+                             style="z-index: 9999;">
+                        </div>
+                    </div>
+
+                    <div class="order-3 flex items-center gap-1 lg:gap-2">
+                        
+                        <div class="hidden md:flex items-center gap-1 mr-2 lg:mr-4">
+                            <a href="../../index.html"
+                               class="nav-pill active">
+                                Recipes
+                            </a>
+                            
+                            
+                        </div>
+                        
+                        <!-- Inline buttons on md+ screens -->
+                        
+                        <button onclick="showShortcutsHelp()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="toggleTheme()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Toggle theme">
+                            <svg class="hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <svg class="block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Overflow menu for small screens -->
+                        <div class="relative md:hidden ml-auto" id="more-menu-container">
+                            <button onclick="document.getElementById('more-dropdown').classList.toggle('hidden')" class="icon-btn" aria-label="More options">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                </svg>
+                            </button>
+                            <div id="more-dropdown" class="hidden absolute right-0 mt-2 w-56 card shadow-[var(--shadow-overlay)] z-50 py-1">
+                                
+                                <a href="../../index.html" class="menu-item active">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 3.5h12a2 2 0 0 1 2 2V21H7a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 18a3 3 0 0 1 3-3h12M9 8h5M9 11h5"/>
+                                    </svg>
+                                    <span>Recipes</span>
+                                </a>
+                                
+                                
+                                <div class="border-t border-line my-1"></div>
+                                
+                                
+                                
+                                <button onclick="showShortcutsHelp(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Keyboard Shortcuts</span>
+                                </button>
+                                <button onclick="toggleTheme(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                                    <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                                    <span>Toggle Theme</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","author":{"@type":"Person","name":"Sarah DiGregorio"},"description":"The seasonings in Italian sausage — fennel, red pepper, garlic — pair beautifully with lentils, and here, they make for a punchy take on lentil soup. The sausage's flavors are reinforced by adding more garlic and pepper to the soup itself, for pops of flavor. Pleasantly firm but creamy on the inside, Beluga lentils (also known as black lentils) are worth seeking out for this hearty soup because they hold their shape when cooked, adding a lovely texture. But you can absolutely use regular green or brown lentils instead. Just know that they will fall apart, making the soup smoother. This recipe freezes well and is better after it rests in the refrigerator, so make a big batch to eat for days.","image":"https://static01.nyt.com/images/2018/10/29/dining/sd-sausage-lentil/sd-sausage-lentil-videoSixteenByNineJumbo1600.jpg","keywords":"Fall, Freezer Friendly, Great Leftovers, Italian Sausage, Lentil, Make-Ahead, Slow Cooker, Spring, Thanksgiving, Winter","name":"Slow Cooker Lentil Soup With Sausage and Greens","recipeCategory":"Main Course, Soup","recipeIngredient":["1 pound Italian pork sausage","bay leaf","8 cups chicken stock","chopped fresh basil","2 cups dried lentils","¾ cup dry white wine","6 cloves garlic (chopped)","1 teaspoon garlic powder","grated Parmesan","5 ounces greens","ground black pepper","kosher salt","olive oil","1 onion (chopped)","1 teaspoon onion powder","2 oregano sprigs (leaves only)","generous pinch red-pepper flakes","1 tablespoon red-wine vinegar","1 teaspoon, 2 teaspoons salt","3 thyme sprigs","1 whole or chopped tomatoes (14-ounce can)"],"recipeInstructions":[{"@type":"HowToStep","text":"In a large, dry skillet over medium-high heat, cook Italian pork sausage (loose or removed from its casing), breaking it up with a spatula, until it is in small, coarse pieces and starts to brown and sizzle in its own fat, about 8 minutes. Using a slotted spoon, transfer the cooked sausage to a 5- to 8-quart slow cooker. There should be a thin layer of fat covering the bottom of the skillet. If there is much more than that, pour a bit of the fat off. If there is not enough fat to cover the bottom of the pan, add a drizzle of olive oil."},{"@type":"HowToStep","text":"Add onion to the skillet, season generously with kosher salt, and cook, stirring occasionally, until softened and translucent, about 5 minutes. Reduce heat to medium-low, add garlic and cook until softened and fragrant, about 2 minutes. Add onion powder, garlic powder, thyme sprigs, oregano sprigs, red-pepper flakes, and several generous grinds of ground black pepper. Stir to combine. Increase heat to medium-high, pour in dry white wine and stir well, scraping the bottom of the pot. Let the wine bubble until the pan is almost dry, about 3 minutes."},{"@type":"HowToStep","text":"Scrape the skillet mixture into the slow cooker with the sausage. Add bay leaf, dried lentils (preferably black beluga), and whole or chopped tomatoes. If using whole, crush the tomatoes into pieces using your hands as you add them with their juice. Pour in chicken stock. Season generously with ground black pepper and add salt if you are using low-sodium stock or salt if using homemade unsalted stock. Do not add salt now if you are using fully salted stock. Stir well to combine all ingredients. Cover and cook on low until the lentils are tender, about 360 minutes. (Taste the lentils to make sure they are firm but creamy on the inside; black lentils can vary in their cooking time depending on their age and the heat of your slow cooker.) The soup holds well on warm for 120 minutes."},{"@type":"HowToStep","text":"Switch the heat to high. Remove and discard the thyme sprigs. Stir in greens (such as baby spinach or kale, or 1 medium bunch greens, such as chard or kale, stemmed and chopped) and cook until wilted and tender, about 2 minutes for baby spinach, 10 minutes for kale. Stir in red-wine vinegar. Serve in bowls, topped with chopped fresh basil and grated Parmesan (for topping)."}],"recipeYield":"6 servings"}</script>
+<div>
+    <nav class="mb-4 breadcrumb print:hidden">
+        <ol class="flex items-center space-x-2 text-sm text-muted">
+            <li><a href="../../index.html" class="hover:text-text">Recipes</a></li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <a href="../../directory/Dinner.html" class="hover:text-text">Dinner</a>
+                
+            </li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <span class="text-text">Slow Cooker Lentil Soup With Sausage and Greens</span>
+                
+            </li>
+            
+        </ol>
+    </nav>
+
+    <div class="mb-8">
+        <!-- Recipe image if available -->
+        
+        <div class="mb-6 max-w-4xl mx-auto flex justify-center">
+            <img src="https://static01.nyt.com/images/2018/10/29/dining/sd-sausage-lentil/sd-sausage-lentil-videoSixteenByNineJumbo1600.jpg" alt="Slow Cooker Lentil Soup With Sausage and Greens" class="rounded-xl shadow-[var(--shadow-card)] max-w-full h-auto max-h-[500px]">
+        </div>
+        
+
+        <!-- Title bar with scale and shopping list button -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 print:flex-row print:items-center">
+            <h1 class="text-display font-bold text-text print:text-2xl">
+                Slow Cooker Lentil Soup With Sausage and Greens
+            </h1>
+            
+            <div class="flex flex-wrap items-center gap-2 lg:gap-3 print:hidden">
+                
+                <button id="start-cooking-btn" onclick="startCookingMode()" class="btn btn-primary" title="Start Cooking">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="hidden lg:inline">Cook</span>
+                </button>
+                
+                <a href="../../recipe/Dinner/Slow Cooker Lentil Soup With Sausage and Greens.cook" download class="btn" title="Download .cook source">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                    <span class="hidden lg:inline">.cook</span>
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Recipe info section -->
+        <div class="space-y-4">
+            <!-- Tags row -->
+            
+            <div class="flex flex-wrap gap-2">
+                
+                <a href="../../tag/fall.html" class="tag tag-link">#Fall</a>
+                
+                <a href="../../tag/freezer%20friendly.html" class="tag tag-link">#Freezer Friendly</a>
+                
+                <a href="../../tag/great%20leftovers.html" class="tag tag-link">#Great Leftovers</a>
+                
+                <a href="../../tag/italian%20sausage.html" class="tag tag-link">#Italian Sausage</a>
+                
+                <a href="../../tag/lentil.html" class="tag tag-link">#Lentil</a>
+                
+                <a href="../../tag/make-ahead.html" class="tag tag-link">#Make-Ahead</a>
+                
+                <a href="../../tag/slow%20cooker.html" class="tag tag-link">#Slow Cooker</a>
+                
+                <a href="../../tag/spring.html" class="tag tag-link">#Spring</a>
+                
+                <a href="../../tag/thanksgiving.html" class="tag tag-link">#Thanksgiving</a>
+                
+                <a href="../../tag/winter.html" class="tag tag-link">#Winter</a>
+                
+            </div>
+            
+
+            
+
+            <!-- Description if present -->
+            
+            <div class="recipe-note">
+                <p class="m-0">The seasonings in Italian sausage — fennel, red pepper, garlic — pair beautifully with lentils, and here, they make for a punchy take on lentil soup. The sausage&#x27;s flavors are reinforced by adding more garlic and pepper to the soup itself, for pops of flavor. Pleasantly firm but creamy on the inside, Beluga lentils (also known as black lentils) are worth seeking out for this hearty soup because they hold their shape when cooked, adding a lovely texture. But you can absolutely use regular green or brown lentils instead. Just know that they will fall apart, making the soup smoother. This recipe freezes well and is better after it rests in the refrigerator, so make a big batch to eat for days.</p>
+            </div>
+            
+
+            <!-- Metadata row -->
+            <div id="metadata-container" class="flex flex-wrap gap-3">
+                
+                <span class="metadata-pill metadata-servings">👥 6 servings servings</span>
+                
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-course">🍽️ Main Course, Soup</span>
+                
+
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-author">👤 Sarah DiGregorio</span>
+                
+
+                
+<span class="metadata-pill metadata-source">📖 <a href="https://cooking.nytimes.com/recipes/1019697-slow-cooker-lentil-soup-with-sausage-and-greens" class="text-info hover:underline ml-1" target="_blank" rel="noopener noreferrer">cooking.nytimes.com</a></span>
+
+
+                <!-- Custom metadata -->
+                
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div id="recipe-body" class="grid md:grid-cols-3 gap-8 mb-8">
+        <div class="md:col-span-1">
+            <div class="card p-6">
+                <h2 class="text-title font-bold mb-4 text-accent-text">🥘 Ingredients</h2>
+                
+                <!-- Fallback to original flat list for recipes without sections -->
+                <ul class="ingredient-list space-y-3">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">Italian pork sausage</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 pound
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">bay leaf</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">chicken stock</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            8 cups
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">chopped fresh basil</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">dried lentils</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 cups
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">dry white wine</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ¾ cup
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">garlic</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: chopped">(chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            6 cloves
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">garlic powder</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">grated Parmesan</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">greens</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            5 ounces
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">ground black pepper</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">kosher salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">olive oil</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">onion</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: chopped">(chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">onion powder</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">oregano sprigs</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: leaves only">(leaves only)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">red-pepper flakes</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            generous pinch
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">red-wine vinegar</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tablespoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 teaspoon, 2 teaspoons
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">thyme sprigs</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">whole or chopped tomatoes</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: 14-ounce can">(14-ounce can)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+
+                
+                <h2 class="text-title font-bold mt-6 mb-4 text-text">🍳 Cookware</h2>
+                <ul class="cookware-list ingredient-list space-y-2">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">skillet</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                </ul>
+                
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="card p-6" data-recipe-path="Dinner/Slow Cooker Lentil Soup With Sausage and Greens">
+                
+                
+                
+                <ol class="step-list space-y-4 ">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In a large, dry 
+                                        <span class="cookware-badge">skillet</span>
+                                         over medium-high heat, cook 
+                                        <span class="ingredient-badge">Italian pork sausage</span>
+                                         (loose or removed from its casing), breaking it up with a spatula, until it is in small, coarse pieces and starts to brown and sizzle in its own fat, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-1-5" data-seconds="480" data-display="8 minutes" data-section="" data-step="1" role="button" tabindex="0">⏱️ 8 minutes</span>
+                                        . Using a slotted spoon, transfer the cooked sausage to a 5- to 8-quart slow cooker. There should be a thin layer of fat covering the bottom of the skillet. If there is much more than that, pour a bit of the fat off. If there is not enough fat to cover the bottom of the pan, add a drizzle of 
+                                        <span class="ingredient-badge">olive oil</span>
+                                        .
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            Italian pork sausage: 1 pound,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            olive oil
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Add 
+                                        <span class="ingredient-badge">onion</span>
+                                         to the skillet, season generously with 
+                                        <span class="ingredient-badge">kosher salt</span>
+                                        , and cook, stirring occasionally, until softened and translucent, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-2-5" data-seconds="300" data-display="5 minutes" data-section="" data-step="2" role="button" tabindex="0">⏱️ 5 minutes</span>
+                                        . Reduce heat to medium-low, add 
+                                        <span class="ingredient-badge">garlic</span>
+                                         and cook until softened and fragrant, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-2-9" data-seconds="120" data-display="2 minutes" data-section="" data-step="2" role="button" tabindex="0">⏱️ 2 minutes</span>
+                                        . Add 
+                                        <span class="ingredient-badge">onion powder</span>
+                                        , 
+                                        <span class="ingredient-badge">garlic powder</span>
+                                        , 
+                                        <span class="ingredient-badge">thyme sprigs</span>
+                                        , 
+                                        <span class="ingredient-badge">oregano sprigs</span>
+                                        , 
+                                        <span class="ingredient-badge">red-pepper flakes</span>
+                                        , and several generous grinds of 
+                                        <span class="ingredient-badge">ground black pepper</span>
+                                        . Stir to combine. Increase heat to medium-high, pour in 
+                                        <span class="ingredient-badge">dry white wine</span>
+                                         and stir well, scraping the bottom of the pot. Let the wine bubble until the pan is almost dry, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-2-25" data-seconds="180" data-display="3 minutes" data-section="" data-step="2" role="button" tabindex="0">⏱️ 3 minutes</span>
+                                        .
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            onion: 1 <span class="italic text-faint break-words" aria-label="preparation: chopped">(chopped)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            kosher salt,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            garlic: 6 cloves <span class="italic text-faint break-words" aria-label="preparation: chopped">(chopped)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            onion powder: 1 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            garlic powder: 1 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            thyme sprigs: 3,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            oregano sprigs: 2 <span class="italic text-faint break-words" aria-label="preparation: leaves only">(leaves only)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            red-pepper flakes: generous pinch,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            ground black pepper,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            dry white wine: ¾ cup
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">3</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Scrape the skillet mixture into the slow cooker with the sausage. Add 
+                                        <span class="ingredient-badge">bay leaf</span>
+                                        , 
+                                        <span class="ingredient-badge">dried lentils</span>
+                                         (preferably black beluga), and 
+                                        <span class="ingredient-badge">whole or chopped tomatoes</span>
+                                        . If using whole, crush the tomatoes into pieces using your hands as you add them with their juice. Pour in 
+                                        <span class="ingredient-badge">chicken stock</span>
+                                        . Season generously with 
+                                        <span class="ingredient-badge">ground black pepper</span>
+                                         and add 
+                                        <span class="ingredient-badge">salt</span>
+                                         if you are using low-sodium stock or 
+                                        <span class="ingredient-badge">salt</span>
+                                         if using homemade unsalted stock. Do not add 
+                                        <span class="ingredient-badge">salt</span>
+                                         now if you are using fully salted stock. Stir well to combine all ingredients. Cover and cook on low until the lentils are tender, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-3-17" data-seconds="21600" data-display="360 minutes" data-section="" data-step="3" role="button" tabindex="0">⏱️ 360 minutes</span>
+                                        . (Taste the lentils to make sure they are firm but creamy on the inside; black lentils can vary in their cooking time depending on their age and the heat of your slow cooker.) The soup holds well on warm for 
+                                        <span class="timer-badge" data-timer data-timer-key="0-3-19" data-seconds="7200" data-display="120 minutes" data-section="" data-step="3" role="button" tabindex="0">⏱️ 120 minutes</span>
+                                        .
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            bay leaf,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            dried lentils: 2 cups,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            whole or chopped tomatoes: 1 <span class="italic text-faint break-words" aria-label="preparation: 14-ounce can">(14-ounce can)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            chicken stock: 8 cups,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            ground black pepper,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt: 1 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt: 2 teaspoons,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">4</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Switch the heat to high. Remove and discard the 
+                                        <span class="ingredient-badge">thyme sprigs</span>
+                                        . Stir in 
+                                        <span class="ingredient-badge">greens</span>
+                                         (such as baby spinach or kale, or 1 medium bunch greens, such as chard or kale, stemmed and chopped) and cook until wilted and tender, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-4-5" data-seconds="120" data-display="2 minutes" data-section="" data-step="4" role="button" tabindex="0">⏱️ 2 minutes</span>
+                                         for baby spinach, 
+                                        <span class="timer-badge" data-timer data-timer-key="0-4-7" data-seconds="600" data-display="10 minutes" data-section="" data-step="4" role="button" tabindex="0">⏱️ 10 minutes</span>
+                                         for kale. Stir in 
+                                        <span class="ingredient-badge">red-wine vinegar</span>
+                                        . Serve in bowls, topped with 
+                                        <span class="ingredient-badge">chopped fresh basil</span>
+                                         and 
+                                        <span class="ingredient-badge">grated Parmesan</span>
+                                         (for topping).
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            thyme sprigs,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            greens: 5 ounces,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            red-wine vinegar: 1 tablespoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            chopped fresh basil,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            grated Parmesan
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="cooking-mode-data" type="application/json">
+{"image":"https://static01.nyt.com/images/2018/10/29/dining/sd-sausage-lentil/sd-sausage-lentil-videoSixteenByNineJumbo1600.jpg","name":"Slow Cooker Lentil Soup With Sausage and Greens","noteLabel":"Note","optionalLabel":"(optional)","scale":1.0,"sections":[{"ingredients":[{"name":"garlic","note":"chopped","optional":false,"quantity":"6","unit":"cloves"},{"name":"salt","note":null,"optional":false,"quantity":"1","unit":"teaspoon"},{"name":"salt","note":null,"optional":false,"quantity":"2","unit":"teaspoons"},{"name":"salt","note":null,"optional":false,"quantity":null,"unit":null},{"name":"olive oil","note":null,"optional":false,"quantity":null,"unit":null},{"name":"Italian pork sausage","note":null,"optional":false,"quantity":"1","unit":"pound"},{"name":"bay leaf","note":null,"optional":false,"quantity":null,"unit":null},{"name":"chicken stock","note":null,"optional":false,"quantity":"8 cups","unit":null},{"name":"chopped fresh basil","note":null,"optional":false,"quantity":null,"unit":null},{"name":"dried lentils","note":null,"optional":false,"quantity":"2 cups","unit":null},{"name":"dry white wine","note":null,"optional":false,"quantity":"¾ cup","unit":null},{"name":"garlic powder","note":null,"optional":false,"quantity":"1","unit":"teaspoon"},{"name":"grated Parmesan","note":null,"optional":false,"quantity":null,"unit":null},{"name":"greens","note":null,"optional":false,"quantity":"5 ounces","unit":null},{"name":"ground black pepper","note":null,"optional":false,"quantity":null,"unit":null},{"name":"ground black pepper","note":null,"optional":false,"quantity":null,"unit":null},{"name":"kosher salt","note":null,"optional":false,"quantity":null,"unit":null},{"name":"onion","note":"chopped","optional":false,"quantity":"1","unit":null},{"name":"onion powder","note":null,"optional":false,"quantity":"1","unit":"teaspoon"},{"name":"oregano sprigs","note":"leaves only","optional":false,"quantity":"2","unit":null},{"name":"red-pepper flakes","note":null,"optional":false,"quantity":"generous pinch","unit":null},{"name":"red-wine vinegar","note":null,"optional":false,"quantity":"1 tablespoon","unit":null},{"name":"thyme sprigs","note":null,"optional":false,"quantity":"3","unit":null},{"name":"thyme sprigs","note":null,"optional":false,"quantity":null,"unit":null},{"name":"whole or chopped tomatoes","note":"14-ounce can","optional":false,"quantity":"1","unit":null}],"items":[{"globalNumber":1,"image":null,"ingredients":[{"name":"Italian pork sausage","note":null,"quantity":"1","unit":"pound"},{"name":"olive oil","note":null,"quantity":null,"unit":null}],"number":1,"type":"step"},{"globalNumber":2,"image":null,"ingredients":[{"name":"onion","note":"chopped","quantity":"1","unit":null},{"name":"kosher salt","note":null,"quantity":null,"unit":null},{"name":"garlic","note":"chopped","quantity":"6","unit":"cloves"},{"name":"onion powder","note":null,"quantity":"1","unit":"teaspoon"},{"name":"garlic powder","note":null,"quantity":"1","unit":"teaspoon"},{"name":"thyme sprigs","note":null,"quantity":"3","unit":null},{"name":"oregano sprigs","note":"leaves only","quantity":"2","unit":null},{"name":"red-pepper flakes","note":null,"quantity":"generous pinch","unit":null},{"name":"ground black pepper","note":null,"quantity":null,"unit":null},{"name":"dry white wine","note":null,"quantity":"¾ cup","unit":null}],"number":2,"type":"step"},{"globalNumber":3,"image":null,"ingredients":[{"name":"bay leaf","note":null,"quantity":null,"unit":null},{"name":"dried lentils","note":null,"quantity":"2 cups","unit":null},{"name":"whole or chopped tomatoes","note":"14-ounce can","quantity":"1","unit":null},{"name":"chicken stock","note":null,"quantity":"8 cups","unit":null},{"name":"ground black pepper","note":null,"quantity":null,"unit":null},{"name":"salt","note":null,"quantity":"1","unit":"teaspoon"},{"name":"salt","note":null,"quantity":"2","unit":"teaspoons"},{"name":"salt","note":null,"quantity":null,"unit":null}],"number":3,"type":"step"},{"globalNumber":4,"image":null,"ingredients":[{"name":"thyme sprigs","note":null,"quantity":null,"unit":null},{"name":"greens","note":null,"quantity":"5 ounces","unit":null},{"name":"red-wine vinegar","note":null,"quantity":"1 tablespoon","unit":null},{"name":"chopped fresh basil","note":null,"quantity":null,"unit":null},{"name":"grated Parmesan","note":null,"quantity":null,"unit":null}],"number":4,"type":"step"}],"name":null,"stepOffset":0}]}
+</script>
+
+
+
+        </main>
+
+        
+
+        
+        <footer class="mt-12 mb-6 text-center text-sm text-faint print:hidden">
+            Built with
+            <a href="https://cooklang.org/cli/" class="text-accent-text hover:underline" target="_blank" rel="noopener">CookCLI</a>
+            
+            &middot;
+            <a href="https://github.com/robwhitlock666/recipes" class="text-accent-text hover:underline" target="_blank" rel="noopener">View source</a>
+            
+        </footer>
+        
+    </div>
+
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+
+    
+    <script>window.__PREFIX__ = "../..";</script>
+    <script src="../../static/js/search.js"></script>
+    
+
+    <!-- URL prefix for JavaScript -->
+    <script>
+        window.__PREFIX__ = "../..";
+        window.__STATIC_MODE__ = true;
+        window.__STRINGS__ = { close: "Close" };
+        // Bring the visitor back to this page after signing in.
+        document.querySelectorAll('[data-login-link]').forEach((link) => {
+            const prefix = window.__PREFIX__;
+            const path = location.pathname.startsWith(prefix)
+                ? location.pathname.slice(prefix.length)
+                : location.pathname;
+            if (path === '/login') return;
+            link.href = `${prefix}/login?next=${encodeURIComponent((path || '/') + location.search)}`;
+        });
+    </script>
+
+    <!-- Keyboard shortcuts -->
+    <script src="../../static/js/keyboard-shortcuts.js"></script>
+    <!-- Expose showShortcutsHelp globally for the help button -->
+    <script>
+        // showShortcutsHelp is defined in keyboard-shortcuts.js
+        // This ensures it's available for the onclick handler
+        if (typeof showShortcutsHelp === 'undefined') {
+            window.showShortcutsHelp = function() {
+                console.warn('Keyboard shortcuts not loaded');
+            };
+        }
+    </script>
+
+    
+<link rel="stylesheet" href="../../static/css/cooking-mode.css">
+<script src="../../static/js/cooking-mode.js"></script>
+<script src="../../static/js/timers.js"></script>
+
+</body>
+</html>

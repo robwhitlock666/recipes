@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bánh Mì Turkey Burgers - Cook</title>
+    <link rel="icon" type="image/x-icon" href="../../static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/apple-touch-icon.png">
+    <link rel="manifest" href="../../static/site.webmanifest">
+    
+    <link href="../../static/css/output.css" rel="stylesheet">
+    <script>
+        // Check for saved theme preference, or check for prefers-color-scheme, or default to light
+        const theme = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        // False for a guest, or a role below shopper, on a server that requires signing in.
+        window.__CAN_EDIT_LISTS__ = true;
+        // `--recipes-only` and nobody signed in: no shopping list or pantry.
+        window.__RECIPES_ONLY__ = false;
+    </script>
+    
+    <style>
+        .viewport {
+            width: 100%;
+            max-width: 72rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search result keyboard selection. --surface-sunk alone is barely
+           visible against --surface in dark mode, so the accent bar carries
+           the signal. */
+        #search-results a.search-selected {
+            background: var(--accent-soft);
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        @media print {
+            /* Token values are reset to light in input.css; this resets the
+               browser's own defaults so unstyled text is dark too. */
+            html.dark, html {
+                color-scheme: light !important;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .viewport {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide navigation and non-essential elements */
+            nav, #search-container, #search-input, #search-results, .print\:hidden, .breadcrumb {
+                display: none !important;
+            }
+
+            /* Hide all navigation links */
+            a[href="../../"] {
+                display: none !important;
+            }
+
+            /* Recipe layout for print: one column */
+            .grid {
+                display: block !important;
+            }
+
+            .md\:col-span-1, .md\:col-span-2 {
+                page-break-inside: avoid;
+                width: 100% !important;
+            }
+
+            /* Square corners on paper */
+            .card, .step-box, .ingredient-row, .recipe-note, .rounded-xl {
+                border-radius: 0 !important;
+            }
+
+            /* Step numbers */
+            .step-number {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Images */
+            img {
+                max-height: 300px !important;
+                max-width: 100% !important;
+                height: auto !important;
+                object-fit: contain !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            /* Recipe sections on same page if possible */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ol, ul {
+                page-break-inside: avoid;
+            }
+
+            /* Compact spacing */
+            .mb-8, .mb-6, .mb-4 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .p-6 {
+                padding: 0.5rem !important;
+            }
+
+            /* Recipe header */
+            h1 {
+                color: #000 !important;
+                font-size: 1.5rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Shopping list print styles */
+            .lg\:w-2\/5, .xl\:w-1\/3 {
+                display: none !important;
+            }
+
+            #shopping-list-results {
+                font-size: 11pt !important;
+                line-height: 1.2 !important;
+            }
+
+            #shopping-list-results input[type="checkbox"] {
+                display: none !important;
+            }
+
+            #shopping-list-results li .flex-1 {
+                width: auto !important;
+                flex: 1 1 0% !important;
+            }
+
+            #shopping-list-results label {
+                cursor: default !important;
+            }
+
+            #shopping-list-results h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #shopping-list-results .space-y-2 > * + *,
+            #shopping-list-results ul > * + * {
+                margin-top: 0 !important;
+            }
+
+            #shopping-list-results li {
+                padding: 0 !important;
+                line-height: 1.3 !important;
+                border-bottom: 1px dotted #ccc;
+            }
+
+            #shopping-list-results .card {
+                margin-bottom: 0.15rem !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            /* Menu print styles */
+            #menu-content {
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+            }
+
+            #menu-content h1 {
+                font-size: 14pt !important;
+                margin-bottom: 0.25rem !important;
+                color: #000 !important;
+            }
+
+            #menu-content .space-y-6 > * + * {
+                margin-top: 0.3rem !important;
+            }
+
+            #menu-content .menu-section {
+                border: 1px solid #ccc !important;
+                border-radius: 0 !important;
+                page-break-inside: avoid;
+            }
+
+            #menu-content .menu-section-header {
+                background: #eee !important;
+                color: #000 !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-header h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+            }
+
+            #menu-content .menu-section-body {
+                padding: 0.25rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-body .space-y-2 > * + *,
+            #menu-content .menu-section-body > * + * {
+                margin-top: 0.05rem !important;
+            }
+
+            #menu-content .menu-section-body h3 {
+                font-size: 10pt !important;
+                margin-top: 0.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            #menu-content .menu-section-body .pl-6 {
+                padding-left: 1rem !important;
+            }
+
+            /* Preserve word spacing in flex lines */
+            #menu-content .menu-section-body .flex {
+                gap: 0.25em !important;
+            }
+
+            #menu-content .ingredient-badge {
+                font-weight: bold !important;
+                color: #000 !important;
+            }
+
+            #menu-content a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-text">
+    <div class="viewport">
+        <nav class="nav-card relative">
+            <div class="px-3 lg:px-6 py-4 relative">
+                <div class="flex items-center justify-between flex-wrap gap-y-3">
+                    <a href="../../index.html" class="order-1 hidden md:flex items-center space-x-2">
+                        <img src="../../static/android-chrome-192x192.png" alt="Cook" class="brand-mark h-8 w-8 rounded-md" width="32" height="32">
+                    </a>
+
+                    <div class="relative z-50 order-2 flex-1 min-w-0 mr-2 md:ml-2 md:mr-4" id="search-container">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <input type="text"
+                               id="search-input"
+                               
+                               placeholder="Search recipes..."
+                               aria-label="Search recipes"
+                               class="search-input">
+                        
+                        <div id="search-results"
+                             class="absolute top-full mt-2 w-full card shadow-[var(--shadow-overlay)] hidden max-h-96 overflow-y-auto"
+                             style="z-index: 9999;">
+                        </div>
+                    </div>
+
+                    <div class="order-3 flex items-center gap-1 lg:gap-2">
+                        
+                        <div class="hidden md:flex items-center gap-1 mr-2 lg:mr-4">
+                            <a href="../../index.html"
+                               class="nav-pill active">
+                                Recipes
+                            </a>
+                            
+                            
+                        </div>
+                        
+                        <!-- Inline buttons on md+ screens -->
+                        
+                        <button onclick="showShortcutsHelp()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="toggleTheme()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Toggle theme">
+                            <svg class="hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <svg class="block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Overflow menu for small screens -->
+                        <div class="relative md:hidden ml-auto" id="more-menu-container">
+                            <button onclick="document.getElementById('more-dropdown').classList.toggle('hidden')" class="icon-btn" aria-label="More options">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                </svg>
+                            </button>
+                            <div id="more-dropdown" class="hidden absolute right-0 mt-2 w-56 card shadow-[var(--shadow-overlay)] z-50 py-1">
+                                
+                                <a href="../../index.html" class="menu-item active">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 3.5h12a2 2 0 0 1 2 2V21H7a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 18a3 3 0 0 1 3-3h12M9 8h5M9 11h5"/>
+                                    </svg>
+                                    <span>Recipes</span>
+                                </a>
+                                
+                                
+                                <div class="border-t border-line my-1"></div>
+                                
+                                
+                                
+                                <button onclick="showShortcutsHelp(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Keyboard Shortcuts</span>
+                                </button>
+                                <button onclick="toggleTheme(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                                    <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                                    <span>Toggle Theme</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","author":{"@type":"Person","name":"Lauren Miyashiro"},"description":"Love bánh mì sandwiches? This bánh mì turkey burger will shake up the classic burger.  ","image":"https://hips.hearstapps.com/hmg-prod/images/banh-mi-turkey-burger-index-6578982fe9e65.jpg?crop=0.502xw:1.00xh;0.487xw,0&resize=1200:*","keywords":"content-type: Recipe, locale: US, displayType: recipe, shortTitle: Bánh Mì Turkey Burgers, contentId: 5a53c168-cf7e-4225-a9c9-36de643e55aa, subsection: Recipes, collection: Budget Recipes, collection: Dinners, sponsored: false, isSyndicated: false, banh mi turkey burger recipe, banh mi recipe, turkey burger recipe, NUTRITION: heart-healthy, OCCASION: picnic, OCCASION: Summer, OCCASION: weeknight meals, CATEGORY: dinner, CATEGORY: main dish, TOTALTIME: 00:45:00, FILTERTIME: <1HR","name":"Bánh Mì Turkey Burgers","prepTime":"PT15M","recipeCategory":"heart-healthy, picnic, Summer, weeknight meals, dinner, main dish","recipeCuisine":"Burger Cuisine, Poultry Cuisine, Turkey Cuisine, Sandwich Cuisine, Banh Mi Cuisine, Oil Cuisine, Bread Cuisine, Bread Roll Cuisine, Bun Cuisine, Water Cuisine, Fish Cuisine, Garlic Cuisine, Sugar Cuisine, Condiment Cuisine, Pickle Cuisine, Vinegar Cuisine, Herb Cuisine, Cilantro Cuisine, Capsicum Pepper Cuisine, Chili Pepper Cuisine, Jalapeno Cuisine, French Bread Cuisine, Brioche Cuisine, Carrot Cuisine, Cucumber Cuisine, Sauce Cuisine, Chili Sauce Cuisine, Sriracha Cuisine, Mayonnaise Cuisine, Onion Cuisine, Scallion Cuisine, Asian Cuisine, Southeast Asian Cuisine, Vietnamese Cuisine","recipeIngredient":["black pepper","4 brioche hamburger bun","1 carrot (sliced into matchsticks)","cilantro leaves (fresh)","1 1/2 tsp cornstarch","1 cucumber (sliced into matchsticks)","1 tbsp fish sauce","2 cloves garlic (finely chopped)","1 lb ground turkey","1 jalapeño (thinly sliced)","kosher salt","1/4 c mayonnaise","1/4 c rice vinegar","1 tbsp salt","2 scallions (thinly sliced)","2 tbsp sriracha","1 tsp sugar","2 tbsp toasted sesame oil","1/4 c water"],"recipeInstructions":[{"@type":"HowToStep","text":"In a medium bowl, combine cucumber, carrot, jalapeño and salt. Add rice vinegar and water. Mix until combined and chill until ready to serve."},{"@type":"HowToStep","text":"In a medium bowl, combine ground turkey, sriracha, cornstarch, fish sauce, sugar, garlic and scallions. Be careful not to overmix. Season meat with kosher salt and black pepper. Divide the mixture into four equal patties."},{"@type":"HowToStep","text":"Mix together mayonnaise and sriracha, adding more hot sauce if desired."},{"@type":"HowToStep","text":"Heat toasted sesame oil in a large skillet over medium heat. Cook the burgers, flipping once, until cooked through, about 4 - 5 minutes per side. If the bottom of the burgers start to brown too much, add a splash of water to the pan and cover."},{"@type":"HowToStep","text":"To serve, top each brioche hamburger bun with a burger patty, a generous slathering of spicy mayo and a scoopful of pickled vegetables. Garnish with cilantro leaves, if desired."}],"recipeYield":"4"}</script>
+<div>
+    <nav class="mb-4 breadcrumb print:hidden">
+        <ol class="flex items-center space-x-2 text-sm text-muted">
+            <li><a href="../../index.html" class="hover:text-text">Recipes</a></li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <a href="../../directory/Dinner.html" class="hover:text-text">Dinner</a>
+                
+            </li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <span class="text-text">Bánh Mì Turkey Burgers</span>
+                
+            </li>
+            
+        </ol>
+    </nav>
+
+    <div class="mb-8">
+        <!-- Recipe image if available -->
+        
+        <div class="mb-6 max-w-4xl mx-auto flex justify-center">
+            <img src="https://hips.hearstapps.com/hmg-prod/images/banh-mi-turkey-burger-index-6578982fe9e65.jpg?crop=0.502xw:1.00xh;0.487xw,0&amp;resize=1200:*" alt="Bánh Mì Turkey Burgers" class="rounded-xl shadow-[var(--shadow-card)] max-w-full h-auto max-h-[500px]">
+        </div>
+        
+
+        <!-- Title bar with scale and shopping list button -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 print:flex-row print:items-center">
+            <h1 class="text-display font-bold text-text print:text-2xl">
+                Bánh Mì Turkey Burgers
+            </h1>
+            
+            <div class="flex flex-wrap items-center gap-2 lg:gap-3 print:hidden">
+                
+                <button id="start-cooking-btn" onclick="startCookingMode()" class="btn btn-primary" title="Start Cooking">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="hidden lg:inline">Cook</span>
+                </button>
+                
+                <a href="../../recipe/Dinner/Bánh Mì Turkey Burgers.cook" download class="btn" title="Download .cook source">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                    <span class="hidden lg:inline">.cook</span>
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Recipe info section -->
+        <div class="space-y-4">
+            <!-- Tags row -->
+            
+            <div class="flex flex-wrap gap-2">
+                
+                <a href="../../tag/content-type-%20recipe.html" class="tag tag-link">#content-type: Recipe</a>
+                
+                <a href="../../tag/locale-%20us.html" class="tag tag-link">#locale: US</a>
+                
+                <a href="../../tag/displaytype-%20recipe.html" class="tag tag-link">#displayType: recipe</a>
+                
+                <a href="../../tag/shorttitle-%20b%C3%A1nh%20m%C3%AC%20turkey%20burgers.html" class="tag tag-link">#shortTitle: Bánh Mì Turkey Burgers</a>
+                
+                <a href="../../tag/contentid-%205a53c168-cf7e-4225-a9c9-36de643e55aa.html" class="tag tag-link">#contentId: 5a53c168-cf7e-4225-a9c9-36de643e55aa</a>
+                
+                <a href="../../tag/subsection-%20recipes.html" class="tag tag-link">#subsection: Recipes</a>
+                
+                <a href="../../tag/collection-%20budget%20recipes.html" class="tag tag-link">#collection: Budget Recipes</a>
+                
+                <a href="../../tag/collection-%20dinners.html" class="tag tag-link">#collection: Dinners</a>
+                
+                <a href="../../tag/sponsored-%20false.html" class="tag tag-link">#sponsored: false</a>
+                
+                <a href="../../tag/issyndicated-%20false.html" class="tag tag-link">#isSyndicated: false</a>
+                
+                <a href="../../tag/banh%20mi%20turkey%20burger%20recipe.html" class="tag tag-link">#banh mi turkey burger recipe</a>
+                
+                <a href="../../tag/banh%20mi%20recipe.html" class="tag tag-link">#banh mi recipe</a>
+                
+                <a href="../../tag/turkey%20burger%20recipe.html" class="tag tag-link">#turkey burger recipe</a>
+                
+                <a href="../../tag/nutrition-%20heart-healthy.html" class="tag tag-link">#NUTRITION: heart-healthy</a>
+                
+                <a href="../../tag/occasion-%20picnic.html" class="tag tag-link">#OCCASION: picnic</a>
+                
+                <a href="../../tag/occasion-%20summer.html" class="tag tag-link">#OCCASION: Summer</a>
+                
+                <a href="../../tag/occasion-%20weeknight%20meals.html" class="tag tag-link">#OCCASION: weeknight meals</a>
+                
+                <a href="../../tag/category-%20dinner.html" class="tag tag-link">#CATEGORY: dinner</a>
+                
+                <a href="../../tag/category-%20main%20dish.html" class="tag tag-link">#CATEGORY: main dish</a>
+                
+                <a href="../../tag/totaltime-%2000-45-00.html" class="tag tag-link">#TOTALTIME: 00:45:00</a>
+                
+                <a href="../../tag/filtertime-%20-1hr.html" class="tag tag-link">#FILTERTIME: &lt;1HR</a>
+                
+            </div>
+            
+
+            
+
+            <!-- Description if present -->
+            
+            <div class="recipe-note">
+                <p class="m-0">Love bánh mì sandwiches? This bánh mì turkey burger will shake up the classic burger.  </p>
+            </div>
+            
+
+            <!-- Metadata row -->
+            <div id="metadata-container" class="flex flex-wrap gap-3">
+                
+                <span class="metadata-pill metadata-servings">👥 4 servings</span>
+                
+                
+                
+                
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-course">🍽️ heart-healthy, picnic, Summer, weeknight meals, dinner, main dish</span>
+                
+
+                
+                <span class="metadata-pill metadata-prep">⏱️ Prep Time: 15 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cook">🔥 Cook Time: 0S</span>
+                
+
+                
+                <span class="metadata-pill metadata-cuisine">🌍 Burger Cuisine, Poultry Cuisine, Turkey Cuisine, Sandwich Cuisine, Banh Mi Cuisine, Oil Cuisine, Bread Cuisine, Bread Roll Cuisine, Bun Cuisine, Water Cuisine, Fish Cuisine, Garlic Cuisine, Sugar Cuisine, Condiment Cuisine, Pickle Cuisine, Vinegar Cuisine, Herb Cuisine, Cilantro Cuisine, Capsicum Pepper Cuisine, Chili Pepper Cuisine, Jalapeno Cuisine, French Bread Cuisine, Brioche Cuisine, Carrot Cuisine, Cucumber Cuisine, Sauce Cuisine, Chili Sauce Cuisine, Sriracha Cuisine, Mayonnaise Cuisine, Onion Cuisine, Scallion Cuisine, Asian Cuisine, Southeast Asian Cuisine, Vietnamese Cuisine</span>
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-author">👤 Lauren Miyashiro</span>
+                
+
+                
+<span class="metadata-pill metadata-source">📖 <a href="https://www.delish.com/cooking/recipe-ideas/recipes/a47067/banh-mi-turkey-burger" class="text-info hover:underline ml-1" target="_blank" rel="noopener noreferrer">www.delish.com</a></span>
+
+
+                <!-- Custom metadata -->
+                
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div id="recipe-body" class="grid md:grid-cols-3 gap-8 mb-8">
+        <div class="md:col-span-1">
+            <div class="card p-6">
+                <h2 class="text-title font-bold mb-4 text-accent-text">🥘 Ingredients</h2>
+                
+                <!-- Display ingredients grouped by section -->
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Pickled Vegetables</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">carrot</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: sliced into matchsticks">(sliced into matchsticks)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">cucumber</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: sliced into matchsticks">(sliced into matchsticks)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">jalapeño</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: thinly sliced">(thinly sliced)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">rice vinegar</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/4 c
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">water</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/4 c
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Turkey Burgers</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">black pepper</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">cornstarch</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 1/2 tsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">fish sauce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">garlic</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: finely chopped">(finely chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 cloves
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">ground turkey</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 lb
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">kosher salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">scallions</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: thinly sliced">(thinly sliced)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">sriracha</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">sugar</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tsp
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Spicy Mayo</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">mayonnaise</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/4 c
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">sriracha</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Cooking the Burgers</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">toasted sesame oil</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">water</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Serving</h3>
+                
+                <ul class="ingredient-list space-y-3 ">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">brioche hamburger bun</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            4
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">cilantro leaves</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: fresh">(fresh)</span>
+                            
+                            
+                            <span class="row-note italic ml-1">(optional)</span>
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+
+                
+                <h2 class="text-title font-bold mt-6 mb-4 text-text">🍳 Cookware</h2>
+                <ul class="cookware-list ingredient-list space-y-2">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">skillet</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                </ul>
+                
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="card p-6" data-recipe-path="Dinner/Bánh Mì Turkey Burgers">
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Pickled Vegetables</h2>
+                
+                <ol class="step-list space-y-4 ">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In a medium bowl, combine 
+                                        <span class="ingredient-badge">cucumber</span>
+                                        , 
+                                        <span class="ingredient-badge">carrot</span>
+                                        ,  
+                                        <span class="ingredient-badge">jalapeño</span>
+                                         and 
+                                        <span class="ingredient-badge">salt</span>
+                                        . Add 
+                                        <span class="ingredient-badge">rice vinegar</span>
+                                         and 
+                                        <span class="ingredient-badge">water</span>
+                                        .  Mix until combined and chill until ready to serve.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            cucumber: 1 <span class="italic text-faint break-words" aria-label="preparation: sliced into matchsticks">(sliced into matchsticks)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            carrot: 1 <span class="italic text-faint break-words" aria-label="preparation: sliced into matchsticks">(sliced into matchsticks)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            jalapeño: 1 <span class="italic text-faint break-words" aria-label="preparation: thinly sliced">(thinly sliced)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt: 1 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            rice vinegar: 1/4 c,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            water: 1/4 c
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Turkey Burgers</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In a medium bowl, combine 
+                                        <span class="ingredient-badge">ground turkey</span>
+                                        , 
+                                        <span class="ingredient-badge">sriracha</span>
+                                        , 
+                                        <span class="ingredient-badge">cornstarch</span>
+                                        ,  
+                                        <span class="ingredient-badge">fish sauce</span>
+                                        , 
+                                        <span class="ingredient-badge">sugar</span>
+                                        , 
+                                        <span class="ingredient-badge">garlic</span>
+                                         and 
+                                        <span class="ingredient-badge">scallions</span>
+                                        .  Be careful not to overmix. Season meat with 
+                                        <span class="ingredient-badge">kosher salt</span>
+                                         and 
+                                        <span class="ingredient-badge">black pepper</span>
+                                        .  Divide the mixture into four equal patties.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            ground turkey: 1 lb,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            sriracha: 1 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            cornstarch: 1 1/2 tsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            fish sauce: 1 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            sugar: 1 tsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            garlic: 2 cloves <span class="italic text-faint break-words" aria-label="preparation: finely chopped">(finely chopped)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            scallions: 2 <span class="italic text-faint break-words" aria-label="preparation: thinly sliced">(thinly sliced)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            kosher salt,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            black pepper
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Spicy Mayo</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Mix together 
+                                        <span class="ingredient-badge">mayonnaise</span>
+                                         and 
+                                        <span class="ingredient-badge">sriracha</span>
+                                        , adding more hot sauce if desired.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            mayonnaise: 1/4 c,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            sriracha: 1 tbsp
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Cooking the Burgers</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Heat 
+                                        <span class="ingredient-badge">toasted sesame oil</span>
+                                         in a large 
+                                        <span class="cookware-badge">skillet</span>
+                                         over medium heat.  Cook the burgers, flipping once, until cooked through, about 
+                                        <span class="timer-badge">⏱️ 4 - 5 minutes</span>
+                                         per side.  If the bottom of the burgers start to brown too much, add a splash of 
+                                        <span class="ingredient-badge">water</span>
+                                         to the pan and cover.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            toasted sesame oil: 2 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            water
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Serving</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        To serve, top each 
+                                        <span class="ingredient-badge">brioche hamburger bun</span>
+                                         with a burger patty, a generous slathering of spicy mayo  and a scoopful of pickled vegetables. Garnish with 
+                                        <span class="ingredient-badge">cilantro leaves</span>
+                                        , if desired.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            brioche hamburger bun: 4,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            cilantro leaves <span class="italic text-faint break-words" aria-label="preparation: fresh">(fresh)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="cooking-mode-data" type="application/json">
+{"image":"https://hips.hearstapps.com/hmg-prod/images/banh-mi-turkey-burger-index-6578982fe9e65.jpg?crop=0.502xw:1.00xh;0.487xw,0&resize=1200:*","name":"Bánh Mì Turkey Burgers","noteLabel":"Note","optionalLabel":"(optional)","scale":1.0,"sections":[{"ingredients":[{"name":"water","note":null,"optional":false,"quantity":"1/4","unit":"c"},{"name":"salt","note":null,"optional":false,"quantity":"1","unit":"tbsp"},{"name":"carrot","note":"sliced into matchsticks","optional":false,"quantity":"1","unit":null},{"name":"cucumber","note":"sliced into matchsticks","optional":false,"quantity":"1","unit":null},{"name":"jalapeño","note":"thinly sliced","optional":false,"quantity":"1","unit":null},{"name":"rice vinegar","note":null,"optional":false,"quantity":"1/4","unit":"c"}],"items":[{"globalNumber":1,"image":null,"ingredients":[{"name":"cucumber","note":"sliced into matchsticks","quantity":"1","unit":null},{"name":"carrot","note":"sliced into matchsticks","quantity":"1","unit":null},{"name":"jalapeño","note":"thinly sliced","quantity":"1","unit":null},{"name":"salt","note":null,"quantity":"1","unit":"tbsp"},{"name":"rice vinegar","note":null,"quantity":"1/4","unit":"c"},{"name":"water","note":null,"quantity":"1/4","unit":"c"}],"number":1,"type":"step"}],"name":"Pickled Vegetables","stepOffset":0},{"ingredients":[{"name":"garlic","note":"finely chopped","optional":false,"quantity":"2","unit":"cloves"},{"name":"sugar","note":null,"optional":false,"quantity":"1","unit":"tsp"},{"name":"black pepper","note":null,"optional":false,"quantity":null,"unit":null},{"name":"cornstarch","note":null,"optional":false,"quantity":"1 1/2","unit":"tsp"},{"name":"fish sauce","note":null,"optional":false,"quantity":"1","unit":"tbsp"},{"name":"ground turkey","note":null,"optional":false,"quantity":"1","unit":"lb"},{"name":"kosher salt","note":null,"optional":false,"quantity":null,"unit":null},{"name":"scallions","note":"thinly sliced","optional":false,"quantity":"2","unit":null},{"name":"sriracha","note":null,"optional":false,"quantity":"1","unit":"tbsp"}],"items":[{"globalNumber":2,"image":null,"ingredients":[{"name":"ground turkey","note":null,"quantity":"1","unit":"lb"},{"name":"sriracha","note":null,"quantity":"1","unit":"tbsp"},{"name":"cornstarch","note":null,"quantity":"1 1/2","unit":"tsp"},{"name":"fish sauce","note":null,"quantity":"1","unit":"tbsp"},{"name":"sugar","note":null,"quantity":"1","unit":"tsp"},{"name":"garlic","note":"finely chopped","quantity":"2","unit":"cloves"},{"name":"scallions","note":"thinly sliced","quantity":"2","unit":null},{"name":"kosher salt","note":null,"quantity":null,"unit":null},{"name":"black pepper","note":null,"quantity":null,"unit":null}],"number":1,"type":"step"}],"name":"Turkey Burgers","stepOffset":1},{"ingredients":[{"name":"mayonnaise","note":null,"optional":false,"quantity":"1/4","unit":"c"},{"name":"sriracha","note":null,"optional":false,"quantity":"1","unit":"tbsp"}],"items":[{"globalNumber":3,"image":null,"ingredients":[{"name":"mayonnaise","note":null,"quantity":"1/4","unit":"c"},{"name":"sriracha","note":null,"quantity":"1","unit":"tbsp"}],"number":1,"type":"step"}],"name":"Spicy Mayo","stepOffset":2},{"ingredients":[{"name":"water","note":null,"optional":false,"quantity":null,"unit":null},{"name":"toasted sesame oil","note":null,"optional":false,"quantity":"2","unit":"tbsp"}],"items":[{"globalNumber":4,"image":null,"ingredients":[{"name":"toasted sesame oil","note":null,"quantity":"2","unit":"tbsp"},{"name":"water","note":null,"quantity":null,"unit":null}],"number":1,"type":"step"}],"name":"Cooking the Burgers","stepOffset":3},{"ingredients":[{"name":"brioche hamburger bun","note":null,"optional":false,"quantity":"4","unit":null},{"name":"cilantro leaves","note":"fresh","optional":true,"quantity":null,"unit":null}],"items":[{"globalNumber":5,"image":null,"ingredients":[{"name":"brioche hamburger bun","note":null,"quantity":"4","unit":null},{"name":"cilantro leaves","note":"fresh","quantity":null,"unit":null}],"number":1,"type":"step"}],"name":"Serving","stepOffset":4}]}
+</script>
+
+
+
+        </main>
+
+        
+
+        
+        <footer class="mt-12 mb-6 text-center text-sm text-faint print:hidden">
+            Built with
+            <a href="https://cooklang.org/cli/" class="text-accent-text hover:underline" target="_blank" rel="noopener">CookCLI</a>
+            
+            &middot;
+            <a href="https://github.com/robwhitlock666/recipes" class="text-accent-text hover:underline" target="_blank" rel="noopener">View source</a>
+            
+        </footer>
+        
+    </div>
+
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+
+    
+    <script>window.__PREFIX__ = "../..";</script>
+    <script src="../../static/js/search.js"></script>
+    
+
+    <!-- URL prefix for JavaScript -->
+    <script>
+        window.__PREFIX__ = "../..";
+        window.__STATIC_MODE__ = true;
+        window.__STRINGS__ = { close: "Close" };
+        // Bring the visitor back to this page after signing in.
+        document.querySelectorAll('[data-login-link]').forEach((link) => {
+            const prefix = window.__PREFIX__;
+            const path = location.pathname.startsWith(prefix)
+                ? location.pathname.slice(prefix.length)
+                : location.pathname;
+            if (path === '/login') return;
+            link.href = `${prefix}/login?next=${encodeURIComponent((path || '/') + location.search)}`;
+        });
+    </script>
+
+    <!-- Keyboard shortcuts -->
+    <script src="../../static/js/keyboard-shortcuts.js"></script>
+    <!-- Expose showShortcutsHelp globally for the help button -->
+    <script>
+        // showShortcutsHelp is defined in keyboard-shortcuts.js
+        // This ensures it's available for the onclick handler
+        if (typeof showShortcutsHelp === 'undefined') {
+            window.showShortcutsHelp = function() {
+                console.warn('Keyboard shortcuts not loaded');
+            };
+        }
+    </script>
+
+    
+<link rel="stylesheet" href="../../static/css/cooking-mode.css">
+<script src="../../static/js/cooking-mode.js"></script>
+<script src="../../static/js/timers.js"></script>
+
+</body>
+</html>

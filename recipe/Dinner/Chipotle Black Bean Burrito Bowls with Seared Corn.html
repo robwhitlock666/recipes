@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chipotle Black Bean Burrito Bowls with Seared Corn - Cook</title>
+    <link rel="icon" type="image/x-icon" href="../../static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/apple-touch-icon.png">
+    <link rel="manifest" href="../../static/site.webmanifest">
+    
+    <link href="../../static/css/output.css" rel="stylesheet">
+    <script>
+        // Check for saved theme preference, or check for prefers-color-scheme, or default to light
+        const theme = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        // False for a guest, or a role below shopper, on a server that requires signing in.
+        window.__CAN_EDIT_LISTS__ = true;
+        // `--recipes-only` and nobody signed in: no shopping list or pantry.
+        window.__RECIPES_ONLY__ = false;
+    </script>
+    
+    <style>
+        .viewport {
+            width: 100%;
+            max-width: 72rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search result keyboard selection. --surface-sunk alone is barely
+           visible against --surface in dark mode, so the accent bar carries
+           the signal. */
+        #search-results a.search-selected {
+            background: var(--accent-soft);
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        @media print {
+            /* Token values are reset to light in input.css; this resets the
+               browser's own defaults so unstyled text is dark too. */
+            html.dark, html {
+                color-scheme: light !important;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .viewport {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide navigation and non-essential elements */
+            nav, #search-container, #search-input, #search-results, .print\:hidden, .breadcrumb {
+                display: none !important;
+            }
+
+            /* Hide all navigation links */
+            a[href="../../"] {
+                display: none !important;
+            }
+
+            /* Recipe layout for print: one column */
+            .grid {
+                display: block !important;
+            }
+
+            .md\:col-span-1, .md\:col-span-2 {
+                page-break-inside: avoid;
+                width: 100% !important;
+            }
+
+            /* Square corners on paper */
+            .card, .step-box, .ingredient-row, .recipe-note, .rounded-xl {
+                border-radius: 0 !important;
+            }
+
+            /* Step numbers */
+            .step-number {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Images */
+            img {
+                max-height: 300px !important;
+                max-width: 100% !important;
+                height: auto !important;
+                object-fit: contain !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            /* Recipe sections on same page if possible */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ol, ul {
+                page-break-inside: avoid;
+            }
+
+            /* Compact spacing */
+            .mb-8, .mb-6, .mb-4 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .p-6 {
+                padding: 0.5rem !important;
+            }
+
+            /* Recipe header */
+            h1 {
+                color: #000 !important;
+                font-size: 1.5rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Shopping list print styles */
+            .lg\:w-2\/5, .xl\:w-1\/3 {
+                display: none !important;
+            }
+
+            #shopping-list-results {
+                font-size: 11pt !important;
+                line-height: 1.2 !important;
+            }
+
+            #shopping-list-results input[type="checkbox"] {
+                display: none !important;
+            }
+
+            #shopping-list-results li .flex-1 {
+                width: auto !important;
+                flex: 1 1 0% !important;
+            }
+
+            #shopping-list-results label {
+                cursor: default !important;
+            }
+
+            #shopping-list-results h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #shopping-list-results .space-y-2 > * + *,
+            #shopping-list-results ul > * + * {
+                margin-top: 0 !important;
+            }
+
+            #shopping-list-results li {
+                padding: 0 !important;
+                line-height: 1.3 !important;
+                border-bottom: 1px dotted #ccc;
+            }
+
+            #shopping-list-results .card {
+                margin-bottom: 0.15rem !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            /* Menu print styles */
+            #menu-content {
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+            }
+
+            #menu-content h1 {
+                font-size: 14pt !important;
+                margin-bottom: 0.25rem !important;
+                color: #000 !important;
+            }
+
+            #menu-content .space-y-6 > * + * {
+                margin-top: 0.3rem !important;
+            }
+
+            #menu-content .menu-section {
+                border: 1px solid #ccc !important;
+                border-radius: 0 !important;
+                page-break-inside: avoid;
+            }
+
+            #menu-content .menu-section-header {
+                background: #eee !important;
+                color: #000 !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-header h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+            }
+
+            #menu-content .menu-section-body {
+                padding: 0.25rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-body .space-y-2 > * + *,
+            #menu-content .menu-section-body > * + * {
+                margin-top: 0.05rem !important;
+            }
+
+            #menu-content .menu-section-body h3 {
+                font-size: 10pt !important;
+                margin-top: 0.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            #menu-content .menu-section-body .pl-6 {
+                padding-left: 1rem !important;
+            }
+
+            /* Preserve word spacing in flex lines */
+            #menu-content .menu-section-body .flex {
+                gap: 0.25em !important;
+            }
+
+            #menu-content .ingredient-badge {
+                font-weight: bold !important;
+                color: #000 !important;
+            }
+
+            #menu-content a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-text">
+    <div class="viewport">
+        <nav class="nav-card relative">
+            <div class="px-3 lg:px-6 py-4 relative">
+                <div class="flex items-center justify-between flex-wrap gap-y-3">
+                    <a href="../../index.html" class="order-1 hidden md:flex items-center space-x-2">
+                        <img src="../../static/android-chrome-192x192.png" alt="Cook" class="brand-mark h-8 w-8 rounded-md" width="32" height="32">
+                    </a>
+
+                    <div class="relative z-50 order-2 flex-1 min-w-0 mr-2 md:ml-2 md:mr-4" id="search-container">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <input type="text"
+                               id="search-input"
+                               
+                               placeholder="Search recipes..."
+                               aria-label="Search recipes"
+                               class="search-input">
+                        
+                        <div id="search-results"
+                             class="absolute top-full mt-2 w-full card shadow-[var(--shadow-overlay)] hidden max-h-96 overflow-y-auto"
+                             style="z-index: 9999;">
+                        </div>
+                    </div>
+
+                    <div class="order-3 flex items-center gap-1 lg:gap-2">
+                        
+                        <div class="hidden md:flex items-center gap-1 mr-2 lg:mr-4">
+                            <a href="../../index.html"
+                               class="nav-pill active">
+                                Recipes
+                            </a>
+                            
+                            
+                        </div>
+                        
+                        <!-- Inline buttons on md+ screens -->
+                        
+                        <button onclick="showShortcutsHelp()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="toggleTheme()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Toggle theme">
+                            <svg class="hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <svg class="block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Overflow menu for small screens -->
+                        <div class="relative md:hidden ml-auto" id="more-menu-container">
+                            <button onclick="document.getElementById('more-dropdown').classList.toggle('hidden')" class="icon-btn" aria-label="More options">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                </svg>
+                            </button>
+                            <div id="more-dropdown" class="hidden absolute right-0 mt-2 w-56 card shadow-[var(--shadow-overlay)] z-50 py-1">
+                                
+                                <a href="../../index.html" class="menu-item active">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 3.5h12a2 2 0 0 1 2 2V21H7a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 18a3 3 0 0 1 3-3h12M9 8h5M9 11h5"/>
+                                    </svg>
+                                    <span>Recipes</span>
+                                </a>
+                                
+                                
+                                <div class="border-t border-line my-1"></div>
+                                
+                                
+                                
+                                <button onclick="showShortcutsHelp(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Keyboard Shortcuts</span>
+                                </button>
+                                <button onclick="toggleTheme(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                                    <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                                    <span>Toggle Theme</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","author":{"@type":"Person","name":"Caitlin Shoemaker"},"cookTime":"PT45M","description":"These Chipotle Black Bean Burrito Bowls are both nourishing and tasty! Full of spicy Black Beans, seared Corn, Brown Rice, and other fresh veggies.","image":"https://frommybowl.com/wp-content/uploads/2018/09/Chipotle_Black_Bean_Burrito_Bowls_Seared_Corn-11-225x225.jpg","keywords":"burrito bowls, black bean burrito bowls, vegan meal prep, black bean bowls, chipotle black beans","name":"Chipotle Black Bean Burrito Bowls with Seared Corn","prepTime":"PT15M","recipeCategory":"Main","recipeCuisine":"American","recipeIngredient":["1 cup, 1 cup, 1 cup brown rice (dry)","1 1/2 cups cherry tomatoes (sliced)","2-3 cups, 2-3 cups chipotle garlic black beans (cooked)","cilantro","3 ears, 3 ears, 3 ears, 3 ears, 3 ears, 3 ears, 3 ears, 3 ears, 3 ears corn (Fresh, shucked and sliced off of the cob)","fresh avocado","5 cups, 5 cups, 5 cups, 5 cups kale (chopped)","Juice of 1 Lime lime juice","1/2 tsp lime zest","1 red onion (diced)","salt","1/4 cup, 1/4 cup, 1/4 cup vegan chipotle mayo (plus more for topping, plus more for topping)","1/3 cup, 1 3/4 cups water"],"recipeInstructions":[{"@type":"HowToStep","text":"First, prep your brown rice. Add the brown rice to a pot with water; bring the mixture to a boil, cover, and then simmer on low heat for 45 minutes. You can also cook your chipotle garlic black beans here as well, if you haven’t already."},{"@type":"HowToStep","text":"In the meantime, wash and prep your kale Veggies. Add the chopped kale to a large bowl with vegan chipotle mayo; use your hands to massage the vegan chipotle mayo into the kale for a minute or so, adding more dressing as necessary. Set aside on the counter or fridge, if you’d like it to be cold for serving."},{"@type":"HowToStep","text":"Next, prepare the Seared corn. Add the corn and lime zest to a large non-stick pot over Medium-High Heat. My corn was very juicy so I did not need to add any water to get this “started”, but if your corn is dry, add water to the pot as well to get things going. “Sear” the corn for 10 - 12 minutes, stirring occasionally to ensure that all sides are evenly cooking. The corn will gradually become brown around the edges, and you may have some brown marks on the bottom of the pot – don’t worry though, this is creating flavor!"},{"@type":"HowToStep","text":"Next, “de-glaze” the pot by adding the lime juice to it and quickly stirring it throughout the corn. This will remove the brown marks on the bottom of the pan and incorporate that flavor into the corn. Turn off the heat, add salt to taste, and set aside."},{"@type":"HowToStep","text":"Finally, assemble each bowl. Place your desired amount of Massaged Chipotle kale, chipotle garlic black beans, brown rice, and Seared corn into each bowl. Top with cherry tomatoes, fresh avocado, cilantro, and red onion for garnish, and an extra drizzle of vegan chipotle mayo. Refrigerate leftovers in an airtight container for up to 7 days."}],"recipeYield":"4"}</script>
+<div>
+    <nav class="mb-4 breadcrumb print:hidden">
+        <ol class="flex items-center space-x-2 text-sm text-muted">
+            <li><a href="../../index.html" class="hover:text-text">Recipes</a></li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <a href="../../directory/Dinner.html" class="hover:text-text">Dinner</a>
+                
+            </li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <span class="text-text">Chipotle Black Bean Burrito Bowls with Seared Corn</span>
+                
+            </li>
+            
+        </ol>
+    </nav>
+
+    <div class="mb-8">
+        <!-- Recipe image if available -->
+        
+        <div class="mb-6 max-w-4xl mx-auto flex justify-center">
+            <img src="https://frommybowl.com/wp-content/uploads/2018/09/Chipotle_Black_Bean_Burrito_Bowls_Seared_Corn-11-225x225.jpg" alt="Chipotle Black Bean Burrito Bowls with Seared Corn" class="rounded-xl shadow-[var(--shadow-card)] max-w-full h-auto max-h-[500px]">
+        </div>
+        
+
+        <!-- Title bar with scale and shopping list button -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 print:flex-row print:items-center">
+            <h1 class="text-display font-bold text-text print:text-2xl">
+                Chipotle Black Bean Burrito Bowls with Seared Corn
+            </h1>
+            
+            <div class="flex flex-wrap items-center gap-2 lg:gap-3 print:hidden">
+                
+                <button id="start-cooking-btn" onclick="startCookingMode()" class="btn btn-primary" title="Start Cooking">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="hidden lg:inline">Cook</span>
+                </button>
+                
+                <a href="../../recipe/Dinner/Chipotle Black Bean Burrito Bowls with Seared Corn.cook" download class="btn" title="Download .cook source">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                    <span class="hidden lg:inline">.cook</span>
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Recipe info section -->
+        <div class="space-y-4">
+            <!-- Tags row -->
+            
+            <div class="flex flex-wrap gap-2">
+                
+                <a href="../../tag/burrito%20bowls.html" class="tag tag-link">#burrito bowls</a>
+                
+                <a href="../../tag/black%20bean%20burrito%20bowls.html" class="tag tag-link">#black bean burrito bowls</a>
+                
+                <a href="../../tag/vegan%20meal%20prep.html" class="tag tag-link">#vegan meal prep</a>
+                
+                <a href="../../tag/black%20bean%20bowls.html" class="tag tag-link">#black bean bowls</a>
+                
+                <a href="../../tag/chipotle%20black%20beans.html" class="tag tag-link">#chipotle black beans</a>
+                
+            </div>
+            
+
+            
+
+            <!-- Description if present -->
+            
+            <div class="recipe-note">
+                <p class="m-0">These Chipotle Black Bean Burrito Bowls are both nourishing and tasty! Full of spicy Black Beans, seared Corn, Brown Rice, and other fresh veggies.</p>
+            </div>
+            
+
+            <!-- Metadata row -->
+            <div id="metadata-container" class="flex flex-wrap gap-3">
+                
+                <span class="metadata-pill metadata-servings">👥 4 servings</span>
+                
+                
+                
+                
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-course">🍽️ Main</span>
+                
+
+                
+                <span class="metadata-pill metadata-prep">⏱️ Prep Time: 15 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cook">🔥 Cook Time: 45 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cuisine">🌍 American</span>
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-author">👤 Caitlin Shoemaker</span>
+                
+
+                
+<span class="metadata-pill metadata-source">📖 <a href="https://frommybowl.com/black-bean-burrito-bowls" class="text-info hover:underline ml-1" target="_blank" rel="noopener noreferrer">frommybowl.com</a></span>
+
+
+                <!-- Custom metadata -->
+                
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div id="recipe-body" class="grid md:grid-cols-3 gap-8 mb-8">
+        <div class="md:col-span-1">
+            <div class="card p-6">
+                <h2 class="text-title font-bold mb-4 text-accent-text">🥘 Ingredients</h2>
+                
+                <!-- Fallback to original flat list for recipes without sections -->
+                <ul class="ingredient-list space-y-3">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">brown rice</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: dry">(dry)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 cup, 1 cup, 1 cup
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">cherry tomatoes</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: sliced">(sliced)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 1/2 cups
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">chipotle garlic black beans</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: cooked">(cooked)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2-3 cups, 2-3 cups
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">cilantro</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">corn</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: Fresh, shucked and sliced off of the cob">(Fresh, shucked and sliced off of the cob)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3 ears, 3 ears, 3 ears, 3 ears, 3 ears, 3 ears, 3 ears, 3 ears, 3 ears
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">fresh avocado</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">kale</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: chopped">(chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            5 cups, 5 cups, 5 cups, 5 cups
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">lime juice</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            Juice of 1 Lime
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">lime zest</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/2 tsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">red onion</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: diced">(diced)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">vegan chipotle mayo</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: plus more for topping, plus more for topping">(plus more for topping, plus more for topping)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/4 cup, 1/4 cup, 1/4 cup
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">water</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/3 cup, 1 3/4 cups
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+
+                
+                <h2 class="text-title font-bold mt-6 mb-4 text-text">🍳 Cookware</h2>
+                <ul class="cookware-list ingredient-list space-y-2">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">pot</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                </ul>
+                
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="card p-6" data-recipe-path="Dinner/Chipotle Black Bean Burrito Bowls with Seared Corn">
+                
+                
+                
+                <ol class="step-list space-y-4 ">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        First, prep your 
+                                        <span class="ingredient-badge">brown rice</span>
+                                        . Add the 
+                                        <span class="ingredient-badge">brown rice</span>
+                                         to a 
+                                        <span class="cookware-badge">pot</span>
+                                         with 
+                                        <span class="ingredient-badge">water</span>
+                                        ; bring the mixture to a boil, cover, and then simmer on low heat for 
+                                        <span class="timer-badge" data-timer data-timer-key="0-1-9" data-seconds="2700" data-display="45 minutes" data-section="" data-step="1" role="button" tabindex="0">⏱️ 45 minutes</span>
+                                        . You can also cook your 
+                                        <span class="ingredient-badge">chipotle garlic black beans</span>
+                                         here as well, if you haven’t already.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            brown rice: 1 cup <span class="italic text-faint break-words" aria-label="preparation: dry">(dry)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            brown rice: 1 cup,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            water: 1 3/4 cups,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            chipotle garlic black beans: 2-3 cups <span class="italic text-faint break-words" aria-label="preparation: cooked">(cooked)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In the meantime, wash and prep your 
+                                        <span class="ingredient-badge">kale</span>
+                                         Veggies. Add the chopped 
+                                        <span class="ingredient-badge">kale</span>
+                                         to a large bowl with 
+                                        <span class="ingredient-badge">vegan chipotle mayo</span>
+                                        ; use your hands to massage the 
+                                        <span class="ingredient-badge">vegan chipotle mayo</span>
+                                         into the 
+                                        <span class="ingredient-badge">kale</span>
+                                         for a minute or so, adding more dressing as necessary. Set aside on the counter or fridge, if you’d like it to be cold for serving.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            kale: 5 cups <span class="italic text-faint break-words" aria-label="preparation: chopped">(chopped)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            kale: 5 cups,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            vegan chipotle mayo: 1/4 cup <span class="italic text-faint break-words" aria-label="preparation: plus more for topping">(plus more for topping)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            vegan chipotle mayo: 1/4 cup,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            kale: 5 cups
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">3</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Next, prepare the Seared 
+                                        <span class="ingredient-badge">corn</span>
+                                        . Add the 
+                                        <span class="ingredient-badge">corn</span>
+                                         and 
+                                        <span class="ingredient-badge">lime zest</span>
+                                         to a large non-stick pot over Medium-High Heat. My 
+                                        <span class="ingredient-badge">corn</span>
+                                         was very juicy so I did not need to add any water to get this “started”, but if your 
+                                        <span class="ingredient-badge">corn</span>
+                                         is dry, add 
+                                        <span class="ingredient-badge">water</span>
+                                         to the pot as well to get things going. “Sear” the 
+                                        <span class="ingredient-badge">corn</span>
+                                         for 
+                                        <span class="timer-badge">⏱️ 10 - 12 minutes</span>
+                                        , stirring occasionally to ensure that all sides are evenly cooking. The 
+                                        <span class="ingredient-badge">corn</span>
+                                         will gradually become brown around the edges, and you may have some brown marks on the bottom of the pot – don’t worry though, this is creating flavor!
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears <span class="italic text-faint break-words" aria-label="preparation: Fresh, shucked and sliced off of the cob">(Fresh, shucked and sliced off of the cob)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            lime zest: 1/2 tsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            water: 1/3 cup,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">4</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Next, “de-glaze” the pot by adding the 
+                                        <span class="ingredient-badge">lime juice</span>
+                                         to it and quickly stirring it throughout the 
+                                        <span class="ingredient-badge">corn</span>
+                                        . This will remove the brown marks on the bottom of the pan and incorporate that flavor into the 
+                                        <span class="ingredient-badge">corn</span>
+                                        . Turn off the heat, add 
+                                        <span class="ingredient-badge">salt</span>
+                                         to taste, and set aside.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            lime juice: Juice of 1 Lime,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">5</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Finally, assemble each bowl. Place your desired amount of Massaged Chipotle 
+                                        <span class="ingredient-badge">kale</span>
+                                        , 
+                                        <span class="ingredient-badge">chipotle garlic black beans</span>
+                                        , 
+                                        <span class="ingredient-badge">brown rice</span>
+                                        , and Seared 
+                                        <span class="ingredient-badge">corn</span>
+                                         into each bowl. Top with 
+                                        <span class="ingredient-badge">cherry tomatoes</span>
+                                        , 
+                                        <span class="ingredient-badge">fresh avocado</span>
+                                        , 
+                                        <span class="ingredient-badge">cilantro</span>
+                                        , and 
+                                        <span class="ingredient-badge">red onion</span>
+                                         for garnish, and an extra drizzle of 
+                                        <span class="ingredient-badge">vegan chipotle mayo</span>
+                                        . Refrigerate leftovers in an airtight container for up to 7 days.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            kale: 5 cups,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            chipotle garlic black beans: 2-3 cups,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            brown rice: 1 cup,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            corn: 3 ears,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            cherry tomatoes: 1 1/2 cups <span class="italic text-faint break-words" aria-label="preparation: sliced">(sliced)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            fresh avocado,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            cilantro,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            red onion: 1 <span class="italic text-faint break-words" aria-label="preparation: diced">(diced)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            vegan chipotle mayo: 1/4 cup <span class="italic text-faint break-words" aria-label="preparation: plus more for topping">(plus more for topping)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="cooking-mode-data" type="application/json">
+{"image":"https://frommybowl.com/wp-content/uploads/2018/09/Chipotle_Black_Bean_Burrito_Bowls_Seared_Corn-11-225x225.jpg","name":"Chipotle Black Bean Burrito Bowls with Seared Corn","noteLabel":"Note","optionalLabel":"(optional)","scale":1.0,"sections":[{"ingredients":[{"name":"water","note":null,"optional":false,"quantity":"1 3/4","unit":"cups"},{"name":"water","note":null,"optional":false,"quantity":"1/3 cup","unit":null},{"name":"salt","note":null,"optional":false,"quantity":null,"unit":null},{"name":"brown rice","note":"dry","optional":false,"quantity":"1 cup","unit":null},{"name":"brown rice","note":null,"optional":false,"quantity":"1 cup","unit":null},{"name":"brown rice","note":null,"optional":false,"quantity":"1 cup","unit":null},{"name":"cherry tomatoes","note":"sliced","optional":false,"quantity":"1 1/2 cups","unit":null},{"name":"chipotle garlic black beans","note":"cooked","optional":false,"quantity":"2-3 cups","unit":null},{"name":"chipotle garlic black beans","note":null,"optional":false,"quantity":"2-3 cups","unit":null},{"name":"cilantro","note":null,"optional":false,"quantity":null,"unit":null},{"name":"corn","note":"Fresh, shucked and sliced off of the cob","optional":false,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"optional":false,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"optional":false,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"optional":false,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"optional":false,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"optional":false,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"optional":false,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"optional":false,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"optional":false,"quantity":"3 ears","unit":null},{"name":"fresh avocado","note":null,"optional":false,"quantity":null,"unit":null},{"name":"kale","note":"chopped","optional":false,"quantity":"5 cups","unit":null},{"name":"kale","note":null,"optional":false,"quantity":"5 cups","unit":null},{"name":"kale","note":null,"optional":false,"quantity":"5 cups","unit":null},{"name":"kale","note":null,"optional":false,"quantity":"5 cups","unit":null},{"name":"lime juice","note":null,"optional":false,"quantity":"Juice of 1 Lime","unit":null},{"name":"lime zest","note":null,"optional":false,"quantity":"1/2 tsp","unit":null},{"name":"red onion","note":"diced","optional":false,"quantity":"1","unit":null},{"name":"vegan chipotle mayo","note":"plus more for topping","optional":false,"quantity":"1/4 cup","unit":null},{"name":"vegan chipotle mayo","note":null,"optional":false,"quantity":"1/4 cup","unit":null},{"name":"vegan chipotle mayo","note":"plus more for topping","optional":false,"quantity":"1/4 cup","unit":null}],"items":[{"globalNumber":1,"image":null,"ingredients":[{"name":"brown rice","note":"dry","quantity":"1 cup","unit":null},{"name":"brown rice","note":null,"quantity":"1 cup","unit":null},{"name":"water","note":null,"quantity":"1 3/4","unit":"cups"},{"name":"chipotle garlic black beans","note":"cooked","quantity":"2-3 cups","unit":null}],"number":1,"type":"step"},{"globalNumber":2,"image":null,"ingredients":[{"name":"kale","note":"chopped","quantity":"5 cups","unit":null},{"name":"kale","note":null,"quantity":"5 cups","unit":null},{"name":"vegan chipotle mayo","note":"plus more for topping","quantity":"1/4 cup","unit":null},{"name":"vegan chipotle mayo","note":null,"quantity":"1/4 cup","unit":null},{"name":"kale","note":null,"quantity":"5 cups","unit":null}],"number":2,"type":"step"},{"globalNumber":3,"image":null,"ingredients":[{"name":"corn","note":"Fresh, shucked and sliced off of the cob","quantity":"3 ears","unit":null},{"name":"corn","note":null,"quantity":"3 ears","unit":null},{"name":"lime zest","note":null,"quantity":"1/2 tsp","unit":null},{"name":"corn","note":null,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"quantity":"3 ears","unit":null},{"name":"water","note":null,"quantity":"1/3 cup","unit":null},{"name":"corn","note":null,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"quantity":"3 ears","unit":null}],"number":3,"type":"step"},{"globalNumber":4,"image":null,"ingredients":[{"name":"lime juice","note":null,"quantity":"Juice of 1 Lime","unit":null},{"name":"corn","note":null,"quantity":"3 ears","unit":null},{"name":"corn","note":null,"quantity":"3 ears","unit":null},{"name":"salt","note":null,"quantity":null,"unit":null}],"number":4,"type":"step"},{"globalNumber":5,"image":null,"ingredients":[{"name":"kale","note":null,"quantity":"5 cups","unit":null},{"name":"chipotle garlic black beans","note":null,"quantity":"2-3 cups","unit":null},{"name":"brown rice","note":null,"quantity":"1 cup","unit":null},{"name":"corn","note":null,"quantity":"3 ears","unit":null},{"name":"cherry tomatoes","note":"sliced","quantity":"1 1/2 cups","unit":null},{"name":"fresh avocado","note":null,"quantity":null,"unit":null},{"name":"cilantro","note":null,"quantity":null,"unit":null},{"name":"red onion","note":"diced","quantity":"1","unit":null},{"name":"vegan chipotle mayo","note":"plus more for topping","quantity":"1/4 cup","unit":null}],"number":5,"type":"step"}],"name":null,"stepOffset":0}]}
+</script>
+
+
+
+        </main>
+
+        
+
+        
+        <footer class="mt-12 mb-6 text-center text-sm text-faint print:hidden">
+            Built with
+            <a href="https://cooklang.org/cli/" class="text-accent-text hover:underline" target="_blank" rel="noopener">CookCLI</a>
+            
+            &middot;
+            <a href="https://github.com/robwhitlock666/recipes" class="text-accent-text hover:underline" target="_blank" rel="noopener">View source</a>
+            
+        </footer>
+        
+    </div>
+
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+
+    
+    <script>window.__PREFIX__ = "../..";</script>
+    <script src="../../static/js/search.js"></script>
+    
+
+    <!-- URL prefix for JavaScript -->
+    <script>
+        window.__PREFIX__ = "../..";
+        window.__STATIC_MODE__ = true;
+        window.__STRINGS__ = { close: "Close" };
+        // Bring the visitor back to this page after signing in.
+        document.querySelectorAll('[data-login-link]').forEach((link) => {
+            const prefix = window.__PREFIX__;
+            const path = location.pathname.startsWith(prefix)
+                ? location.pathname.slice(prefix.length)
+                : location.pathname;
+            if (path === '/login') return;
+            link.href = `${prefix}/login?next=${encodeURIComponent((path || '/') + location.search)}`;
+        });
+    </script>
+
+    <!-- Keyboard shortcuts -->
+    <script src="../../static/js/keyboard-shortcuts.js"></script>
+    <!-- Expose showShortcutsHelp globally for the help button -->
+    <script>
+        // showShortcutsHelp is defined in keyboard-shortcuts.js
+        // This ensures it's available for the onclick handler
+        if (typeof showShortcutsHelp === 'undefined') {
+            window.showShortcutsHelp = function() {
+                console.warn('Keyboard shortcuts not loaded');
+            };
+        }
+    </script>
+
+    
+<link rel="stylesheet" href="../../static/css/cooking-mode.css">
+<script src="../../static/js/cooking-mode.js"></script>
+<script src="../../static/js/timers.js"></script>
+
+</body>
+</html>

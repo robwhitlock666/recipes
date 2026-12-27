@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beef Broccoli Noodle Stir Fry - Cook</title>
+    <link rel="icon" type="image/x-icon" href="../../static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/apple-touch-icon.png">
+    <link rel="manifest" href="../../static/site.webmanifest">
+    
+    <link href="../../static/css/output.css" rel="stylesheet">
+    <script>
+        // Check for saved theme preference, or check for prefers-color-scheme, or default to light
+        const theme = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        // False for a guest, or a role below shopper, on a server that requires signing in.
+        window.__CAN_EDIT_LISTS__ = true;
+        // `--recipes-only` and nobody signed in: no shopping list or pantry.
+        window.__RECIPES_ONLY__ = false;
+    </script>
+    
+    <style>
+        .viewport {
+            width: 100%;
+            max-width: 72rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search result keyboard selection. --surface-sunk alone is barely
+           visible against --surface in dark mode, so the accent bar carries
+           the signal. */
+        #search-results a.search-selected {
+            background: var(--accent-soft);
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        @media print {
+            /* Token values are reset to light in input.css; this resets the
+               browser's own defaults so unstyled text is dark too. */
+            html.dark, html {
+                color-scheme: light !important;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .viewport {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide navigation and non-essential elements */
+            nav, #search-container, #search-input, #search-results, .print\:hidden, .breadcrumb {
+                display: none !important;
+            }
+
+            /* Hide all navigation links */
+            a[href="../../"] {
+                display: none !important;
+            }
+
+            /* Recipe layout for print: one column */
+            .grid {
+                display: block !important;
+            }
+
+            .md\:col-span-1, .md\:col-span-2 {
+                page-break-inside: avoid;
+                width: 100% !important;
+            }
+
+            /* Square corners on paper */
+            .card, .step-box, .ingredient-row, .recipe-note, .rounded-xl {
+                border-radius: 0 !important;
+            }
+
+            /* Step numbers */
+            .step-number {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Images */
+            img {
+                max-height: 300px !important;
+                max-width: 100% !important;
+                height: auto !important;
+                object-fit: contain !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            /* Recipe sections on same page if possible */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ol, ul {
+                page-break-inside: avoid;
+            }
+
+            /* Compact spacing */
+            .mb-8, .mb-6, .mb-4 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .p-6 {
+                padding: 0.5rem !important;
+            }
+
+            /* Recipe header */
+            h1 {
+                color: #000 !important;
+                font-size: 1.5rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Shopping list print styles */
+            .lg\:w-2\/5, .xl\:w-1\/3 {
+                display: none !important;
+            }
+
+            #shopping-list-results {
+                font-size: 11pt !important;
+                line-height: 1.2 !important;
+            }
+
+            #shopping-list-results input[type="checkbox"] {
+                display: none !important;
+            }
+
+            #shopping-list-results li .flex-1 {
+                width: auto !important;
+                flex: 1 1 0% !important;
+            }
+
+            #shopping-list-results label {
+                cursor: default !important;
+            }
+
+            #shopping-list-results h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #shopping-list-results .space-y-2 > * + *,
+            #shopping-list-results ul > * + * {
+                margin-top: 0 !important;
+            }
+
+            #shopping-list-results li {
+                padding: 0 !important;
+                line-height: 1.3 !important;
+                border-bottom: 1px dotted #ccc;
+            }
+
+            #shopping-list-results .card {
+                margin-bottom: 0.15rem !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            /* Menu print styles */
+            #menu-content {
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+            }
+
+            #menu-content h1 {
+                font-size: 14pt !important;
+                margin-bottom: 0.25rem !important;
+                color: #000 !important;
+            }
+
+            #menu-content .space-y-6 > * + * {
+                margin-top: 0.3rem !important;
+            }
+
+            #menu-content .menu-section {
+                border: 1px solid #ccc !important;
+                border-radius: 0 !important;
+                page-break-inside: avoid;
+            }
+
+            #menu-content .menu-section-header {
+                background: #eee !important;
+                color: #000 !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-header h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+            }
+
+            #menu-content .menu-section-body {
+                padding: 0.25rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-body .space-y-2 > * + *,
+            #menu-content .menu-section-body > * + * {
+                margin-top: 0.05rem !important;
+            }
+
+            #menu-content .menu-section-body h3 {
+                font-size: 10pt !important;
+                margin-top: 0.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            #menu-content .menu-section-body .pl-6 {
+                padding-left: 1rem !important;
+            }
+
+            /* Preserve word spacing in flex lines */
+            #menu-content .menu-section-body .flex {
+                gap: 0.25em !important;
+            }
+
+            #menu-content .ingredient-badge {
+                font-weight: bold !important;
+                color: #000 !important;
+            }
+
+            #menu-content a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-text">
+    <div class="viewport">
+        <nav class="nav-card relative">
+            <div class="px-3 lg:px-6 py-4 relative">
+                <div class="flex items-center justify-between flex-wrap gap-y-3">
+                    <a href="../../index.html" class="order-1 hidden md:flex items-center space-x-2">
+                        <img src="../../static/android-chrome-192x192.png" alt="Cook" class="brand-mark h-8 w-8 rounded-md" width="32" height="32">
+                    </a>
+
+                    <div class="relative z-50 order-2 flex-1 min-w-0 mr-2 md:ml-2 md:mr-4" id="search-container">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <input type="text"
+                               id="search-input"
+                               
+                               placeholder="Search recipes..."
+                               aria-label="Search recipes"
+                               class="search-input">
+                        
+                        <div id="search-results"
+                             class="absolute top-full mt-2 w-full card shadow-[var(--shadow-overlay)] hidden max-h-96 overflow-y-auto"
+                             style="z-index: 9999;">
+                        </div>
+                    </div>
+
+                    <div class="order-3 flex items-center gap-1 lg:gap-2">
+                        
+                        <div class="hidden md:flex items-center gap-1 mr-2 lg:mr-4">
+                            <a href="../../index.html"
+                               class="nav-pill active">
+                                Recipes
+                            </a>
+                            
+                            
+                        </div>
+                        
+                        <!-- Inline buttons on md+ screens -->
+                        
+                        <button onclick="showShortcutsHelp()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="toggleTheme()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Toggle theme">
+                            <svg class="hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <svg class="block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Overflow menu for small screens -->
+                        <div class="relative md:hidden ml-auto" id="more-menu-container">
+                            <button onclick="document.getElementById('more-dropdown').classList.toggle('hidden')" class="icon-btn" aria-label="More options">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                </svg>
+                            </button>
+                            <div id="more-dropdown" class="hidden absolute right-0 mt-2 w-56 card shadow-[var(--shadow-overlay)] z-50 py-1">
+                                
+                                <a href="../../index.html" class="menu-item active">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 3.5h12a2 2 0 0 1 2 2V21H7a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 18a3 3 0 0 1 3-3h12M9 8h5M9 11h5"/>
+                                    </svg>
+                                    <span>Recipes</span>
+                                </a>
+                                
+                                
+                                <div class="border-t border-line my-1"></div>
+                                
+                                
+                                
+                                <button onclick="showShortcutsHelp(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Keyboard Shortcuts</span>
+                                </button>
+                                <button onclick="toggleTheme(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                                    <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                                    <span>Toggle Theme</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","cookTime":"PT20M","description":"This Beef Broccoli Noodle Stir Fry is easy to make, tasty and everyone's favorite! Ready in only 30 minutes, this flavorful dish packs a punch!","image":"https://www.jocooks.com/wp-content/uploads/2017/03/beef-broccoli-noodle-stir-fry-1-4.jpg","keywords":"beef and broccoli, beef broccoli, beef broccoli noodle stir fry","name":"Beef Broccoli Noodle Stir Fry","prepTime":"PT10M","recipeCategory":"Dinner, Lunch, Main Course","recipeCuisine":"Asian","recipeIngredient":["1/2 teaspoon black pepper","10 ounces broccoli florets (cut into small bite-size pieces, about 4 cups)","1 tbsp chili garlic sauce","1 tbsp cornstarch","1 egg yolk","1 lb flank steak (thinly sliced)","4 cloves garlic (minced)","1 onion (sliced)","2 tbsp oyster sauce","2 tbsp peanut oil","1 red bell pepper (sliced into thin strips)","1/2 teaspoon salt","3 1/2 ounces shiitake mushrooms (sliced)","20 ounces udon noodles (cooked)","0.833 cups water"],"recipeInstructions":[{"@type":"HowToStep","text":"In a small bowl, whisk together oyster sauce, chili garlic sauce, salt, black pepper, and water. Set aside."},{"@type":"HowToStep","text":"In another larger bowl, add flank steak, garlic, cornstarch, egg yolk, salt, and black pepper, then toss everything together."},{"@type":"HowToStep","text":"In a skillet or wok, heat peanut oil. Add about half of the beef and stir-fry it for about 3 minutes or until it starts to brown. You will need to do this in a couple batches as you don't want the steak pieces to stick to each other. Also, if you need more oil after the first batch, feel free to add some more. Transfer the beef to a plate and set aside."},{"@type":"HowToStep","text":"In the same skillet, heat the remaining peanut oil. Add onion and shiitake mushrooms to the skillet and cook for about 5 minutes until the onion softens and the mushrooms start to brown."},{"@type":"HowToStep","text":"Add red bell pepper, broccoli florets, and water to the skillet and cook for another 8 minutes or so until the broccoli is tender-crisp."},{"@type":"HowToStep","text":"Add udon noodles and the beef to the skillet along with the reserved oyster sauce mixture, and toss well. Cook for another 1 minute until the sauce thickens a bit, then serve."}],"recipeYield":"4"}</script>
+<div>
+    <nav class="mb-4 breadcrumb print:hidden">
+        <ol class="flex items-center space-x-2 text-sm text-muted">
+            <li><a href="../../index.html" class="hover:text-text">Recipes</a></li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <a href="../../directory/Dinner.html" class="hover:text-text">Dinner</a>
+                
+            </li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <span class="text-text">Beef Broccoli Noodle Stir Fry</span>
+                
+            </li>
+            
+        </ol>
+    </nav>
+
+    <div class="mb-8">
+        <!-- Recipe image if available -->
+        
+        <div class="mb-6 max-w-4xl mx-auto flex justify-center">
+            <img src="https://www.jocooks.com/wp-content/uploads/2017/03/beef-broccoli-noodle-stir-fry-1-4.jpg" alt="Beef Broccoli Noodle Stir Fry" class="rounded-xl shadow-[var(--shadow-card)] max-w-full h-auto max-h-[500px]">
+        </div>
+        
+
+        <!-- Title bar with scale and shopping list button -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 print:flex-row print:items-center">
+            <h1 class="text-display font-bold text-text print:text-2xl">
+                Beef Broccoli Noodle Stir Fry
+            </h1>
+            
+            <div class="flex flex-wrap items-center gap-2 lg:gap-3 print:hidden">
+                
+                <button id="start-cooking-btn" onclick="startCookingMode()" class="btn btn-primary" title="Start Cooking">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="hidden lg:inline">Cook</span>
+                </button>
+                
+                <a href="../../recipe/Dinner/Beef Broccoli Noodle Stir Fry.cook" download class="btn" title="Download .cook source">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                    <span class="hidden lg:inline">.cook</span>
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Recipe info section -->
+        <div class="space-y-4">
+            <!-- Tags row -->
+            
+            <div class="flex flex-wrap gap-2">
+                
+                <a href="../../tag/beef%20and%20broccoli.html" class="tag tag-link">#beef and broccoli</a>
+                
+                <a href="../../tag/beef%20broccoli.html" class="tag tag-link">#beef broccoli</a>
+                
+                <a href="../../tag/beef%20broccoli%20noodle%20stir%20fry.html" class="tag tag-link">#beef broccoli noodle stir fry</a>
+                
+            </div>
+            
+
+            
+
+            <!-- Description if present -->
+            
+            <div class="recipe-note">
+                <p class="m-0">This Beef Broccoli Noodle Stir Fry is easy to make, tasty and everyone&#x27;s favorite! Ready in only 30 minutes, this flavorful dish packs a punch!</p>
+            </div>
+            
+
+            <!-- Metadata row -->
+            <div id="metadata-container" class="flex flex-wrap gap-3">
+                
+                <span class="metadata-pill metadata-servings">👥 4 servings</span>
+                
+                
+                
+                
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-course">🍽️ Dinner, Lunch, Main Course</span>
+                
+
+                
+                <span class="metadata-pill metadata-prep">⏱️ Prep Time: 10 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cook">🔥 Cook Time: 20 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cuisine">🌍 Asian</span>
+                
+
+                
+                
+
+                
+                
+
+                
+<span class="metadata-pill metadata-source">📖 <a href="https://www.jocooks.com/recipes/beef-broccoli-noodle-stir-fry" class="text-info hover:underline ml-1" target="_blank" rel="noopener noreferrer">www.jocooks.com</a></span>
+
+
+                <!-- Custom metadata -->
+                
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div id="recipe-body" class="grid md:grid-cols-3 gap-8 mb-8">
+        <div class="md:col-span-1">
+            <div class="card p-6">
+                <h2 class="text-title font-bold mb-4 text-accent-text">🥘 Ingredients</h2>
+                
+                <!-- Fallback to original flat list for recipes without sections -->
+                <ul class="ingredient-list space-y-3">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">black pepper</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/2 teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">broccoli florets</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: cut into small bite-size pieces, about 4 cups">(cut into small bite-size pieces, about 4 cups)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            10 ounces
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">chili garlic sauce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">cornstarch</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">egg yolk</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">flank steak</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: thinly sliced">(thinly sliced)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 lb
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">garlic</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: minced">(minced)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            4 cloves
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">onion</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: sliced">(sliced)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">oyster sauce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">peanut oil</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">red bell pepper</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: sliced into thin strips">(sliced into thin strips)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/2 teaspoon
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">shiitake mushrooms</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: sliced">(sliced)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3 1/2 ounces
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">udon noodles</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: cooked">(cooked)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            20 ounces
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">water</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            0.833 cups
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+
+                
+                <h2 class="text-title font-bold mt-6 mb-4 text-text">🍳 Cookware</h2>
+                <ul class="cookware-list ingredient-list space-y-2">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">skillet</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">wok</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                </ul>
+                
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="card p-6" data-recipe-path="Dinner/Beef Broccoli Noodle Stir Fry">
+                
+                
+                
+                <ol class="step-list space-y-4 ">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In a small bowl, whisk together 
+                                        <span class="ingredient-badge">oyster sauce</span>
+                                        , 
+                                        <span class="ingredient-badge">chili garlic sauce</span>
+                                        , 
+                                        <span class="ingredient-badge">salt</span>
+                                        , 
+                                        <span class="ingredient-badge">black pepper</span>
+                                        , and 
+                                        <span class="ingredient-badge">water</span>
+                                        . Set aside.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            oyster sauce: 2 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            chili garlic sauce: 1 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt: 1/4 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            black pepper: 1/4 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            water: 1/2 cups
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In another larger bowl, add 
+                                        <span class="ingredient-badge">flank steak</span>
+                                        , 
+                                        <span class="ingredient-badge">garlic</span>
+                                        , 
+                                        <span class="ingredient-badge">cornstarch</span>
+                                        , 
+                                        <span class="ingredient-badge">egg yolk</span>
+                                        , 
+                                        <span class="ingredient-badge">salt</span>
+                                        , and 
+                                        <span class="ingredient-badge">black pepper</span>
+                                        , then toss everything together.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            flank steak: 1 lb <span class="italic text-faint break-words" aria-label="preparation: thinly sliced">(thinly sliced)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            garlic: 4 cloves <span class="italic text-faint break-words" aria-label="preparation: minced">(minced)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            cornstarch: 1 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            egg yolk: 1,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt: 1/4 teaspoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            black pepper: 1/4 teaspoon
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">3</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In a 
+                                        <span class="cookware-badge">skillet</span>
+                                         or 
+                                        <span class="cookware-badge">wok</span>
+                                        , heat 
+                                        <span class="ingredient-badge">peanut oil</span>
+                                        . Add about half of the beef and stir-fry it for about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-3-7" data-seconds="180" data-display="3 minutes" data-section="" data-step="3" role="button" tabindex="0">⏱️ 3 minutes</span>
+                                         or until it starts to brown. You will need to do this in a couple batches as you don&#x27;t want the steak pieces to stick to each other. Also, if you need more oil after the first batch, feel free to add some more. Transfer the beef to a plate and set aside.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            peanut oil: 1 tbsp
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">4</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In the same skillet, heat the remaining 
+                                        <span class="ingredient-badge">peanut oil</span>
+                                        . Add 
+                                        <span class="ingredient-badge">onion</span>
+                                         and 
+                                        <span class="ingredient-badge">shiitake mushrooms</span>
+                                         to the skillet and cook for about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-4-7" data-seconds="300" data-display="5 minutes" data-section="" data-step="4" role="button" tabindex="0">⏱️ 5 minutes</span>
+                                         until the onion softens and the mushrooms start to brown.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            peanut oil: 1 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            onion: 1 <span class="italic text-faint break-words" aria-label="preparation: sliced">(sliced)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            shiitake mushrooms: 3 1/2 ounces <span class="italic text-faint break-words" aria-label="preparation: sliced">(sliced)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">5</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Add 
+                                        <span class="ingredient-badge">red bell pepper</span>
+                                        , 
+                                        <span class="ingredient-badge">broccoli florets</span>
+                                        , and 
+                                        <span class="ingredient-badge">water</span>
+                                         to the skillet and cook for another 
+                                        <span class="timer-badge" data-timer data-timer-key="0-5-7" data-seconds="480" data-display="8 minutes" data-section="" data-step="5" role="button" tabindex="0">⏱️ 8 minutes</span>
+                                         or so until the broccoli is tender-crisp.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            red bell pepper: 1 <span class="italic text-faint break-words" aria-label="preparation: sliced into thin strips">(sliced into thin strips)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            broccoli florets: 10 ounces <span class="italic text-faint break-words" aria-label="preparation: cut into small bite-size pieces, about 4 cups">(cut into small bite-size pieces, about 4 cups)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            water: 1/3 cups
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">6</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Add 
+                                        <span class="ingredient-badge">udon noodles</span>
+                                         and the beef to the skillet along with the reserved oyster sauce mixture, and toss well. Cook for another 
+                                        <span class="timer-badge" data-timer data-timer-key="0-6-3" data-seconds="60" data-display="1 minute" data-section="" data-step="6" role="button" tabindex="0">⏱️ 1 minute</span>
+                                         until the sauce thickens a bit, then serve.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            udon noodles: 20 ounces <span class="italic text-faint break-words" aria-label="preparation: cooked">(cooked)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="cooking-mode-data" type="application/json">
+{"image":"https://www.jocooks.com/wp-content/uploads/2017/03/beef-broccoli-noodle-stir-fry-1-4.jpg","name":"Beef Broccoli Noodle Stir Fry","noteLabel":"Note","optionalLabel":"(optional)","scale":1.0,"sections":[{"ingredients":[{"name":"garlic","note":"minced","optional":false,"quantity":"4","unit":"cloves"},{"name":"red bell pepper","note":"sliced into thin strips","optional":false,"quantity":"1","unit":null},{"name":"water","note":null,"optional":false,"quantity":"1/2","unit":"cups"},{"name":"water","note":null,"optional":false,"quantity":"1/3","unit":"cups"},{"name":"black pepper","note":null,"optional":false,"quantity":"1/4","unit":"teaspoon"},{"name":"black pepper","note":null,"optional":false,"quantity":"1/4","unit":"teaspoon"},{"name":"salt","note":null,"optional":false,"quantity":"1/4","unit":"teaspoon"},{"name":"salt","note":null,"optional":false,"quantity":"1/4","unit":"teaspoon"},{"name":"oyster sauce","note":null,"optional":false,"quantity":"2","unit":"tbsp"},{"name":"broccoli florets","note":"cut into small bite-size pieces, about 4 cups","optional":false,"quantity":"10","unit":"ounces"},{"name":"chili garlic sauce","note":null,"optional":false,"quantity":"1","unit":"tbsp"},{"name":"cornstarch","note":null,"optional":false,"quantity":"1","unit":"tbsp"},{"name":"egg yolk","note":null,"optional":false,"quantity":"1","unit":null},{"name":"flank steak","note":"thinly sliced","optional":false,"quantity":"1","unit":"lb"},{"name":"onion","note":"sliced","optional":false,"quantity":"1","unit":null},{"name":"peanut oil","note":null,"optional":false,"quantity":"1","unit":"tbsp"},{"name":"peanut oil","note":null,"optional":false,"quantity":"1","unit":"tbsp"},{"name":"shiitake mushrooms","note":"sliced","optional":false,"quantity":"3 1/2","unit":"ounces"},{"name":"udon noodles","note":"cooked","optional":false,"quantity":"20","unit":"ounces"}],"items":[{"globalNumber":1,"image":null,"ingredients":[{"name":"oyster sauce","note":null,"quantity":"2","unit":"tbsp"},{"name":"chili garlic sauce","note":null,"quantity":"1","unit":"tbsp"},{"name":"salt","note":null,"quantity":"1/4","unit":"teaspoon"},{"name":"black pepper","note":null,"quantity":"1/4","unit":"teaspoon"},{"name":"water","note":null,"quantity":"1/2","unit":"cups"}],"number":1,"type":"step"},{"globalNumber":2,"image":null,"ingredients":[{"name":"flank steak","note":"thinly sliced","quantity":"1","unit":"lb"},{"name":"garlic","note":"minced","quantity":"4","unit":"cloves"},{"name":"cornstarch","note":null,"quantity":"1","unit":"tbsp"},{"name":"egg yolk","note":null,"quantity":"1","unit":null},{"name":"salt","note":null,"quantity":"1/4","unit":"teaspoon"},{"name":"black pepper","note":null,"quantity":"1/4","unit":"teaspoon"}],"number":2,"type":"step"},{"globalNumber":3,"image":null,"ingredients":[{"name":"peanut oil","note":null,"quantity":"1","unit":"tbsp"}],"number":3,"type":"step"},{"globalNumber":4,"image":null,"ingredients":[{"name":"peanut oil","note":null,"quantity":"1","unit":"tbsp"},{"name":"onion","note":"sliced","quantity":"1","unit":null},{"name":"shiitake mushrooms","note":"sliced","quantity":"3 1/2","unit":"ounces"}],"number":4,"type":"step"},{"globalNumber":5,"image":null,"ingredients":[{"name":"red bell pepper","note":"sliced into thin strips","quantity":"1","unit":null},{"name":"broccoli florets","note":"cut into small bite-size pieces, about 4 cups","quantity":"10","unit":"ounces"},{"name":"water","note":null,"quantity":"1/3","unit":"cups"}],"number":5,"type":"step"},{"globalNumber":6,"image":null,"ingredients":[{"name":"udon noodles","note":"cooked","quantity":"20","unit":"ounces"}],"number":6,"type":"step"}],"name":null,"stepOffset":0}]}
+</script>
+
+
+
+        </main>
+
+        
+
+        
+        <footer class="mt-12 mb-6 text-center text-sm text-faint print:hidden">
+            Built with
+            <a href="https://cooklang.org/cli/" class="text-accent-text hover:underline" target="_blank" rel="noopener">CookCLI</a>
+            
+            &middot;
+            <a href="https://github.com/robwhitlock666/recipes" class="text-accent-text hover:underline" target="_blank" rel="noopener">View source</a>
+            
+        </footer>
+        
+    </div>
+
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+
+    
+    <script>window.__PREFIX__ = "../..";</script>
+    <script src="../../static/js/search.js"></script>
+    
+
+    <!-- URL prefix for JavaScript -->
+    <script>
+        window.__PREFIX__ = "../..";
+        window.__STATIC_MODE__ = true;
+        window.__STRINGS__ = { close: "Close" };
+        // Bring the visitor back to this page after signing in.
+        document.querySelectorAll('[data-login-link]').forEach((link) => {
+            const prefix = window.__PREFIX__;
+            const path = location.pathname.startsWith(prefix)
+                ? location.pathname.slice(prefix.length)
+                : location.pathname;
+            if (path === '/login') return;
+            link.href = `${prefix}/login?next=${encodeURIComponent((path || '/') + location.search)}`;
+        });
+    </script>
+
+    <!-- Keyboard shortcuts -->
+    <script src="../../static/js/keyboard-shortcuts.js"></script>
+    <!-- Expose showShortcutsHelp globally for the help button -->
+    <script>
+        // showShortcutsHelp is defined in keyboard-shortcuts.js
+        // This ensures it's available for the onclick handler
+        if (typeof showShortcutsHelp === 'undefined') {
+            window.showShortcutsHelp = function() {
+                console.warn('Keyboard shortcuts not loaded');
+            };
+        }
+    </script>
+
+    
+<link rel="stylesheet" href="../../static/css/cooking-mode.css">
+<script src="../../static/js/cooking-mode.js"></script>
+<script src="../../static/js/timers.js"></script>
+
+</body>
+</html>

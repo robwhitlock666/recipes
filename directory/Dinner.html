@@ -1,0 +1,5207 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes - Cook</title>
+    <link rel="icon" type="image/x-icon" href="../static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../static/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../static/apple-touch-icon.png">
+    <link rel="manifest" href="../static/site.webmanifest">
+    
+    <link href="../static/css/output.css" rel="stylesheet">
+    <script>
+        // Check for saved theme preference, or check for prefers-color-scheme, or default to light
+        const theme = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        // False for a guest, or a role below shopper, on a server that requires signing in.
+        window.__CAN_EDIT_LISTS__ = true;
+        // `--recipes-only` and nobody signed in: no shopping list or pantry.
+        window.__RECIPES_ONLY__ = false;
+    </script>
+    
+    <style>
+        .viewport {
+            width: 100%;
+            max-width: 72rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search result keyboard selection. --surface-sunk alone is barely
+           visible against --surface in dark mode, so the accent bar carries
+           the signal. */
+        #search-results a.search-selected {
+            background: var(--accent-soft);
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        @media print {
+            /* Token values are reset to light in input.css; this resets the
+               browser's own defaults so unstyled text is dark too. */
+            html.dark, html {
+                color-scheme: light !important;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .viewport {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide navigation and non-essential elements */
+            nav, #search-container, #search-input, #search-results, .print\:hidden, .breadcrumb {
+                display: none !important;
+            }
+
+            /* Hide all navigation links */
+            a[href="../"] {
+                display: none !important;
+            }
+
+            /* Recipe layout for print: one column */
+            .grid {
+                display: block !important;
+            }
+
+            .md\:col-span-1, .md\:col-span-2 {
+                page-break-inside: avoid;
+                width: 100% !important;
+            }
+
+            /* Square corners on paper */
+            .card, .step-box, .ingredient-row, .recipe-note, .rounded-xl {
+                border-radius: 0 !important;
+            }
+
+            /* Step numbers */
+            .step-number {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Images */
+            img {
+                max-height: 300px !important;
+                max-width: 100% !important;
+                height: auto !important;
+                object-fit: contain !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            /* Recipe sections on same page if possible */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ol, ul {
+                page-break-inside: avoid;
+            }
+
+            /* Compact spacing */
+            .mb-8, .mb-6, .mb-4 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .p-6 {
+                padding: 0.5rem !important;
+            }
+
+            /* Recipe header */
+            h1 {
+                color: #000 !important;
+                font-size: 1.5rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Shopping list print styles */
+            .lg\:w-2\/5, .xl\:w-1\/3 {
+                display: none !important;
+            }
+
+            #shopping-list-results {
+                font-size: 11pt !important;
+                line-height: 1.2 !important;
+            }
+
+            #shopping-list-results input[type="checkbox"] {
+                display: none !important;
+            }
+
+            #shopping-list-results li .flex-1 {
+                width: auto !important;
+                flex: 1 1 0% !important;
+            }
+
+            #shopping-list-results label {
+                cursor: default !important;
+            }
+
+            #shopping-list-results h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #shopping-list-results .space-y-2 > * + *,
+            #shopping-list-results ul > * + * {
+                margin-top: 0 !important;
+            }
+
+            #shopping-list-results li {
+                padding: 0 !important;
+                line-height: 1.3 !important;
+                border-bottom: 1px dotted #ccc;
+            }
+
+            #shopping-list-results .card {
+                margin-bottom: 0.15rem !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            /* Menu print styles */
+            #menu-content {
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+            }
+
+            #menu-content h1 {
+                font-size: 14pt !important;
+                margin-bottom: 0.25rem !important;
+                color: #000 !important;
+            }
+
+            #menu-content .space-y-6 > * + * {
+                margin-top: 0.3rem !important;
+            }
+
+            #menu-content .menu-section {
+                border: 1px solid #ccc !important;
+                border-radius: 0 !important;
+                page-break-inside: avoid;
+            }
+
+            #menu-content .menu-section-header {
+                background: #eee !important;
+                color: #000 !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-header h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+            }
+
+            #menu-content .menu-section-body {
+                padding: 0.25rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-body .space-y-2 > * + *,
+            #menu-content .menu-section-body > * + * {
+                margin-top: 0.05rem !important;
+            }
+
+            #menu-content .menu-section-body h3 {
+                font-size: 10pt !important;
+                margin-top: 0.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            #menu-content .menu-section-body .pl-6 {
+                padding-left: 1rem !important;
+            }
+
+            /* Preserve word spacing in flex lines */
+            #menu-content .menu-section-body .flex {
+                gap: 0.25em !important;
+            }
+
+            #menu-content .ingredient-badge {
+                font-weight: bold !important;
+                color: #000 !important;
+            }
+
+            #menu-content a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-text">
+    <div class="viewport">
+        <nav class="nav-card relative">
+            <div class="px-3 lg:px-6 py-4 relative">
+                <div class="flex items-center justify-between flex-wrap gap-y-3">
+                    <a href="../index.html" class="order-1 hidden md:flex items-center space-x-2">
+                        <img src="../static/android-chrome-192x192.png" alt="Cook" class="brand-mark h-8 w-8 rounded-md" width="32" height="32">
+                    </a>
+
+                    <div class="relative z-50 order-2 flex-1 min-w-0 mr-2 md:ml-2 md:mr-4" id="search-container">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <input type="text"
+                               id="search-input"
+                               
+                               placeholder="Search recipes..."
+                               aria-label="Search recipes"
+                               class="search-input">
+                        
+                        <div id="search-results"
+                             class="absolute top-full mt-2 w-full card shadow-[var(--shadow-overlay)] hidden max-h-96 overflow-y-auto"
+                             style="z-index: 9999;">
+                        </div>
+                    </div>
+
+                    <div class="order-3 flex items-center gap-1 lg:gap-2">
+                        
+                        <div class="hidden md:flex items-center gap-1 mr-2 lg:mr-4">
+                            <a href="../index.html"
+                               class="nav-pill active">
+                                Recipes
+                            </a>
+                            
+                            
+                        </div>
+                        
+                        <!-- Inline buttons on md+ screens -->
+                        
+                        <button onclick="showShortcutsHelp()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="toggleTheme()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Toggle theme">
+                            <svg class="hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <svg class="block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Overflow menu for small screens -->
+                        <div class="relative md:hidden ml-auto" id="more-menu-container">
+                            <button onclick="document.getElementById('more-dropdown').classList.toggle('hidden')" class="icon-btn" aria-label="More options">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                </svg>
+                            </button>
+                            <div id="more-dropdown" class="hidden absolute right-0 mt-2 w-56 card shadow-[var(--shadow-overlay)] z-50 py-1">
+                                
+                                <a href="../index.html" class="menu-item active">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 3.5h12a2 2 0 0 1 2 2V21H7a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 18a3 3 0 0 1 3-3h12M9 8h5M9 11h5"/>
+                                    </svg>
+                                    <span>Recipes</span>
+                                </a>
+                                
+                                
+                                <div class="border-t border-line my-1"></div>
+                                
+                                
+                                
+                                <button onclick="showShortcutsHelp(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Keyboard Shortcuts</span>
+                                </button>
+                                <button onclick="toggleTheme(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                                    <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                                    <span>Toggle Theme</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            
+<div>
+    
+    <nav class="mb-4">
+        <ol class="flex items-center space-x-2 text-sm text-muted">
+            <li><a href="../index.html" class="hover:text-text">Recipes</a></li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                <a href="../directory/Dinner.html" class="hover:text-text">Dinner</a>
+            </li>
+            
+        </ol>
+    </nav>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div class="flex items-center gap-2 min-w-0">
+            <h1 class="text-display font-bold text-text break-words min-w-0">
+                Dinner
+            </h1>
+            
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <div id="sort-controls" class="hidden items-center" title="Sort by:">
+    <label for="sort-field" class="sr-only">Sort by:</label><div class="relative">
+        <select id="sort-field" class="select rounded-r-none appearance-none pl-3 pr-9">
+            <option value="name">Name</option>
+            <option value="modified">Modified</option>
+            <option value="created" id="sort-created-option">Created</option>
+        </select>
+        <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+    </div>
+    <button id="sort-dir" type="button" class="btn rounded-l-none -ml-px px-3" aria-label="Toggle sort direction" title="Toggle sort direction">↑</button>
+</div>
+            <a href="../tags.html" id="all-tags" class="btn" aria-label="Tags">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12V4a1 1 0 011-1h8l9 9-9 9-9-9z"></path>
+                    <circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"></circle>
+                </svg><span class="hidden sm:inline" aria-hidden="true">Tags</span>
+            </a>
+            
+        </div>
+    </div>
+
+    
+    
+
+    <div id="recipes-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        
+        <a href="../recipe/Dinner/10-Minute Sausage Skillet with Cherry Tomatoes and Broccolini _ Epicurious.html"
+   data-type="recipe"
+   data-name="10-Minute Sausage Skillet with Cherry Tomatoes and Broccolini | Epicurious"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="italian|italian american|sausage|cherry tomato|garlic|thyme|broccoli-broccolini|main|dinner|nut free|dairy free|easy|quick|weeknight meals|one-pot meals|saute|epicurious|web"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://assets.epicurious.com/photos/59a999a1389c09538cc56291/16:9/w_7503,h_4220,c_limit/10-Minute-Meals-Sausage-dinner-2-15082017.jpg" alt="10-Minute Sausage Skillet with Cherry Tomatoes and Broccolini | Epicurious" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">10-Minute Sausage Skillet with Cherry Tomatoes and Broccolini | Epicurious</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 10 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="italian">italian</span>
+            
+            <span class="tag" data-tag="italian american">italian american</span>
+            
+            <span class="tag" data-tag="sausage">sausage</span>
+            
+            <span class="tag" data-tag="cherry tomato">cherry tomato</span>
+            
+            <span class="tag" data-tag="garlic">garlic</span>
+            
+            <span class="tag" data-tag="thyme">thyme</span>
+            
+            <span class="tag" data-tag="broccoli-broccolini">broccoli/broccolini</span>
+            
+            <span class="tag" data-tag="main">main</span>
+            
+            <span class="tag" data-tag="dinner">dinner</span>
+            
+            <span class="tag" data-tag="nut free">nut free</span>
+            
+            <span class="tag" data-tag="dairy free">dairy free</span>
+            
+            <span class="tag" data-tag="easy">easy</span>
+            
+            <span class="tag" data-tag="quick">quick</span>
+            
+            <span class="tag" data-tag="weeknight meals">weeknight meals</span>
+            
+            <span class="tag" data-tag="one-pot meals">one-pot meals</span>
+            
+            <span class="tag" data-tag="saute">saute</span>
+            
+            <span class="tag" data-tag="epicurious">epicurious</span>
+            
+            <span class="tag" data-tag="web">web</span>
+            
+            
+            <span class="text-xs text-faint">+15</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Alexs_Chicken_and_Capers.html"
+   data-type="recipe"
+   data-name="Alex&#x27;s Chicken and Capers"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="p-6">
+        <div class="recipe-card-icon">
+            <span>🍽️</span>
+        </div>
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Alex&#x27;s Chicken and Capers</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Asian chicken lettuce wraps recipe.html"
+   data-type="recipe"
+   data-name="Asian chicken lettuce wraps recipe"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="asian chicken lettuce wraps"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://iheartumami.com/wp-content/uploads/2018/12/Keto-Chicken-Lettuce-Wraps-I-Heart-Umami.jpg" alt="Asian chicken lettuce wraps recipe" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Asian chicken lettuce wraps recipe</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 35 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="asian chicken lettuce wraps">Asian Chicken Lettuce Wraps</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Beef Broccoli Noodle Stir Fry.html"
+   data-type="recipe"
+   data-name="Beef Broccoli Noodle Stir Fry"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="beef and broccoli|beef broccoli|beef broccoli noodle stir fry"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.jocooks.com/wp-content/uploads/2017/03/beef-broccoli-noodle-stir-fry-1-4.jpg" alt="Beef Broccoli Noodle Stir Fry" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Beef Broccoli Noodle Stir Fry</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="beef and broccoli">beef and broccoli</span>
+            
+            <span class="tag" data-tag="beef broccoli">beef broccoli</span>
+            
+            <span class="tag" data-tag="beef broccoli noodle stir fry">beef broccoli noodle stir fry</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Braised White Beans and Greens With Parmesan.html"
+   data-type="recipe"
+   data-name="Braised White Beans and Greens With Parmesan"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="cannellini bean|dutch oven|easy|escarole|fennel|kale|quick|swiss chard|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2021/03/14/dining/lh-cheesy-beans-and-greens/lh-cheesy-beans-and-greens-videoSixteenByNineJumbo1600-v2.jpg" alt="Braised White Beans and Greens With Parmesan" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Braised White Beans and Greens With Parmesan</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="cannellini bean">Cannellini Bean</span>
+            
+            <span class="tag" data-tag="dutch oven">Dutch Oven</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="escarole">Escarole</span>
+            
+            <span class="tag" data-tag="fennel">Fennel</span>
+            
+            <span class="tag" data-tag="kale">Kale</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="swiss chard">Swiss Chard</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+6</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Broccoli-Walnut Pesto Pasta.html"
+   data-type="recipe"
+   data-name="Broccoli-Walnut Pesto Pasta"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="mint|pasta|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2025/03/20/multimedia/GK-Broccoli-walnut-pesto-pasta-phfj/GK-Broccoli-walnut-pesto-pasta-phfj-videoSixteenByNineJumbo1600.jpg" alt="Broccoli-Walnut Pesto Pasta" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Broccoli-Walnut Pesto Pasta</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 25 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 to 6 servings</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="mint">Mint</span>
+            
+            <span class="tag" data-tag="pasta">Pasta</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Bánh Mì Turkey Burgers.html"
+   data-type="recipe"
+   data-name="Bánh Mì Turkey Burgers"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="content-type- recipe|locale- us|displaytype- recipe|shorttitle- bánh mì turkey burgers|contentid- 5a53c168-cf7e-4225-a9c9-36de643e55aa|subsection- recipes|collection- budget recipes|collection- dinners|sponsored- false|issyndicated- false|banh mi turkey burger recipe|banh mi recipe|turkey burger recipe|nutrition- heart-healthy|occasion- picnic|occasion- summer|occasion- weeknight meals|category- dinner|category- main dish|totaltime- 00-45-00|filtertime- -1hr"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://hips.hearstapps.com/hmg-prod/images/banh-mi-turkey-burger-index-6578982fe9e65.jpg?crop=0.502xw:1.00xh;0.487xw,0&amp;resize=1200:*" alt="Bánh Mì Turkey Burgers" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Bánh Mì Turkey Burgers</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 45 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="content-type- recipe">content-type: Recipe</span>
+            
+            <span class="tag" data-tag="locale- us">locale: US</span>
+            
+            <span class="tag" data-tag="displaytype- recipe">displayType: recipe</span>
+            
+            <span class="tag" data-tag="shorttitle- bánh mì turkey burgers">shortTitle: Bánh Mì Turkey Burgers</span>
+            
+            <span class="tag" data-tag="contentid- 5a53c168-cf7e-4225-a9c9-36de643e55aa">contentId: 5a53c168-cf7e-4225-a9c9-36de643e55aa</span>
+            
+            <span class="tag" data-tag="subsection- recipes">subsection: Recipes</span>
+            
+            <span class="tag" data-tag="collection- budget recipes">collection: Budget Recipes</span>
+            
+            <span class="tag" data-tag="collection- dinners">collection: Dinners</span>
+            
+            <span class="tag" data-tag="sponsored- false">sponsored: false</span>
+            
+            <span class="tag" data-tag="issyndicated- false">isSyndicated: false</span>
+            
+            <span class="tag" data-tag="banh mi turkey burger recipe">banh mi turkey burger recipe</span>
+            
+            <span class="tag" data-tag="banh mi recipe">banh mi recipe</span>
+            
+            <span class="tag" data-tag="turkey burger recipe">turkey burger recipe</span>
+            
+            <span class="tag" data-tag="nutrition- heart-healthy">NUTRITION: heart-healthy</span>
+            
+            <span class="tag" data-tag="occasion- picnic">OCCASION: picnic</span>
+            
+            <span class="tag" data-tag="occasion- summer">OCCASION: Summer</span>
+            
+            <span class="tag" data-tag="occasion- weeknight meals">OCCASION: weeknight meals</span>
+            
+            <span class="tag" data-tag="category- dinner">CATEGORY: dinner</span>
+            
+            <span class="tag" data-tag="category- main dish">CATEGORY: main dish</span>
+            
+            <span class="tag" data-tag="totaltime- 00-45-00">TOTALTIME: 00:45:00</span>
+            
+            <span class="tag" data-tag="filtertime- -1hr">FILTERTIME: &lt;1HR</span>
+            
+            
+            <span class="text-xs text-faint">+18</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken and Biscuit Casserole.html"
+   data-type="recipe"
+   data-name="Chicken and Biscuit Casserole"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="frozen mixed vegetable|buttermilk|skillet|cast iron|easy|great leftovers|budget|cooked chicken"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2026/11/24/multimedia/MP-Chicken-and-Biscuit-Casserole-wgch/MP-Chicken-and-Biscuit-Casserole-wgch-videoSixteenByNineJumbo1600.jpg" alt="Chicken and Biscuit Casserole" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken and Biscuit Casserole</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 15 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="frozen mixed vegetable">Frozen Mixed Vegetable</span>
+            
+            <span class="tag" data-tag="buttermilk">Buttermilk</span>
+            
+            <span class="tag" data-tag="skillet">Skillet</span>
+            
+            <span class="tag" data-tag="cast iron">Cast Iron</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            <span class="tag" data-tag="cooked chicken">Cooked Chicken</span>
+            
+            
+            <span class="text-xs text-faint">+5</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken and Pesto Rice With Peas.html"
+   data-type="recipe"
+   data-name="Chicken and Pesto Rice With Peas"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="boneless chicken thigh|rice|pesto|frozen pea|dutch oven|easy|one pot|weeknight|quick"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2026/03/20/multimedia/DP-One-Pot-Chicken-and-Pesto-Rice-with-Peas-kqvm/DP-One-Pot-Chicken-and-Pesto-Rice-with-Peas-kqvm-videoSixteenByNineJumbo1600.jpg" alt="Chicken and Pesto Rice With Peas" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken and Pesto Rice With Peas</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 0 hours 45 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 to 6 servings</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="boneless chicken thigh">Boneless Chicken Thigh</span>
+            
+            <span class="tag" data-tag="rice">Rice</span>
+            
+            <span class="tag" data-tag="pesto">Pesto</span>
+            
+            <span class="tag" data-tag="frozen pea">Frozen Pea</span>
+            
+            <span class="tag" data-tag="dutch oven">Dutch Oven</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            
+            <span class="text-xs text-faint">+6</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken Biryani.html"
+   data-type="recipe"
+   data-name="Chicken Biryani"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="p-6">
+        <div class="recipe-card-icon">
+            <span>🍽️</span>
+        </div>
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken Biryani</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken Breasts With Lemon.html"
+   data-type="recipe"
+   data-name="Chicken Breasts With Lemon"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken breast|easy|lemon|quick|shallot|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2022/11/08/dining/PF-Chicken-Breasts-with-Lemon/merlin_216285030_fd31034f-e5ef-429f-892d-9846cda8840b-videoSixteenByNineJumbo1600.jpg" alt="Chicken Breasts With Lemon" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken Breasts With Lemon</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 25 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken breast">Chicken Breast</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="lemon">Lemon</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="shallot">Shallot</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+3</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken Fajita Cobb Salad.html"
+   data-type="recipe"
+   data-name="Chicken Fajita Cobb Salad"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="cobb salad|chicken fajita cobb salad"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://whatsgabycooking.com/wp-content/uploads/2017/03/WGC-Avocado-Chicken-Fajita-Cobb-1-copy-2.jpg" alt="Chicken Fajita Cobb Salad" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken Fajita Cobb Salad</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 people</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="cobb salad">cobb salad</span>
+            
+            <span class="tag" data-tag="chicken fajita cobb salad">chicken fajita cobb salad</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken Piccata Pasta(1).html"
+   data-type="recipe"
+   data-name="Chicken Piccata Pasta"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken breast|farfalle|unsalted butter|caper|lemon juice|quick|stovetop|budget|weeknight|boneless chicken thigh"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2025/12/22/multimedia/CR-Chicken-Piccata-Pasta-vqgf/CR-Chicken-Piccata-Pasta-vqgf-videoSixteenByNineJumbo1600.jpg" alt="Chicken Piccata Pasta" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken Piccata Pasta</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 0 hours 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken breast">Chicken Breast</span>
+            
+            <span class="tag" data-tag="farfalle">Farfalle</span>
+            
+            <span class="tag" data-tag="unsalted butter">Unsalted Butter</span>
+            
+            <span class="tag" data-tag="caper">Caper</span>
+            
+            <span class="tag" data-tag="lemon juice">Lemon Juice</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="boneless chicken thigh">Boneless Chicken Thigh</span>
+            
+            
+            <span class="text-xs text-faint">+7</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken Piccata Pasta.html"
+   data-type="recipe"
+   data-name="Chicken Piccata Pasta.cook"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken breast|farfalle|unsalted butter|caper|lemon juice|quick|stovetop|budget|weeknight|boneless chicken thigh"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2025/12/22/multimedia/CR-Chicken-Piccata-Pasta-vqgf/CR-Chicken-Piccata-Pasta-vqgf-videoSixteenByNineJumbo1600.jpg" alt="Chicken Piccata Pasta.cook" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken Piccata Pasta.cook</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 0 hours 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken breast">Chicken Breast</span>
+            
+            <span class="tag" data-tag="farfalle">Farfalle</span>
+            
+            <span class="tag" data-tag="unsalted butter">Unsalted Butter</span>
+            
+            <span class="tag" data-tag="caper">Caper</span>
+            
+            <span class="tag" data-tag="lemon juice">Lemon Juice</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="boneless chicken thigh">Boneless Chicken Thigh</span>
+            
+            
+            <span class="text-xs text-faint">+7</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken Stir-Fry With Mixed Peppers.html"
+   data-type="recipe"
+   data-name="Chicken Stir-Fry With Mixed Peppers"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="cashew|chicken|easy|green bell pepper|quick|summer"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2013/07/16/science/18recipehealth/18recipehealth-superJumbo.jpg" alt="Chicken Stir-Fry With Mixed Peppers" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken Stir-Fry With Mixed Peppers</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 15 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 servings</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="cashew">Cashew</span>
+            
+            <span class="tag" data-tag="chicken">Chicken</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="green bell pepper">Green Bell Pepper</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="summer">Summer</span>
+            
+            
+            <span class="text-xs text-faint">+3</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chicken, Eggplant and Basil Stir-Fry.html"
+   data-type="recipe"
+   data-name="Chicken, Eggplant and Basil Stir-Fry"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="japanese eggplant|soy sauce|ground chicken|basil|stovetop|easy|one pot|quick|weeknight|budget|summer"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2026/07/22/multimedia/CT-Chicken-Eggplant-and-Basil-Stir-Fry-kqjm/CT-Chicken-Eggplant-and-Basil-Stir-Fry-kqjm-videoSixteenByNineJumbo1600.jpg" alt="Chicken, Eggplant and Basil Stir-Fry" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chicken, Eggplant and Basil Stir-Fry</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 0 hours 25 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="japanese eggplant">Japanese Eggplant</span>
+            
+            <span class="tag" data-tag="soy sauce">Soy Sauce</span>
+            
+            <span class="tag" data-tag="ground chicken">Ground Chicken</span>
+            
+            <span class="tag" data-tag="basil">Basil</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            <span class="tag" data-tag="summer">Summer</span>
+            
+            
+            <span class="text-xs text-faint">+8</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Chipotle Black Bean Burrito Bowls with Seared Corn.html"
+   data-type="recipe"
+   data-name="Chipotle Black Bean Burrito Bowls with Seared Corn"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="burrito bowls|black bean burrito bowls|vegan meal prep|black bean bowls|chipotle black beans"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://frommybowl.com/wp-content/uploads/2018/09/Chipotle_Black_Bean_Burrito_Bowls_Seared_Corn-11-225x225.jpg" alt="Chipotle Black Bean Burrito Bowls with Seared Corn" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Chipotle Black Bean Burrito Bowls with Seared Corn</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="burrito bowls">burrito bowls</span>
+            
+            <span class="tag" data-tag="black bean burrito bowls">black bean burrito bowls</span>
+            
+            <span class="tag" data-tag="vegan meal prep">vegan meal prep</span>
+            
+            <span class="tag" data-tag="black bean bowls">black bean bowls</span>
+            
+            <span class="tag" data-tag="chipotle black beans">chipotle black beans</span>
+            
+            
+            <span class="text-xs text-faint">+2</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Cilantro Lime Chicken Stir Fry.html"
+   data-type="recipe"
+   data-name="Cilantro Lime Chicken Stir Fry"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="stir fry|chicken stir fry"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://whatsgabycooking.com/wp-content/uploads/2026/01/Cilantro-Lime-Chicken-Stir-Fry-copy.jpeg" alt="Cilantro Lime Chicken Stir Fry" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Cilantro Lime Chicken Stir Fry</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 people</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="stir fry">stir fry</span>
+            
+            <span class="tag" data-tag="chicken stir fry">chicken stir fry</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Coconut Chia Pudding.html"
+   data-type="recipe"
+   data-name="Coconut Chia Seed Pudding"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="p-6">
+        <div class="recipe-card-icon">
+            <span>🍽️</span>
+        </div>
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Coconut Chia Seed Pudding</h2>
+            
+        </div>
+        
+        
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Coconut Chicken Curry.html"
+   data-type="recipe"
+   data-name="Coconut Chicken Curry"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken thigh|coconut milk|curry powder|fish sauce|great leftovers|paprika|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2021/01/06/dining/04Cookbooksrex2-curry/merlin_181749069_bac75581-7b0e-4426-8d8b-1803663440fd-videoSixteenByNineJumbo1600.jpg" alt="Coconut Chicken Curry" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Coconut Chicken Curry</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken thigh">Chicken Thigh</span>
+            
+            <span class="tag" data-tag="coconut milk">Coconut Milk</span>
+            
+            <span class="tag" data-tag="curry powder">Curry Powder</span>
+            
+            <span class="tag" data-tag="fish sauce">Fish Sauce</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="paprika">Paprika</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+4</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Creamy White Bean Chicken Enchilada Soup.html"
+   data-type="recipe"
+   data-name="Creamy White Bean Chicken Enchilada Soup"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken enchilada soup|enchilada soup"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.ambitiouskitchen.com/wp-content/uploads/2022/01/Creamy-White-Bean-Chicken-Enchilada-Soup-5.jpg" alt="Creamy White Bean Chicken Enchilada Soup" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Creamy White Bean Chicken Enchilada Soup</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 15 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken enchilada soup">chicken enchilada soup</span>
+            
+            <span class="tag" data-tag="enchilada soup">enchilada soup</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Cuban Picadillo.html"
+   data-type="recipe"
+   data-name="Cuban Picadillo"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="cuban picadillo|ground beef recipes|picadillo|picadillo beef|picadillo recipe"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.skinnytaste.com/wp-content/uploads/2017/01/Instant-Pot-Picadillo-2.jpg" alt="Cuban Picadillo" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Cuban Picadillo</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 35 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="cuban picadillo">cuban picadillo</span>
+            
+            <span class="tag" data-tag="ground beef recipes">ground beef recipes</span>
+            
+            <span class="tag" data-tag="picadillo">picadillo</span>
+            
+            <span class="tag" data-tag="picadillo beef">picadillo beef</span>
+            
+            <span class="tag" data-tag="picadillo recipe">Picadillo recipe</span>
+            
+            
+            <span class="text-xs text-faint">+2</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Dijonnaise Grilled Chicken Breasts.html"
+   data-type="recipe"
+   data-name="Dijonnaise Grilled Chicken Breasts"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken breast|chicken thigh|dijon mustard|easy|five ingredient|fourth of july|make-ahead|mayonnaise|party|quick|summer|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2024/06/25/multimedia/Dijonaise-grilled-chicken-hbkt/Dijonaise-grilled-chicken-hbkt-videoSixteenByNineJumbo1600-v2.jpg" alt="Dijonnaise Grilled Chicken Breasts" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Dijonnaise Grilled Chicken Breasts</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 servings</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken breast">Chicken Breast</span>
+            
+            <span class="tag" data-tag="chicken thigh">Chicken Thigh</span>
+            
+            <span class="tag" data-tag="dijon mustard">Dijon Mustard</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="five ingredient">Five Ingredient</span>
+            
+            <span class="tag" data-tag="fourth of july">Fourth of July</span>
+            
+            <span class="tag" data-tag="make-ahead">Make-Ahead</span>
+            
+            <span class="tag" data-tag="mayonnaise">Mayonnaise</span>
+            
+            <span class="tag" data-tag="party">Party</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="summer">Summer</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+9</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Easy Pumpkin Chili (Instant Pot and Stove Top).html"
+   data-type="recipe"
+   data-name="Easy Pumpkin Chili (Instant Pot and Stove Top)"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="pumpkin chili"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.erinliveswhole.com/wp-content/uploads/2023/11/pumpkinchili2-7.jpg" alt="Easy Pumpkin Chili (Instant Pot and Stove Top)" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Easy Pumpkin Chili (Instant Pot and Stove Top)</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 10 minutes</span>
+            
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="pumpkin chili">pumpkin chili</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Easy Sesame Chicken Green Bean Stir Fry.html"
+   data-type="recipe"
+   data-name="Easy Sesame Chicken Green Bean Stir Fry"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken and green bean stir fry|chicken green bean stir fry|healthy chicken green bean stir fry|paleo chicken green bean stir fry"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.ambitiouskitchen.com/wp-content/uploads/2020/01/Sesame-Green-Bean-Chicken-Stir-Fry-3.jpg" alt="Easy Sesame Chicken Green Bean Stir Fry" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Easy Sesame Chicken Green Bean Stir Fry</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken and green bean stir fry">chicken and green bean stir fry</span>
+            
+            <span class="tag" data-tag="chicken green bean stir fry">chicken green bean stir fry</span>
+            
+            <span class="tag" data-tag="healthy chicken green bean stir fry">healthy chicken green bean stir fry</span>
+            
+            <span class="tag" data-tag="paleo chicken green bean stir fry">paleo chicken green bean stir fry</span>
+            
+            
+            <span class="text-xs text-faint">+1</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Easy Tortellini Salad.html"
+   data-type="recipe"
+   data-name="Easy Tortellini Salad"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="tortellini salad"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.acouplecooks.com/wp-content/uploads/2021/07/Tortellini-Salad-004-225x225.jpg" alt="Easy Tortellini Salad" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Easy Tortellini Salad</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 20 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="tortellini salad">Tortellini salad</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Frijoles Negros (authentic Cuban Black Beans).html"
+   data-type="recipe"
+   data-name="Frijoles Negros (authentic Cuban Black Beans)"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://asassyspoon.com/wp-content/uploads/cuban-style-black-beans-frijoles-negro-3.jpg" alt="Frijoles Negros (authentic Cuban Black Beans)" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Frijoles Negros (authentic Cuban Black Beans)</h2>
+            
+        </div>
+        
+        
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Garlic-Ginger Chicken Stir-Fry.html"
+   data-type="recipe"
+   data-name="Garlic-Ginger Chicken Stir-Fry"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="bok choy recipes|chicken stir fry|easy chicken breast recipes|quick stir fry|stir fry"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.skinnytaste.com/wp-content/uploads/2022/11/Garlic-Ginger-Chicken-Stir-Fry-6.jpg" alt="Garlic-Ginger Chicken Stir-Fry" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Garlic-Ginger Chicken Stir-Fry</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 35 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="bok choy recipes">bok choy recipes</span>
+            
+            <span class="tag" data-tag="chicken stir fry">chicken stir fry</span>
+            
+            <span class="tag" data-tag="easy chicken breast recipes">easy chicken breast recipes</span>
+            
+            <span class="tag" data-tag="quick stir fry">quick stir fry</span>
+            
+            <span class="tag" data-tag="stir fry">stir fry</span>
+            
+            
+            <span class="text-xs text-faint">+2</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Grilled Buttermilk Chicken With Summer Salad.html"
+   data-type="recipe"
+   data-name="Grilled Buttermilk Chicken With Summer Salad"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="main|dinner|gluten free|nut free|summer|30 minutes or less|quick|grilling|salad|tomato|heirloom tomato|cherry tomato|chicken breast|red onion|cucumber|bon appétit|digital_syndication"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://assets.epicurious.com/photos/683538ca9e9d425197251ca3/16:9/w_4144,h_2331,c_limit/BA-25-03-19-PANTRY_02_Grilled%20Buttermilk%20Chicken_015_FINAL_LEDE.jpg" alt="Grilled Buttermilk Chicken With Summer Salad" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Grilled Buttermilk Chicken With Summer Salad</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="main">main</span>
+            
+            <span class="tag" data-tag="dinner">dinner</span>
+            
+            <span class="tag" data-tag="gluten free">gluten free</span>
+            
+            <span class="tag" data-tag="nut free">nut free</span>
+            
+            <span class="tag" data-tag="summer">summer</span>
+            
+            <span class="tag" data-tag="30 minutes or less">30 minutes or less</span>
+            
+            <span class="tag" data-tag="quick">quick</span>
+            
+            <span class="tag" data-tag="grilling">grilling</span>
+            
+            <span class="tag" data-tag="salad">salad</span>
+            
+            <span class="tag" data-tag="tomato">tomato</span>
+            
+            <span class="tag" data-tag="heirloom tomato">heirloom tomato</span>
+            
+            <span class="tag" data-tag="cherry tomato">cherry tomato</span>
+            
+            <span class="tag" data-tag="chicken breast">chicken breast</span>
+            
+            <span class="tag" data-tag="red onion">red onion</span>
+            
+            <span class="tag" data-tag="cucumber">cucumber</span>
+            
+            <span class="tag" data-tag="bon appétit">bon appétit</span>
+            
+            <span class="tag" data-tag="digital_syndication">digital_syndication</span>
+            
+            
+            <span class="text-xs text-faint">+14</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Grilled Mediterranean Chicken.html"
+   data-type="recipe"
+   data-name="Grilled Mediterranean Chicken"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="grilled chicken breast|grilled mediterranean chicken|mediterranean chicken breast"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.acozykitchen.com/wp-content/uploads/2022/08/grilled_med_chicken_2-scaled.jpg" alt="Grilled Mediterranean Chicken" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Grilled Mediterranean Chicken</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 3 hours 17 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="grilled chicken breast">Grilled Chicken Breast</span>
+            
+            <span class="tag" data-tag="grilled mediterranean chicken">Grilled Mediterranean Chicken</span>
+            
+            <span class="tag" data-tag="mediterranean chicken breast">Mediterranean Chicken Breast</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Instant Pot Chipotle Black Beans.html"
+   data-type="recipe"
+   data-name="Instant Pot Chipotle Black Beans"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="instant pot beans|instant pot black beans|pressure cooker beans|chipotle garlic black beans|chipotle garlic beans"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://frommybowl.com/wp-content/uploads/2018/09/Pressure_Cooker_Chipotle_Garlic_Black_Beans_FromMyBowl-5-225x225.jpg" alt="Instant Pot Chipotle Black Beans" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Instant Pot Chipotle Black Beans</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="instant pot beans">instant pot beans</span>
+            
+            <span class="tag" data-tag="instant pot black beans">instant pot black beans</span>
+            
+            <span class="tag" data-tag="pressure cooker beans">pressure cooker beans</span>
+            
+            <span class="tag" data-tag="chipotle garlic black beans">chipotle garlic black beans</span>
+            
+            <span class="tag" data-tag="chipotle garlic beans">chipotle garlic beans</span>
+            
+            
+            <span class="text-xs text-faint">+2</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Italian Wedding Soup.html"
+   data-type="recipe"
+   data-name="Italian Wedding Soup"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="bread crumb|chicken broth|freezer friendly|great leftovers|ground beef|ground pork|orzo|panko|parmesan|spinach|stovetop"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2023/10/19/multimedia/LH-Italian-Wedding-Soup-flkq/LH-Italian-Wedding-Soup-flkq-videoSixteenByNineJumbo1600.jpg" alt="Italian Wedding Soup" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Italian Wedding Soup</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 15 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="bread crumb">Bread Crumb</span>
+            
+            <span class="tag" data-tag="chicken broth">Chicken Broth</span>
+            
+            <span class="tag" data-tag="freezer friendly">Freezer Friendly</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="ground beef">Ground Beef</span>
+            
+            <span class="tag" data-tag="ground pork">Ground Pork</span>
+            
+            <span class="tag" data-tag="orzo">Orzo</span>
+            
+            <span class="tag" data-tag="panko">Panko</span>
+            
+            <span class="tag" data-tag="parmesan">Parmesan</span>
+            
+            <span class="tag" data-tag="spinach">Spinach</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            
+            <span class="text-xs text-faint">+8</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Kale Salad With Apples and Cheddar.html"
+   data-type="recipe"
+   data-name="Kale Salad With Apples and Cheddar"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="apple|easy|kale|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2018/10/30/dining/apple-cheddar-kale-salad/merlin_145792368_0de6b697-1f58-47a9-a046-901c388cec32-videoSixteenByNineJumbo1600.jpg" alt="Kale Salad With Apples and Cheddar" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Kale Salad With Apples and Cheddar</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 5 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 to 6 servings</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="apple">Apple</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="kale">Kale</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+1</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Kung Pao Chicken (Paleo, Whole30, Keto).html"
+   data-type="recipe"
+   data-name="Kung Pao Chicken (Paleo, Whole30, Keto)"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chinese kung pao chicken|kung pao chicken|kung pao chicken recipe|kung pao sauce|paleo kung pao chicken|whole30 kung pao chicken"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://iheartumami.com/wp-content/uploads/2017/10/Kung-Pao-Chicken-Recipe-I-Heart-Umami-2.jpg" alt="Kung Pao Chicken (Paleo, Whole30, Keto)" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Kung Pao Chicken (Paleo, Whole30, Keto)</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 35 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chinese kung pao chicken">Chinese Kung Pao Chicken</span>
+            
+            <span class="tag" data-tag="kung pao chicken">Kung Pao Chicken</span>
+            
+            <span class="tag" data-tag="kung pao chicken recipe">Kung Pao Chicken Recipe</span>
+            
+            <span class="tag" data-tag="kung pao sauce">Kung Pao Sauce</span>
+            
+            <span class="tag" data-tag="paleo kung pao chicken">Paleo Kung Pao Chicken</span>
+            
+            <span class="tag" data-tag="whole30 kung pao chicken">Whole30 Kung Pao Chicken</span>
+            
+            
+            <span class="text-xs text-faint">+3</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/lemon_ricotta_blueberry_pancakes.html"
+   data-type="recipe"
+   data-name="Lemon Ricotta Blueberry Pancakes"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="pancakes|breakfast|lemon|ricotta|blueberries"
+   class="recipe-card">
+    
+    <div class="p-6">
+        <div class="recipe-card-icon">
+            <span>🍽️</span>
+        </div>
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Lemon Ricotta Blueberry Pancakes</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 35 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 16-18 pancakes</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="pancakes">pancakes</span>
+            
+            <span class="tag" data-tag="breakfast">breakfast</span>
+            
+            <span class="tag" data-tag="lemon">lemon</span>
+            
+            <span class="tag" data-tag="ricotta">ricotta</span>
+            
+            <span class="tag" data-tag="blueberries">blueberries</span>
+            
+            
+            <span class="text-xs text-faint">+2</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Lemon-Garlic Grilled Chicken Breasts.html"
+   data-type="recipe"
+   data-name="Lemon-Garlic Grilled Chicken Breasts"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken breast|garlic|parsley|cilantro|basil|mint|five ingredient|lemon (flav)|lemon juice|lemon zest|fresh herb|make-ahead|great leftovers|summer|fourth of july|memorial day|labor day"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2026/07/03/multimedia/03FD-KOREX-TK-Marinated-Grilled-Chicken-Breasts-bpqg/03FD-KOREX-TK-Marinated-Grilled-Chicken-Breasts-bpqg-videoSixteenByNineJumbo1600.jpg" alt="Lemon-Garlic Grilled Chicken Breasts" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Lemon-Garlic Grilled Chicken Breasts</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 0 hours 45 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 to 8 servings</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken breast">Chicken Breast</span>
+            
+            <span class="tag" data-tag="garlic">Garlic</span>
+            
+            <span class="tag" data-tag="parsley">Parsley</span>
+            
+            <span class="tag" data-tag="cilantro">Cilantro</span>
+            
+            <span class="tag" data-tag="basil">Basil</span>
+            
+            <span class="tag" data-tag="mint">Mint</span>
+            
+            <span class="tag" data-tag="five ingredient">Five Ingredient</span>
+            
+            <span class="tag" data-tag="lemon (flav)">Lemon (flav)</span>
+            
+            <span class="tag" data-tag="lemon juice">Lemon Juice</span>
+            
+            <span class="tag" data-tag="lemon zest">Lemon Zest</span>
+            
+            <span class="tag" data-tag="fresh herb">Fresh Herb</span>
+            
+            <span class="tag" data-tag="make-ahead">Make-Ahead</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="summer">Summer</span>
+            
+            <span class="tag" data-tag="fourth of july">Fourth of July</span>
+            
+            <span class="tag" data-tag="memorial day">Memorial Day</span>
+            
+            <span class="tag" data-tag="labor day">Labor Day</span>
+            
+            
+            <span class="text-xs text-faint">+14</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Lemon-Pepper Chicken Breasts.html"
+   data-type="recipe"
+   data-name="Lemon-Pepper Chicken Breasts"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken breast|easy|lemon|quick|stovetop|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2025/05/09/multimedia/lh-lemon-pepper-chicken-breast-fjcq/lh-lemon-pepper-chicken-breast-fjcq-videoSixteenByNineJumbo1600.jpg" alt="Lemon-Pepper Chicken Breasts" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Lemon-Pepper Chicken Breasts</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 20 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken breast">Chicken Breast</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="lemon">Lemon</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+3</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Lemony Chicken Orzo Soup.html"
+   data-type="recipe"
+   data-name="Lemony Chicken Orzo Soup"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="content-type- recipe|locale- us|displaytype- recipe|shorttitle- lemony chicken &amp; orzo soup|contentid- 395a2b4b-23f4-4224-9c72-3a2ad395c0da|subsection- recipes|collection- soups|collection- member exclusives|collection- spring citrus recipes|collection- dinners|sponsored- false|issyndicated- false|comfort food|dinner|healthy|main dish|nutrition- healthy|category- comfort food|category- dinner|category- main dish|totaltime- 01-00-00|filtertime- -1hr"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://hips.hearstapps.com/hmg-prod/images/lemon-chicken-orzo-soup2-1647461095.jpg?crop=0.506xw:0.762xh;0.204xw,0.101xh&amp;resize=1200:*" alt="Lemony Chicken Orzo Soup" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Lemony Chicken Orzo Soup</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="content-type- recipe">content-type: Recipe</span>
+            
+            <span class="tag" data-tag="locale- us">locale: US</span>
+            
+            <span class="tag" data-tag="displaytype- recipe">displayType: recipe</span>
+            
+            <span class="tag" data-tag="shorttitle- lemony chicken &amp; orzo soup">shortTitle: Lemony Chicken &amp; Orzo Soup</span>
+            
+            <span class="tag" data-tag="contentid- 395a2b4b-23f4-4224-9c72-3a2ad395c0da">contentId: 395a2b4b-23f4-4224-9c72-3a2ad395c0da</span>
+            
+            <span class="tag" data-tag="subsection- recipes">subsection: Recipes</span>
+            
+            <span class="tag" data-tag="collection- soups">collection: Soups</span>
+            
+            <span class="tag" data-tag="collection- member exclusives">collection: Member Exclusives</span>
+            
+            <span class="tag" data-tag="collection- spring citrus recipes">collection: Spring Citrus Recipes</span>
+            
+            <span class="tag" data-tag="collection- dinners">collection: Dinners</span>
+            
+            <span class="tag" data-tag="sponsored- false">sponsored: false</span>
+            
+            <span class="tag" data-tag="issyndicated- false">isSyndicated: false</span>
+            
+            <span class="tag" data-tag="comfort food">comfort food</span>
+            
+            <span class="tag" data-tag="dinner">dinner</span>
+            
+            <span class="tag" data-tag="healthy">healthy</span>
+            
+            <span class="tag" data-tag="main dish">main dish</span>
+            
+            <span class="tag" data-tag="nutrition- healthy">NUTRITION: healthy</span>
+            
+            <span class="tag" data-tag="category- comfort food">CATEGORY: comfort food</span>
+            
+            <span class="tag" data-tag="category- dinner">CATEGORY: dinner</span>
+            
+            <span class="tag" data-tag="category- main dish">CATEGORY: main dish</span>
+            
+            <span class="tag" data-tag="totaltime- 01-00-00">TOTALTIME: 01:00:00</span>
+            
+            <span class="tag" data-tag="filtertime- -1hr">FILTERTIME: &gt;1HR</span>
+            
+            
+            <span class="text-xs text-faint">+19</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Lemony Chicken-Feta Meatball Soup With Spinach.html"
+   data-type="recipe"
+   data-name="Lemony Chicken-Feta Meatball Soup With Spinach"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="dill|feta|great leftovers|ground chicken|ground turkey|rolled oat"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2021/02/23/dining/yf-meatball-soup-copy/yf-meatball-soup-copy-videoSixteenByNineJumbo1600-v4.jpg" alt="Lemony Chicken-Feta Meatball Soup With Spinach" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Lemony Chicken-Feta Meatball Soup With Spinach</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="dill">Dill</span>
+            
+            <span class="tag" data-tag="feta">Feta</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="ground chicken">Ground Chicken</span>
+            
+            <span class="tag" data-tag="ground turkey">Ground Turkey</span>
+            
+            <span class="tag" data-tag="rolled oat">Rolled Oat</span>
+            
+            
+            <span class="text-xs text-faint">+3</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Lentil-Walnut Salad with Goat Cheese.html"
+   data-type="recipe"
+   data-name="Lentil-Walnut Salad with Goat Cheese"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="p-6">
+        <div class="recipe-card-icon">
+            <span>🍽️</span>
+        </div>
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Lentil-Walnut Salad with Goat Cheese</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Lighter Chicken Enchiladas.html"
+   data-type="recipe"
+   data-name="Lighter Chicken Enchiladas"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken|chipotle|enchiladas|homemade|mexican|muenster cheese|whole wheat tortillas"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.simplyscratch.com/wp-content/uploads/2018/10/Lighter-Chicken-Enchiladas-l-SimplyScratch.com-20.jpg" alt="Lighter Chicken Enchiladas" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Lighter Chicken Enchiladas</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 servings (2 each)</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken">chicken</span>
+            
+            <span class="tag" data-tag="chipotle">chipotle</span>
+            
+            <span class="tag" data-tag="enchiladas">enchiladas</span>
+            
+            <span class="tag" data-tag="homemade">homemade</span>
+            
+            <span class="tag" data-tag="mexican">Mexican</span>
+            
+            <span class="tag" data-tag="muenster cheese">Muenster cheese</span>
+            
+            <span class="tag" data-tag="whole wheat tortillas">whole wheat tortillas</span>
+            
+            
+            <span class="text-xs text-faint">+4</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Lomo Saltado (Tomato Beef Stir-Fry).html"
+   data-type="recipe"
+   data-name="Lomo Saltado (Tomato Beef Stir-Fry)"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="beef tenderloin|bell pepper|cast iron|chile paste|easy|flank steak|lime juice|plum tomato|quick|red onion|serrano|skirt steak|soy sauce|stovetop|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2023/11/08/multimedia/CR-lomo-saltado-zfwg/CR-lomo-saltado-zfwg-videoSixteenByNineJumbo1600.jpg" alt="Lomo Saltado (Tomato Beef Stir-Fry)" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Lomo Saltado (Tomato Beef Stir-Fry)</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="beef tenderloin">Beef Tenderloin</span>
+            
+            <span class="tag" data-tag="bell pepper">Bell Pepper</span>
+            
+            <span class="tag" data-tag="cast iron">Cast Iron</span>
+            
+            <span class="tag" data-tag="chile paste">Chile Paste</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="flank steak">Flank Steak</span>
+            
+            <span class="tag" data-tag="lime juice">Lime Juice</span>
+            
+            <span class="tag" data-tag="plum tomato">Plum Tomato</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="red onion">Red Onion</span>
+            
+            <span class="tag" data-tag="serrano">Serrano</span>
+            
+            <span class="tag" data-tag="skirt steak">Skirt Steak</span>
+            
+            <span class="tag" data-tag="soy sauce">Soy Sauce</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+12</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Meatballs With Lentils and Greens.html"
+   data-type="recipe"
+   data-name="Meatballs With Lentils and Greens"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="great leftovers|green lentil|ground beef|ground lamb|ground turkey|leek|make-ahead|milk|party|plan-ahead|smoked paprika|swiss chard|winter"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2025/12/03/multimedia/03FD-TANISREX-DT-Lamb-meatballs-green-lentils-potatoes-tzbq/03FD-TANISREX-DT-Lamb-meatballs-green-lentils-potatoes-tzbq-videoSixteenByNineJumbo1600.jpg" alt="Meatballs With Lentils and Greens" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Meatballs With Lentils and Greens</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="green lentil">Green Lentil</span>
+            
+            <span class="tag" data-tag="ground beef">Ground Beef</span>
+            
+            <span class="tag" data-tag="ground lamb">Ground Lamb</span>
+            
+            <span class="tag" data-tag="ground turkey">Ground Turkey</span>
+            
+            <span class="tag" data-tag="leek">Leek</span>
+            
+            <span class="tag" data-tag="make-ahead">Make-Ahead</span>
+            
+            <span class="tag" data-tag="milk">Milk</span>
+            
+            <span class="tag" data-tag="party">Party</span>
+            
+            <span class="tag" data-tag="plan-ahead">Plan-Ahead</span>
+            
+            <span class="tag" data-tag="smoked paprika">Smoked Paprika</span>
+            
+            <span class="tag" data-tag="swiss chard">Swiss Chard</span>
+            
+            <span class="tag" data-tag="winter">Winter</span>
+            
+            
+            <span class="text-xs text-faint">+10</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Mini Meatball Soup With Broccoli and Orecchiette.html"
+   data-type="recipe"
+   data-name="Mini Meatball Soup With Broccoli and Orecchiette"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="broccoli|carrot|garlic|great leftovers|orecchiette|sausage|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2020/10/22/dining/as-meatball-soup/merlin_177117834_8d443a3d-8159-4112-ba89-eeac3654aa05-videoSixteenByNineJumbo1600.jpg" alt="Mini Meatball Soup With Broccoli and Orecchiette" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Mini Meatball Soup With Broccoli and Orecchiette</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 35 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="broccoli">Broccoli</span>
+            
+            <span class="tag" data-tag="carrot">Carrot</span>
+            
+            <span class="tag" data-tag="garlic">Garlic</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="orecchiette">Orecchiette</span>
+            
+            <span class="tag" data-tag="sausage">Sausage</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+4</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Miso Honey Glazed Whole Roasted Carrots.html"
+   data-type="recipe"
+   data-name="Miso Honey Glazed Whole Roasted Carrots"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="carrots|honey|miso|roasted|side dish"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.simplyscratch.com/wp-content/uploads/2017/03/Miso-Honey-Glazed-Whole-Roasted-Carrots-l-SimplyScratch.com-10.jpg" alt="Miso Honey Glazed Whole Roasted Carrots" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Miso Honey Glazed Whole Roasted Carrots</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 8</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="carrots">carrots</span>
+            
+            <span class="tag" data-tag="honey">honey</span>
+            
+            <span class="tag" data-tag="miso">miso</span>
+            
+            <span class="tag" data-tag="roasted">roasted</span>
+            
+            <span class="tag" data-tag="side dish">side dish</span>
+            
+            
+            <span class="text-xs text-faint">+2</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/One-Pot Beans, Greens and Grains.html"
+   data-type="recipe"
+   data-name="One-Pot Beans, Greens and Grains"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="bean|budget|dutch oven|easy|for two|one pot|quick|quinoa|rice|stovetop|sturdy greens|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2024/01/02/multimedia/02COOKING-BEANS-GREENSREX1-qjcz/02COOKING-BEANS-GREENSREX1-qjcz-videoSixteenByNineJumbo1600.jpg" alt="One-Pot Beans, Greens and Grains" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">One-Pot Beans, Greens and Grains</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 2</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="bean">Bean</span>
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            <span class="tag" data-tag="dutch oven">Dutch Oven</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="for two">For Two</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="quinoa">Quinoa</span>
+            
+            <span class="tag" data-tag="rice">Rice</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="sturdy greens">Sturdy Greens</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+9</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/One-Pot Chicken and Rice With Caramelized Lemon.html"
+   data-type="recipe"
+   data-name="One-Pot Chicken and Rice With Caramelized Lemon"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken thigh|dutch oven|easy|kalamata olive|lemon|one pot|quick|rice|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2024/08/23/multimedia/dp-chicken-rice-caramelized-lemonrex-qjkw/dp-chicken-rice-caramelized-lemonrex-qjkw-videoSixteenByNineJumbo1600.jpg" alt="One-Pot Chicken and Rice With Caramelized Lemon" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">One-Pot Chicken and Rice With Caramelized Lemon</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 55 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken thigh">Chicken Thigh</span>
+            
+            <span class="tag" data-tag="dutch oven">Dutch Oven</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="kalamata olive">Kalamata Olive</span>
+            
+            <span class="tag" data-tag="lemon">Lemon</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="rice">Rice</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+6</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/One-Pot Chicken Meatballs With Greens.html"
+   data-type="recipe"
+   data-name="One-Pot Chicken Meatballs With Greens"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="budget|great leftovers|greek yogurt|ground chicken|one pot|panko|quick|stovetop|swiss chard|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2024/05/09/multimedia/yf-meatballs-and-greens-zcwb/yf-meatballs-and-greens-zcwb-videoSixteenByNineJumbo1600.jpg" alt="One-Pot Chicken Meatballs With Greens" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">One-Pot Chicken Meatballs With Greens</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="greek yogurt">Greek Yogurt</span>
+            
+            <span class="tag" data-tag="ground chicken">Ground Chicken</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="panko">Panko</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="swiss chard">Swiss Chard</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+7</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Pad Prik King (Red Curry Chicken and Green Beans).html"
+   data-type="recipe"
+   data-name="Pad Prik King (Red Curry Chicken and Green Beans)"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken thigh|easy|green bean|makrut lime leaf|quick|red curry paste|stovetop|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2025/05/23/multimedia/aw-pad-prik-khing-vfkl/aw-pad-prik-khing-vfkl-videoSixteenByNineJumbo1600.jpg" alt="Pad Prik King (Red Curry Chicken and Green Beans)" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Pad Prik King (Red Curry Chicken and Green Beans)</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken thigh">Chicken Thigh</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="green bean">Green Bean</span>
+            
+            <span class="tag" data-tag="makrut lime leaf">Makrut Lime Leaf</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="red curry paste">Red Curry Paste</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+5</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Parmesan-Crusted Chicken.html"
+   data-type="recipe"
+   data-name="Parmesan-Crusted Chicken"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken breast|easy|extra virgin olive oil|mayonnaise|panko|parmesan|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2024/08/15/multimedia/LH-Parmesan-Crusted-Chicken-gbcf/LH-Parmesan-Crusted-Chicken-gbcf-videoSixteenByNineJumbo1600.jpg" alt="Parmesan-Crusted Chicken" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Parmesan-Crusted Chicken</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 45 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken breast">Chicken Breast</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="extra virgin olive oil">Extra Virgin Olive Oil</span>
+            
+            <span class="tag" data-tag="mayonnaise">Mayonnaise</span>
+            
+            <span class="tag" data-tag="panko">Panko</span>
+            
+            <span class="tag" data-tag="parmesan">Parmesan</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+4</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Pasta e Fagioli Soup (Olive Garden Copycat Recipe).html"
+   data-type="recipe"
+   data-name="Pasta e Fagioli Soup {Olive Garden Copycat Recipe}"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="pasta fagioli"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.cookingclassy.com/wp-content/uploads/2018/09/pasta-fagioli-6.jpg" alt="Pasta e Fagioli Soup {Olive Garden Copycat Recipe}" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Pasta e Fagioli Soup {Olive Garden Copycat Recipe}</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 50 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="pasta fagioli">Pasta Fagioli</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Pasta With Spicy Sausage, Broccoli Rabe and Chickpeas.html"
+   data-type="recipe"
+   data-name="Pasta With Spicy Sausage, Broccoli Rabe and Chickpeas"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="broccoli rabe|chickpea|easy|italian sausage|pasta|weeknight|white wine"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2020/10/18/dining/lh-skillet-pasta/merlin_170015745_a6c44a49-00d8-46ab-9a3c-f93194816f34-videoSixteenByNineJumbo1600.jpg" alt="Pasta With Spicy Sausage, Broccoli Rabe and Chickpeas" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Pasta With Spicy Sausage, Broccoli Rabe and Chickpeas</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="broccoli rabe">Broccoli Rabe</span>
+            
+            <span class="tag" data-tag="chickpea">Chickpea</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="italian sausage">Italian Sausage</span>
+            
+            <span class="tag" data-tag="pasta">Pasta</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="white wine">White Wine</span>
+            
+            
+            <span class="text-xs text-faint">+4</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Pastina al Pomodoro.html"
+   data-type="recipe"
+   data-name="Pastina al Pomodoro"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="one pot|orzo|parmesan|stovetop|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2024/09/04/multimedia/afg-pastina-al-pomodororex-vbfl/afg-pastina-al-pomodororex-vbfl-videoSixteenByNineJumbo1600.jpg" alt="Pastina al Pomodoro" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Pastina al Pomodoro</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="orzo">Orzo</span>
+            
+            <span class="tag" data-tag="parmesan">Parmesan</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+2</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Peanut Tofu Buddha Bowl.html"
+   data-type="recipe"
+   data-name="Peanut Tofu Buddha Bowl"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="tofu buddha bowl"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.delishknowledge.com/wp-content/uploads/Peanut-Tofu-Buddha-Bowl4square.jpg" alt="Peanut Tofu Buddha Bowl" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Peanut Tofu Buddha Bowl</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 5 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="tofu buddha bowl">tofu buddha bowl</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Quinoa Salad.html"
+   data-type="recipe"
+   data-name="Quinoa Salad"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="bell pepper|cucumber|easy|green olive|lemon juice|lemon zest|parsley|quick|quinoa"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2024/01/04/multimedia/AS-quinoa-salad-vclq/AS-quinoa-salad-vclq-videoSixteenByNineJumbo1600.jpg" alt="Quinoa Salad" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Quinoa Salad</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 15 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="bell pepper">Bell Pepper</span>
+            
+            <span class="tag" data-tag="cucumber">Cucumber</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="green olive">Green Olive</span>
+            
+            <span class="tag" data-tag="lemon juice">Lemon Juice</span>
+            
+            <span class="tag" data-tag="lemon zest">Lemon Zest</span>
+            
+            <span class="tag" data-tag="parsley">Parsley</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="quinoa">Quinoa</span>
+            
+            
+            <span class="text-xs text-faint">+6</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Red Lentil Soup.html"
+   data-type="recipe"
+   data-name="Red Lentil Soup"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="easy|food processor|freezer friendly|great leftovers|quick|red lentil"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2019/01/17/dining/mc-red-lentil-soup/merlin_146234352_d7bc8486-b067-4cff-a4c0-7741f166fb60-videoSixteenByNineJumbo1600.jpg" alt="Red Lentil Soup" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Red Lentil Soup</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 45 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="food processor">Food Processor</span>
+            
+            <span class="tag" data-tag="freezer friendly">Freezer Friendly</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="red lentil">Red Lentil</span>
+            
+            
+            <span class="text-xs text-faint">+3</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Roasted Pepper, Pepperoncini, Peppadew and Mozzarella Pasta.html"
+   data-type="recipe"
+   data-name="Roasted Pepper, Peppadew &amp; Mozzarella Pasta"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="pasta|vegetarian|roasted peppers|mozzarella"
+   class="recipe-card">
+    
+    <div class="p-6">
+        <div class="recipe-card-icon">
+            <span>🍽️</span>
+        </div>
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Roasted Pepper, Peppadew &amp; Mozzarella Pasta</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="pasta">pasta</span>
+            
+            <span class="tag" data-tag="vegetarian">vegetarian</span>
+            
+            <span class="tag" data-tag="roasted peppers">roasted peppers</span>
+            
+            <span class="tag" data-tag="mozzarella">mozzarella</span>
+            
+            
+            <span class="text-xs text-faint">+1</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Rotisserie Chicken and Greens Pasta.html"
+   data-type="recipe"
+   data-name="Rotisserie Chicken and Greens Pasta"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="budget|chicken|easy|kale|penne|quick|rigatoni|spinach|swiss chard|weeknight|ziti"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2023/01/25/multimedia/cr-rotisserie-chicken-and-greens-pasta-lvbp/cr-rotisserie-chicken-and-greens-pasta-lvbp-videoSixteenByNineJumbo1600.jpg" alt="Rotisserie Chicken and Greens Pasta" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Rotisserie Chicken and Greens Pasta</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            <span class="tag" data-tag="chicken">Chicken</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="kale">Kale</span>
+            
+            <span class="tag" data-tag="penne">Penne</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="rigatoni">Rigatoni</span>
+            
+            <span class="tag" data-tag="spinach">Spinach</span>
+            
+            <span class="tag" data-tag="swiss chard">Swiss Chard</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="ziti">Ziti</span>
+            
+            
+            <span class="text-xs text-faint">+8</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Sausage Peppers And Onions.html"
+   data-type="recipe"
+   data-name="Sausage Peppers And Onions"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="sausage peppers and onions"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.jocooks.com/wp-content/uploads/2024/04/sausage-peppers-and-onions-1-11.jpg" alt="Sausage Peppers And Onions" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Sausage Peppers And Onions</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 5</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="sausage peppers and onions">sausage peppers and onions</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Sesame-Honey Tempeh &amp; Quinoa Bowl.html"
+   data-type="recipe"
+   data-name="Sesame-Honey Tempeh &amp; Quinoa Bowl"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.eatingwell.com/thmb/dM2ij9abK5JjY04DswCg74TyyYA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/3924485-6e87472a6f954b60b07f458c45bc2a9d.jpg" alt="Sesame-Honey Tempeh &amp; Quinoa Bowl" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Sesame-Honey Tempeh &amp; Quinoa Bowl</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Shawarma-Spiced Turkey Chili.html"
+   data-type="recipe"
+   data-name="Shawarma-Spiced Turkey Chili"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="ground cumin|smoked paprika|ground turkey|tomato sauce|chickpea|stovetop|easy|quick|weeknight|one pot|great leftovers|red onion|fall|winter|make-ahead|budget"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2026/11/20/multimedia/AS-Shawarma-spiced-turkey-chili-zlhq/AS-Shawarma-spiced-turkey-chili-zlhq-videoSixteenByNineJumbo1600.jpg" alt="Shawarma-Spiced Turkey Chili" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Shawarma-Spiced Turkey Chili</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 0 hours 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 3</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="ground cumin">Ground Cumin</span>
+            
+            <span class="tag" data-tag="smoked paprika">Smoked Paprika</span>
+            
+            <span class="tag" data-tag="ground turkey">Ground Turkey</span>
+            
+            <span class="tag" data-tag="tomato sauce">Tomato Sauce</span>
+            
+            <span class="tag" data-tag="chickpea">Chickpea</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="red onion">Red Onion</span>
+            
+            <span class="tag" data-tag="fall">Fall</span>
+            
+            <span class="tag" data-tag="winter">Winter</span>
+            
+            <span class="tag" data-tag="make-ahead">Make-Ahead</span>
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            
+            <span class="text-xs text-faint">+13</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Sheet Pan Chicken Fajitas with Jalapeño Crema.html"
+   data-type="recipe"
+   data-name="Sheet Pan Chicken Fajitas with Jalapeño Crema"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://rachaelsgoodeats.com/wp-content/uploads/2025/05/sheet-pan-citrus-chicken-fajitas-20.jpg" alt="Sheet Pan Chicken Fajitas with Jalapeño Crema" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Sheet Pan Chicken Fajitas with Jalapeño Crema</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Sheet-Pan Lemon Chicken and Potatoes.html"
+   data-type="recipe"
+   data-name="Sheet-Pan Lemon Chicken and Potatoes"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="main|dinner|sheet-pan dinners|easy|gluten free|nut free|roast|chicken thigh|fingerling potato|feta|lemon|bon appétit|digital_syndication"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://assets.epicurious.com/photos/65b23f417bd71cf44a027b31/16:9/w_6640,h_3735,c_limit/20240109-WEB-0056.jpg" alt="Sheet-Pan Lemon Chicken and Potatoes" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Sheet-Pan Lemon Chicken and Potatoes</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 10 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="main">main</span>
+            
+            <span class="tag" data-tag="dinner">dinner</span>
+            
+            <span class="tag" data-tag="sheet-pan dinners">sheet-pan dinners</span>
+            
+            <span class="tag" data-tag="easy">easy</span>
+            
+            <span class="tag" data-tag="gluten free">gluten free</span>
+            
+            <span class="tag" data-tag="nut free">nut free</span>
+            
+            <span class="tag" data-tag="roast">roast</span>
+            
+            <span class="tag" data-tag="chicken thigh">chicken thigh</span>
+            
+            <span class="tag" data-tag="fingerling potato">fingerling potato</span>
+            
+            <span class="tag" data-tag="feta">feta</span>
+            
+            <span class="tag" data-tag="lemon">lemon</span>
+            
+            <span class="tag" data-tag="bon appétit">bon appétit</span>
+            
+            <span class="tag" data-tag="digital_syndication">digital_syndication</span>
+            
+            
+            <span class="text-xs text-faint">+10</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Sheet-Pan Sausages and Brussels Sprouts With Honey Mustard.html"
+   data-type="recipe"
+   data-name="Sheet-Pan Sausages and Brussels Sprouts With Honey Mustard"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="brussels sprout|easy|fall|honey|potato|sheet-pan|weeknight|winter"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2023/10/10/dining/as-sheetpan-honey-mustard-glazed-sausage-and-brussles/as-sheetpan-honey-mustard-glazed-sausage-and-brussles-videoSixteenByNineJumbo1600-v2.jpg" alt="Sheet-Pan Sausages and Brussels Sprouts With Honey Mustard" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Sheet-Pan Sausages and Brussels Sprouts With Honey Mustard</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="brussels sprout">Brussels Sprout</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="fall">Fall</span>
+            
+            <span class="tag" data-tag="honey">Honey</span>
+            
+            <span class="tag" data-tag="potato">Potato</span>
+            
+            <span class="tag" data-tag="sheet-pan">Sheet-Pan</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="winter">Winter</span>
+            
+            
+            <span class="text-xs text-faint">+5</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Sheet-Pan Scallion Chicken With Bok Choy.html"
+   data-type="recipe"
+   data-name="Sheet-Pan Scallion Chicken With Bok Choy"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="bok choy|broccoli|chicken|chicken thigh|miso|one pot|scallion|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2020/12/06/dining/kc-sheet-pan-mustard-chicken/merlin_179685816_cedf8d24-993c-4cf8-8ebe-2951756ce27e-videoSixteenByNineJumbo1600.jpg" alt="Sheet-Pan Scallion Chicken With Bok Choy" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Sheet-Pan Scallion Chicken With Bok Choy</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 45 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="bok choy">Bok Choy</span>
+            
+            <span class="tag" data-tag="broccoli">Broccoli</span>
+            
+            <span class="tag" data-tag="chicken">Chicken</span>
+            
+            <span class="tag" data-tag="chicken thigh">Chicken Thigh</span>
+            
+            <span class="tag" data-tag="miso">Miso</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="scallion">Scallion</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+5</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Skillet Tortellini With Sausage and Kale.html"
+   data-type="recipe"
+   data-name="Skillet Tortellini With Sausage and Kale"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="italian sausage|tortellini|kale|parmesan|stovetop|easy|one pot|quick|weeknight|skillet"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2026/11/04/multimedia/AS-Skillet-tortellini-with-sausage-and-kale-mpcq/AS-Skillet-tortellini-with-sausage-and-kale-mpcq-videoSixteenByNineJumbo1600-v2.jpg" alt="Skillet Tortellini With Sausage and Kale" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Skillet Tortellini With Sausage and Kale</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 0 hours 20 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="italian sausage">Italian Sausage</span>
+            
+            <span class="tag" data-tag="tortellini">Tortellini</span>
+            
+            <span class="tag" data-tag="kale">Kale</span>
+            
+            <span class="tag" data-tag="parmesan">Parmesan</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="skillet">Skillet</span>
+            
+            
+            <span class="text-xs text-faint">+7</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Slow Cooker Chicken Enchilada Casserole.html"
+   data-type="recipe"
+   data-name="Slow Cooker Chicken Enchilada Casserole"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken enchilada casserole|crock pot|easy slow cooker chicken recipe|slow cooker dinner"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.skinnytaste.com/wp-content/uploads/2023/10/Slow-Cooker-Chicken-Enchiladas-6.jpg" alt="Slow Cooker Chicken Enchilada Casserole" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Slow Cooker Chicken Enchilada Casserole</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 4 hours 45 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken enchilada casserole">chicken enchilada casserole</span>
+            
+            <span class="tag" data-tag="crock pot">crock pot</span>
+            
+            <span class="tag" data-tag="easy slow cooker chicken recipe">easy slow cooker chicken recipe</span>
+            
+            <span class="tag" data-tag="slow cooker dinner">slow cooker dinner</span>
+            
+            
+            <span class="text-xs text-faint">+1</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Slow Cooker Lentil Soup With Sausage and Greens.html"
+   data-type="recipe"
+   data-name="Slow Cooker Lentil Soup With Sausage and Greens"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="fall|freezer friendly|great leftovers|italian sausage|lentil|make-ahead|slow cooker|spring|thanksgiving|winter"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2018/10/29/dining/sd-sausage-lentil/sd-sausage-lentil-videoSixteenByNineJumbo1600.jpg" alt="Slow Cooker Lentil Soup With Sausage and Greens" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Slow Cooker Lentil Soup With Sausage and Greens</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 2 hours</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6 servings</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="fall">Fall</span>
+            
+            <span class="tag" data-tag="freezer friendly">Freezer Friendly</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="italian sausage">Italian Sausage</span>
+            
+            <span class="tag" data-tag="lentil">Lentil</span>
+            
+            <span class="tag" data-tag="make-ahead">Make-Ahead</span>
+            
+            <span class="tag" data-tag="slow cooker">Slow Cooker</span>
+            
+            <span class="tag" data-tag="spring">Spring</span>
+            
+            <span class="tag" data-tag="thanksgiving">Thanksgiving</span>
+            
+            <span class="tag" data-tag="winter">Winter</span>
+            
+            
+            <span class="text-xs text-faint">+7</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Slow Cooker White Chicken Chili.html"
+   data-type="recipe"
+   data-name="Slow Cooker White Chicken Chili"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="canned green chile|chicken thigh|corn|fall|great leftovers|great northern bean|halloween|jalapeño|slow cooker|super bowl|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2019/01/09/dining/sd-white-chicken-chili/sd-white-chicken-chili-videoSixteenByNineJumbo1600.jpg" alt="Slow Cooker White Chicken Chili" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Slow Cooker White Chicken Chili</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 6 hours</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="canned green chile">Canned Green Chile</span>
+            
+            <span class="tag" data-tag="chicken thigh">Chicken Thigh</span>
+            
+            <span class="tag" data-tag="corn">Corn</span>
+            
+            <span class="tag" data-tag="fall">Fall</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="great northern bean">Great Northern Bean</span>
+            
+            <span class="tag" data-tag="halloween">Halloween</span>
+            
+            <span class="tag" data-tag="jalapeño">Jalapeño</span>
+            
+            <span class="tag" data-tag="slow cooker">Slow Cooker</span>
+            
+            <span class="tag" data-tag="super bowl">Super Bowl</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+8</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Smashed Chicken Burgers With Cheddar and Parsley.html"
+   data-type="recipe"
+   data-name="Smashed Chicken Burgers With Cheddar and Parsley"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="cheddar|chicken|parsley|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2021/04/11/dining/yf-chicken-burgers/yf-chicken-burgers-videoSixteenByNineJumbo1600.jpg" alt="Smashed Chicken Burgers With Cheddar and Parsley" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Smashed Chicken Burgers With Cheddar and Parsley</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 20 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="cheddar">Cheddar</span>
+            
+            <span class="tag" data-tag="chicken">Chicken</span>
+            
+            <span class="tag" data-tag="parsley">Parsley</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+1</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Southwestern Chicken and Sweet Potato Skillet.html"
+   data-type="recipe"
+   data-name="Southwestern Chicken and Sweet Potato Skillet"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://hostthetoast.com/wp-content/uploads/2016/01/Southwestern-Chicken-and-Sweet-Potato-Skillet15-225x225.jpg" alt="Southwestern Chicken and Sweet Potato Skillet" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Southwestern Chicken and Sweet Potato Skillet</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 55 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Souvlaki.html"
+   data-type="recipe"
+   data-name="Souvlaki"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chicken|chicken breast|chicken thigh|greek yogurt|oregano|plan-ahead|rosemary"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2023/10/18/multimedia/LH-Souvlaki-kmhz/LH-Souvlaki-kmhz-videoSixteenByNineJumbo1600.jpg" alt="Souvlaki" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Souvlaki</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 3 hours</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chicken">Chicken</span>
+            
+            <span class="tag" data-tag="chicken breast">Chicken Breast</span>
+            
+            <span class="tag" data-tag="chicken thigh">Chicken Thigh</span>
+            
+            <span class="tag" data-tag="greek yogurt">Greek Yogurt</span>
+            
+            <span class="tag" data-tag="oregano">Oregano</span>
+            
+            <span class="tag" data-tag="plan-ahead">Plan-Ahead</span>
+            
+            <span class="tag" data-tag="rosemary">Rosemary</span>
+            
+            
+            <span class="text-xs text-faint">+4</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Spicy and Saucy Cherry Tomato Pasta.html"
+   data-type="recipe"
+   data-name="Spicy and Saucy Cherry Tomato Pasta"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="basil|caper|cherry tomato|garlic|pasta|red pepper flake|tomato paste|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2019/12/04/dining/aw-cherry-tomato-pasta/aw-cherry-tomato-pasta-videoSixteenByNineJumbo1600-v2.jpg" alt="Spicy and Saucy Cherry Tomato Pasta" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Spicy and Saucy Cherry Tomato Pasta</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 25 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="basil">Basil</span>
+            
+            <span class="tag" data-tag="caper">Caper</span>
+            
+            <span class="tag" data-tag="cherry tomato">Cherry Tomato</span>
+            
+            <span class="tag" data-tag="garlic">Garlic</span>
+            
+            <span class="tag" data-tag="pasta">Pasta</span>
+            
+            <span class="tag" data-tag="red pepper flake">Red Pepper Flake</span>
+            
+            <span class="tag" data-tag="tomato paste">Tomato Paste</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+5</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Spicy Turkey Stir-Fry With Crisp Garlic and Ginger.html"
+   data-type="recipe"
+   data-name="Spicy Turkey Stir-Fry With Crisp Garlic and Ginger"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="cilantro|ginger|ground turkey|quick|scallion|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2019/05/15/dining/10apperex/10apperex-videoSixteenByNineJumbo1600-v2.jpg" alt="Spicy Turkey Stir-Fry With Crisp Garlic and Ginger" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Spicy Turkey Stir-Fry With Crisp Garlic and Ginger</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 25 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4 servings</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="cilantro">Cilantro</span>
+            
+            <span class="tag" data-tag="ginger">Ginger</span>
+            
+            <span class="tag" data-tag="ground turkey">Ground Turkey</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="scallion">Scallion</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+3</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Steak Salad With Feta Dressing.html"
+   data-type="recipe"
+   data-name="Steak Salad With Feta Dressing"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="main|dinner|nut free|quick|30 minutes or less|weeknight meals|sear|salad|rib eye steak|feta|romaine|bon appétit|digital_syndication"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://assets.epicurious.com/photos/683538cba7f9c8321fb0a8ed/16:9/w_3685,h_2073,c_limit/steak-salad-feta-dressing_RECIPE_V2_031325_0862_VOG_final.jpg" alt="Steak Salad With Feta Dressing" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Steak Salad With Feta Dressing</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="main">main</span>
+            
+            <span class="tag" data-tag="dinner">dinner</span>
+            
+            <span class="tag" data-tag="nut free">nut free</span>
+            
+            <span class="tag" data-tag="quick">quick</span>
+            
+            <span class="tag" data-tag="30 minutes or less">30 minutes or less</span>
+            
+            <span class="tag" data-tag="weeknight meals">weeknight meals</span>
+            
+            <span class="tag" data-tag="sear">sear</span>
+            
+            <span class="tag" data-tag="salad">salad</span>
+            
+            <span class="tag" data-tag="rib eye steak">rib eye steak</span>
+            
+            <span class="tag" data-tag="feta">feta</span>
+            
+            <span class="tag" data-tag="romaine">romaine</span>
+            
+            <span class="tag" data-tag="bon appétit">bon appétit</span>
+            
+            <span class="tag" data-tag="digital_syndication">digital_syndication</span>
+            
+            
+            <span class="text-xs text-faint">+10</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Stir-Fried Cabbage and Pork in Fish Sauce Butter.html"
+   data-type="recipe"
+   data-name="Stir-Fried Cabbage and Pork in Fish Sauce Butter"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="brown butter|budget|cabbage|easy|fish sauce|ground pork|one pot|quick|stovetop|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2025/03/11/multimedia/KC-Stir-Fried-Cabbage-Pork-zmwf/KC-Stir-Fried-Cabbage-Pork-zmwf-videoSixteenByNineJumbo1600.jpg" alt="Stir-Fried Cabbage and Pork in Fish Sauce Butter" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Stir-Fried Cabbage and Pork in Fish Sauce Butter</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="brown butter">Brown Butter</span>
+            
+            <span class="tag" data-tag="budget">Budget</span>
+            
+            <span class="tag" data-tag="cabbage">Cabbage</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="fish sauce">Fish Sauce</span>
+            
+            <span class="tag" data-tag="ground pork">Ground Pork</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+7</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Stir-Fried Chicken and Bok Choy.html"
+   data-type="recipe"
+   data-name="Stir-Fried Chicken and Bok Choy"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="bok choy|chicken thigh|easy|quick"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2014/03/10/dining/10bokchoy/10bokchoy-superJumbo.jpg" alt="Stir-Fried Chicken and Bok Choy" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Stir-Fried Chicken and Bok Choy</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 2</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="bok choy">Bok Choy</span>
+            
+            <span class="tag" data-tag="chicken thigh">Chicken Thigh</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            
+            <span class="text-xs text-faint">+1</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Sweet &amp; Spicy Sesame Chicken Meatball Bowls.html"
+   data-type="recipe"
+   data-name="Sweet &amp; Spicy Sesame Chicken Meatball Bowls"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="sesame chicken meatball bowls|sesame chicken meatballs"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.ambitiouskitchen.com/wp-content/uploads/2021/09/Sweet-and-Spicy-Sesame-Chicken-Meatball-Bowls-6.jpg" alt="Sweet &amp; Spicy Sesame Chicken Meatball Bowls" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Sweet &amp; Spicy Sesame Chicken Meatball Bowls</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 40 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="sesame chicken meatball bowls">sesame chicken meatball bowls</span>
+            
+            <span class="tag" data-tag="sesame chicken meatballs">sesame chicken meatballs</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Swiss Cheese &#x27;n&#x27; Onion Quiche.html"
+   data-type="recipe"
+   data-name="Swiss Cheese &#x27;n&#x27; Onion Quiche"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.allrecipes.com/thmb/E8lCC8ujVM6wcJXroI-XZInNMo8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/68370-76121c8d284d4316a0e62d37fa69ac58.jpg" alt="Swiss Cheese &#x27;n&#x27; Onion Quiche" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Swiss Cheese &#x27;n&#x27; Onion Quiche</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 5 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 6</span>
+            
+            
+        </p>
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Thai Combination Fried Rice.html"
+   data-type="recipe"
+   data-name="Thai Combination Fried Rice"
+   data-modified="1798401213"
+   data-created="1798401213"
+   
+   class="recipe-card">
+    
+    <div class="p-6">
+        <div class="recipe-card-icon">
+            <span>🍽️</span>
+        </div>
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Thai Combination Fried Rice</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 10 minutes</span>
+            
+            
+            
+        </p>
+        
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/The Best Grilled Chicken.html"
+   data-type="recipe"
+   data-name="The Best Grilled Chicken"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="grilled chicken"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.onceuponachef.com/images/2020/05/best-grilled-chicken-scaled.jpg" alt="The Best Grilled Chicken" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">The Best Grilled Chicken</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="grilled chicken">grilled chicken</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Turkey Burgers.html"
+   data-type="recipe"
+   data-name="Turkey Burgers"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="best turkey burger recipe|grilled turkey burger recipe|ground turkey burger recipe|healthy turkey burger recipe|homemade turkey burger|how to make a turkey burger|juicy turkey burger recipe|simple turkey burger recipe|turkey burger|turkey burger recipe"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://tastesbetterfromscratch.com/wp-content/uploads/2020/07/Turkey-Burgers-1.jpg" alt="Turkey Burgers" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Turkey Burgers</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 20 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="best turkey burger recipe">Best turkey burger recipe</span>
+            
+            <span class="tag" data-tag="grilled turkey burger recipe">Grilled turkey burger recipe</span>
+            
+            <span class="tag" data-tag="ground turkey burger recipe">Ground turkey burger recipe</span>
+            
+            <span class="tag" data-tag="healthy turkey burger recipe">Healthy turkey burger recipe</span>
+            
+            <span class="tag" data-tag="homemade turkey burger">Homemade turkey burger</span>
+            
+            <span class="tag" data-tag="how to make a turkey burger">How to make a turkey burger</span>
+            
+            <span class="tag" data-tag="juicy turkey burger recipe">Juicy turkey burger recipe</span>
+            
+            <span class="tag" data-tag="simple turkey burger recipe">Simple turkey burger recipe</span>
+            
+            <span class="tag" data-tag="turkey burger">turkey burger</span>
+            
+            <span class="tag" data-tag="turkey burger recipe">turkey burger recipe</span>
+            
+            
+            <span class="text-xs text-faint">+7</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Tuscan Farro Soup.html"
+   data-type="recipe"
+   data-name="Tuscan Farro Soup"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="farro|plan-ahead|tomato|weeknight|white bean|great leftovers"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2016/12/19/dining/19COOKING-TUSCANFARROSOUP1/19COOKING-TUSCANFARROSOUP1-videoSixteenByNineJumbo1600.jpg" alt="Tuscan Farro Soup" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Tuscan Farro Soup</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 1 hour 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="farro">Farro</span>
+            
+            <span class="tag" data-tag="plan-ahead">Plan-Ahead</span>
+            
+            <span class="tag" data-tag="tomato">Tomato</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            <span class="tag" data-tag="white bean">White Bean</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            
+            <span class="text-xs text-faint">+3</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Vegetarian Three-Bean Chili.html"
+   data-type="recipe"
+   data-name="Vegetarian Three-Bean Chili"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="chili|american|black bean|pinto bean|kidney bean|canned tomato|main|dinner|lunch|dairy free|gluten free|nut free|vegan|vegetarian|30 minutes or less|make ahead|simmer|web"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://assets.epicurious.com/photos/5a049a81f819553e017bd97f/16:9/w_6784,h_3816,c_limit/google-express-Bean-Chili-110317.jpg" alt="Vegetarian Three-Bean Chili" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Vegetarian Three-Bean Chili</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="chili">chili</span>
+            
+            <span class="tag" data-tag="american">american</span>
+            
+            <span class="tag" data-tag="black bean">black bean</span>
+            
+            <span class="tag" data-tag="pinto bean">pinto bean</span>
+            
+            <span class="tag" data-tag="kidney bean">kidney bean</span>
+            
+            <span class="tag" data-tag="canned tomato">canned tomato</span>
+            
+            <span class="tag" data-tag="main">main</span>
+            
+            <span class="tag" data-tag="dinner">dinner</span>
+            
+            <span class="tag" data-tag="lunch">lunch</span>
+            
+            <span class="tag" data-tag="dairy free">dairy free</span>
+            
+            <span class="tag" data-tag="gluten free">gluten free</span>
+            
+            <span class="tag" data-tag="nut free">nut free</span>
+            
+            <span class="tag" data-tag="vegan">vegan</span>
+            
+            <span class="tag" data-tag="vegetarian">vegetarian</span>
+            
+            <span class="tag" data-tag="30 minutes or less">30 minutes or less</span>
+            
+            <span class="tag" data-tag="make ahead">make ahead</span>
+            
+            <span class="tag" data-tag="simmer">simmer</span>
+            
+            <span class="tag" data-tag="web">web</span>
+            
+            
+            <span class="text-xs text-faint">+15</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/Veggie Burgers.html"
+   data-type="recipe"
+   data-name="Veggie Burgers"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="burger recipe|vegetarian burgers|veggie burgers"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://www.jocooks.com/wp-content/uploads/2024/07/veggie-burgers-1-19.jpg" alt="Veggie Burgers" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">Veggie Burgers</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 30 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="burger recipe">burger recipe</span>
+            
+            <span class="tag" data-tag="vegetarian burgers">vegetarian burgers</span>
+            
+            <span class="tag" data-tag="veggie burgers">veggie burgers</span>
+            
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+        
+        <a href="../recipe/Dinner/White Chicken Chili.html"
+   data-type="recipe"
+   data-name="White Chicken Chili"
+   data-modified="1798401213"
+   data-created="1798401213"
+   data-tags="cannellini bean|chicken|chile|easy|great leftovers|one pot|quick|stovetop|weeknight"
+   class="recipe-card">
+    
+    <div class="h-48 bg-sunk overflow-hidden">
+        <img src="https://static01.nyt.com/images/2023/08/17/multimedia/LH-White-chicken-chili-lctg/LH-White-chicken-chili-lctg-videoSixteenByNineJumbo1600-v2.jpg" alt="White Chicken Chili" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6">
+    
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="recipe-card-title">White Chicken Chili</h2>
+            
+        </div>
+        
+        
+        
+        <p class="recipe-card-facts">
+            
+            <span title="Time"><span aria-hidden="true">⏱️</span><span class="sr-only">Time:</span> 50 minutes</span>
+            
+            
+            <span title="Servings"><span aria-hidden="true">👥</span><span class="sr-only">Servings:</span> 4</span>
+            
+            
+        </p>
+        
+        <div class="recipe-card-tags">
+            
+            <span class="tag" data-tag="cannellini bean">Cannellini Bean</span>
+            
+            <span class="tag" data-tag="chicken">Chicken</span>
+            
+            <span class="tag" data-tag="chile">Chile</span>
+            
+            <span class="tag" data-tag="easy">Easy</span>
+            
+            <span class="tag" data-tag="great leftovers">Great Leftovers</span>
+            
+            <span class="tag" data-tag="one pot">One Pot</span>
+            
+            <span class="tag" data-tag="quick">Quick</span>
+            
+            <span class="tag" data-tag="stovetop">Stovetop</span>
+            
+            <span class="tag" data-tag="weeknight">Weeknight</span>
+            
+            
+            <span class="text-xs text-faint">+6</span>
+            
+        </div>
+        
+    </div>
+</a>
+        
+        
+
+        
+    </div>
+</div>
+
+        </main>
+
+        
+
+        
+        <footer class="mt-12 mb-6 text-center text-sm text-faint print:hidden">
+            Built with
+            <a href="https://cooklang.org/cli/" class="text-accent-text hover:underline" target="_blank" rel="noopener">CookCLI</a>
+            
+            &middot;
+            <a href="https://github.com/robwhitlock666/recipes" class="text-accent-text hover:underline" target="_blank" rel="noopener">View source</a>
+            
+        </footer>
+        
+    </div>
+
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+
+    
+    <script>window.__PREFIX__ = "..";</script>
+    <script src="../static/js/search.js"></script>
+    
+
+    <!-- URL prefix for JavaScript -->
+    <script>
+        window.__PREFIX__ = "..";
+        window.__STATIC_MODE__ = true;
+        window.__STRINGS__ = { close: "Close" };
+        // Bring the visitor back to this page after signing in.
+        document.querySelectorAll('[data-login-link]').forEach((link) => {
+            const prefix = window.__PREFIX__;
+            const path = location.pathname.startsWith(prefix)
+                ? location.pathname.slice(prefix.length)
+                : location.pathname;
+            if (path === '/login') return;
+            link.href = `${prefix}/login?next=${encodeURIComponent((path || '/') + location.search)}`;
+        });
+    </script>
+
+    <!-- Keyboard shortcuts -->
+    <script src="../static/js/keyboard-shortcuts.js"></script>
+    <!-- Expose showShortcutsHelp globally for the help button -->
+    <script>
+        // showShortcutsHelp is defined in keyboard-shortcuts.js
+        // This ensures it's available for the onclick handler
+        if (typeof showShortcutsHelp === 'undefined') {
+            window.showShortcutsHelp = function() {
+                console.warn('Keyboard shortcuts not loaded');
+            };
+        }
+    </script>
+
+    
+<script src="../static/js/recipe-sort.js"></script>
+<script src="../static/js/dropdown.js"></script>
+
+</body>
+</html>

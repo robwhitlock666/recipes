@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lomo Saltado (Tomato Beef Stir-Fry) - Cook</title>
+    <link rel="icon" type="image/x-icon" href="../../static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/apple-touch-icon.png">
+    <link rel="manifest" href="../../static/site.webmanifest">
+    
+    <link href="../../static/css/output.css" rel="stylesheet">
+    <script>
+        // Check for saved theme preference, or check for prefers-color-scheme, or default to light
+        const theme = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        // False for a guest, or a role below shopper, on a server that requires signing in.
+        window.__CAN_EDIT_LISTS__ = true;
+        // `--recipes-only` and nobody signed in: no shopping list or pantry.
+        window.__RECIPES_ONLY__ = false;
+    </script>
+    
+    <style>
+        .viewport {
+            width: 100%;
+            max-width: 72rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search result keyboard selection. --surface-sunk alone is barely
+           visible against --surface in dark mode, so the accent bar carries
+           the signal. */
+        #search-results a.search-selected {
+            background: var(--accent-soft);
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        @media print {
+            /* Token values are reset to light in input.css; this resets the
+               browser's own defaults so unstyled text is dark too. */
+            html.dark, html {
+                color-scheme: light !important;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .viewport {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide navigation and non-essential elements */
+            nav, #search-container, #search-input, #search-results, .print\:hidden, .breadcrumb {
+                display: none !important;
+            }
+
+            /* Hide all navigation links */
+            a[href="../../"] {
+                display: none !important;
+            }
+
+            /* Recipe layout for print: one column */
+            .grid {
+                display: block !important;
+            }
+
+            .md\:col-span-1, .md\:col-span-2 {
+                page-break-inside: avoid;
+                width: 100% !important;
+            }
+
+            /* Square corners on paper */
+            .card, .step-box, .ingredient-row, .recipe-note, .rounded-xl {
+                border-radius: 0 !important;
+            }
+
+            /* Step numbers */
+            .step-number {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Images */
+            img {
+                max-height: 300px !important;
+                max-width: 100% !important;
+                height: auto !important;
+                object-fit: contain !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            /* Recipe sections on same page if possible */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ol, ul {
+                page-break-inside: avoid;
+            }
+
+            /* Compact spacing */
+            .mb-8, .mb-6, .mb-4 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .p-6 {
+                padding: 0.5rem !important;
+            }
+
+            /* Recipe header */
+            h1 {
+                color: #000 !important;
+                font-size: 1.5rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Shopping list print styles */
+            .lg\:w-2\/5, .xl\:w-1\/3 {
+                display: none !important;
+            }
+
+            #shopping-list-results {
+                font-size: 11pt !important;
+                line-height: 1.2 !important;
+            }
+
+            #shopping-list-results input[type="checkbox"] {
+                display: none !important;
+            }
+
+            #shopping-list-results li .flex-1 {
+                width: auto !important;
+                flex: 1 1 0% !important;
+            }
+
+            #shopping-list-results label {
+                cursor: default !important;
+            }
+
+            #shopping-list-results h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #shopping-list-results .space-y-2 > * + *,
+            #shopping-list-results ul > * + * {
+                margin-top: 0 !important;
+            }
+
+            #shopping-list-results li {
+                padding: 0 !important;
+                line-height: 1.3 !important;
+                border-bottom: 1px dotted #ccc;
+            }
+
+            #shopping-list-results .card {
+                margin-bottom: 0.15rem !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            /* Menu print styles */
+            #menu-content {
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+            }
+
+            #menu-content h1 {
+                font-size: 14pt !important;
+                margin-bottom: 0.25rem !important;
+                color: #000 !important;
+            }
+
+            #menu-content .space-y-6 > * + * {
+                margin-top: 0.3rem !important;
+            }
+
+            #menu-content .menu-section {
+                border: 1px solid #ccc !important;
+                border-radius: 0 !important;
+                page-break-inside: avoid;
+            }
+
+            #menu-content .menu-section-header {
+                background: #eee !important;
+                color: #000 !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-header h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+            }
+
+            #menu-content .menu-section-body {
+                padding: 0.25rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-body .space-y-2 > * + *,
+            #menu-content .menu-section-body > * + * {
+                margin-top: 0.05rem !important;
+            }
+
+            #menu-content .menu-section-body h3 {
+                font-size: 10pt !important;
+                margin-top: 0.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            #menu-content .menu-section-body .pl-6 {
+                padding-left: 1rem !important;
+            }
+
+            /* Preserve word spacing in flex lines */
+            #menu-content .menu-section-body .flex {
+                gap: 0.25em !important;
+            }
+
+            #menu-content .ingredient-badge {
+                font-weight: bold !important;
+                color: #000 !important;
+            }
+
+            #menu-content a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-text">
+    <div class="viewport">
+        <nav class="nav-card relative">
+            <div class="px-3 lg:px-6 py-4 relative">
+                <div class="flex items-center justify-between flex-wrap gap-y-3">
+                    <a href="../../index.html" class="order-1 hidden md:flex items-center space-x-2">
+                        <img src="../../static/android-chrome-192x192.png" alt="Cook" class="brand-mark h-8 w-8 rounded-md" width="32" height="32">
+                    </a>
+
+                    <div class="relative z-50 order-2 flex-1 min-w-0 mr-2 md:ml-2 md:mr-4" id="search-container">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <input type="text"
+                               id="search-input"
+                               
+                               placeholder="Search recipes..."
+                               aria-label="Search recipes"
+                               class="search-input">
+                        
+                        <div id="search-results"
+                             class="absolute top-full mt-2 w-full card shadow-[var(--shadow-overlay)] hidden max-h-96 overflow-y-auto"
+                             style="z-index: 9999;">
+                        </div>
+                    </div>
+
+                    <div class="order-3 flex items-center gap-1 lg:gap-2">
+                        
+                        <div class="hidden md:flex items-center gap-1 mr-2 lg:mr-4">
+                            <a href="../../index.html"
+                               class="nav-pill active">
+                                Recipes
+                            </a>
+                            
+                            
+                        </div>
+                        
+                        <!-- Inline buttons on md+ screens -->
+                        
+                        <button onclick="showShortcutsHelp()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="toggleTheme()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Toggle theme">
+                            <svg class="hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <svg class="block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Overflow menu for small screens -->
+                        <div class="relative md:hidden ml-auto" id="more-menu-container">
+                            <button onclick="document.getElementById('more-dropdown').classList.toggle('hidden')" class="icon-btn" aria-label="More options">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                </svg>
+                            </button>
+                            <div id="more-dropdown" class="hidden absolute right-0 mt-2 w-56 card shadow-[var(--shadow-overlay)] z-50 py-1">
+                                
+                                <a href="../../index.html" class="menu-item active">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 3.5h12a2 2 0 0 1 2 2V21H7a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 18a3 3 0 0 1 3-3h12M9 8h5M9 11h5"/>
+                                    </svg>
+                                    <span>Recipes</span>
+                                </a>
+                                
+                                
+                                <div class="border-t border-line my-1"></div>
+                                
+                                
+                                
+                                <button onclick="showShortcutsHelp(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Keyboard Shortcuts</span>
+                                </button>
+                                <button onclick="toggleTheme(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                                    <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                                    <span>Toggle Theme</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","author":{"@type":"Person","name":"Christian Reynoso"},"cookTime":"PT25M","description":"Lomo saltado might be the most well-known and beloved example of Chifa cuisine, a hybrid of Peruvian and Chinese culinary traditions. It’s a quick stir-fry made with marinated beef, juicy tomatoes, sautéed red onion, sweet peppers and potatoes or French fries, all tossed in a chile-and-soy-based sauce. Rice is served alongside to help soak up the bountiful sauce. A fresh, fruity, vibrantly yellow tropical chile called aji amarillo is usually called for, but this recipe calls for aji amarillo paste, which is more widely available. (Serrano chile works here, too.) Lomo saltado often has a subtle smoky flavor from engulfing the steak and sauce with flames in a wok, often with the South American brandy called pisco. This recipe is streamlined for home cooks, but if you’re familiar and comfortable with the technique, you may want to try it out.","image":"https://static01.nyt.com/images/2023/11/08/multimedia/CR-lomo-saltado-zfwg/CR-lomo-saltado-zfwg-videoSixteenByNineJumbo1600.jpg","keywords":"Beef Tenderloin, Bell Pepper, Cast Iron, Chile Paste, Easy, Flank Steak, Lime Juice, Plum Tomato, Quick, Red Onion, Serrano, Skirt Steak, Soy Sauce, Stovetop, Weeknight","name":"Lomo Saltado (Tomato Beef Stir-Fry)","prepTime":"PT15M","recipeCategory":"Dinner, Main Course, Stir-Fry","recipeCuisine":"Chinese, Peruvian","recipeIngredient":["1 pound French fries","2 Roma tomatoes (cut into ½-inch wedges)","2 tablespoons aji amarillo chile paste","2 tablespoon, 2 tablespoons avocado oil","beef tenderloin","1 bell pepper (red, yellow or orange, cut into ½-inch slices)","canola oil","cilantro leaves and tender stems","flank steak","3 large cloves garlic (finely chopped)","grapeseed oil","jasmine rice","1/4 cup lime juice (fresh)","pepper","1/2 medium red onion (cut into ½-inch wedges, about 1 cup)","salt","serrano chile (seeded and finely chopped)","1 1/4 pounds skirt steak","1/4 cup soy sauce"],"recipeInstructions":[{"@type":"HowToStep","text":"Season skirt steak or flank steak or beef tenderloin (cut against the grain into ½-by-2-inch slices) with salt and pepper. (If you have time, spread the steak out on a plate, uncovered, and refrigerate for at least 30 minutes and up to 4 hours.) Cook French fries per package directions, season with salt and pepper and keep warm."},{"@type":"HowToStep","text":"Heat a large skillet (preferably cast-iron) or wok over high, add avocado oil or grapeseed oil or canola oil and when it starts to smoke, sear the beef in three batches, until deeply caramelized, about 1 minute per side. Transfer the seared steak to a large rimmed plate or sheet pan."},{"@type":"HowToStep","text":"Add avocado oil to the hot skillet; add red onion and cook, undisturbed, until golden around the edges, about 1 minute, then stir and sauté until just cooked through but still a bit crisp, 1 - 2 minutes. Transfer to the plate with the steak. Add the remaining avocado oil and cook the bell pepper the same way; transfer to the plate."},{"@type":"HowToStep","text":"Turn the heat down to low and add Roma tomatoes, garlic, soy sauce, lime juice and aji amarillo chile paste or serrano chile. Cook, stirring occasionally, until the tomatoes have softened, about 2 minutes. Return the steak, onion and pepper to the skillet, toss gently to combine and turn off the heat."},{"@type":"HowToStep","text":"To serve, transfer the fries to a rimmed serving platter or individual plates. Top with the stir-fried beef and vegetables and spoon the sauce over. Top with cilantro leaves and tender stems and more black pepper, if desired. Serve with jasmine rice (warm)."}],"recipeYield":"4"}</script>
+<div>
+    <nav class="mb-4 breadcrumb print:hidden">
+        <ol class="flex items-center space-x-2 text-sm text-muted">
+            <li><a href="../../index.html" class="hover:text-text">Recipes</a></li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <a href="../../directory/Dinner.html" class="hover:text-text">Dinner</a>
+                
+            </li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <span class="text-text">Lomo Saltado (Tomato Beef Stir-Fry)</span>
+                
+            </li>
+            
+        </ol>
+    </nav>
+
+    <div class="mb-8">
+        <!-- Recipe image if available -->
+        
+        <div class="mb-6 max-w-4xl mx-auto flex justify-center">
+            <img src="https://static01.nyt.com/images/2023/11/08/multimedia/CR-lomo-saltado-zfwg/CR-lomo-saltado-zfwg-videoSixteenByNineJumbo1600.jpg" alt="Lomo Saltado (Tomato Beef Stir-Fry)" class="rounded-xl shadow-[var(--shadow-card)] max-w-full h-auto max-h-[500px]">
+        </div>
+        
+
+        <!-- Title bar with scale and shopping list button -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 print:flex-row print:items-center">
+            <h1 class="text-display font-bold text-text print:text-2xl">
+                Lomo Saltado (Tomato Beef Stir-Fry)
+            </h1>
+            
+            <div class="flex flex-wrap items-center gap-2 lg:gap-3 print:hidden">
+                
+                <button id="start-cooking-btn" onclick="startCookingMode()" class="btn btn-primary" title="Start Cooking">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="hidden lg:inline">Cook</span>
+                </button>
+                
+                <a href="../../recipe/Dinner/Lomo Saltado (Tomato Beef Stir-Fry).cook" download class="btn" title="Download .cook source">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                    <span class="hidden lg:inline">.cook</span>
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Recipe info section -->
+        <div class="space-y-4">
+            <!-- Tags row -->
+            
+            <div class="flex flex-wrap gap-2">
+                
+                <a href="../../tag/beef%20tenderloin.html" class="tag tag-link">#Beef Tenderloin</a>
+                
+                <a href="../../tag/bell%20pepper.html" class="tag tag-link">#Bell Pepper</a>
+                
+                <a href="../../tag/cast%20iron.html" class="tag tag-link">#Cast Iron</a>
+                
+                <a href="../../tag/chile%20paste.html" class="tag tag-link">#Chile Paste</a>
+                
+                <a href="../../tag/easy.html" class="tag tag-link">#Easy</a>
+                
+                <a href="../../tag/flank%20steak.html" class="tag tag-link">#Flank Steak</a>
+                
+                <a href="../../tag/lime%20juice.html" class="tag tag-link">#Lime Juice</a>
+                
+                <a href="../../tag/plum%20tomato.html" class="tag tag-link">#Plum Tomato</a>
+                
+                <a href="../../tag/quick.html" class="tag tag-link">#Quick</a>
+                
+                <a href="../../tag/red%20onion.html" class="tag tag-link">#Red Onion</a>
+                
+                <a href="../../tag/serrano.html" class="tag tag-link">#Serrano</a>
+                
+                <a href="../../tag/skirt%20steak.html" class="tag tag-link">#Skirt Steak</a>
+                
+                <a href="../../tag/soy%20sauce.html" class="tag tag-link">#Soy Sauce</a>
+                
+                <a href="../../tag/stovetop.html" class="tag tag-link">#Stovetop</a>
+                
+                <a href="../../tag/weeknight.html" class="tag tag-link">#Weeknight</a>
+                
+            </div>
+            
+
+            
+
+            <!-- Description if present -->
+            
+            <div class="recipe-note">
+                <p class="m-0">Lomo saltado might be the most well-known and beloved example of Chifa cuisine, a hybrid of Peruvian and Chinese culinary traditions. It’s a quick stir-fry made with marinated beef, juicy tomatoes, sautéed red onion, sweet peppers and potatoes or French fries, all tossed in a chile-and-soy-based sauce. Rice is served alongside to help soak up the bountiful sauce. A fresh, fruity, vibrantly yellow tropical chile called aji amarillo is usually called for, but this recipe calls for aji amarillo paste, which is more widely available. (Serrano chile works here, too.) Lomo saltado often has a subtle smoky flavor from engulfing the steak and sauce with flames in a wok, often with the South American brandy called pisco. This recipe is streamlined for home cooks, but if you’re familiar and comfortable with the technique, you may want to try it out.</p>
+            </div>
+            
+
+            <!-- Metadata row -->
+            <div id="metadata-container" class="flex flex-wrap gap-3">
+                
+                <span class="metadata-pill metadata-servings">👥 4 servings</span>
+                
+                
+                
+                
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-course">🍽️ Dinner, Main Course, Stir-Fry</span>
+                
+
+                
+                <span class="metadata-pill metadata-prep">⏱️ Prep Time: 15 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cook">🔥 Cook Time: 25 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cuisine">🌍 Chinese, Peruvian</span>
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-author">👤 Christian Reynoso</span>
+                
+
+                
+<span class="metadata-pill metadata-source">📖 <a href="https://cooking.nytimes.com/recipes/1024484-lomo-saltado-tomato-beef-stir-fry" class="text-info hover:underline ml-1" target="_blank" rel="noopener noreferrer">cooking.nytimes.com</a></span>
+
+
+                <!-- Custom metadata -->
+                
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div id="recipe-body" class="grid md:grid-cols-3 gap-8 mb-8">
+        <div class="md:col-span-1">
+            <div class="card p-6">
+                <h2 class="text-title font-bold mb-4 text-accent-text">🥘 Ingredients</h2>
+                
+                <!-- Fallback to original flat list for recipes without sections -->
+                <ul class="ingredient-list space-y-3">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">French fries</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 pound
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">Roma tomatoes</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: cut into ½-inch wedges">(cut into ½-inch wedges)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">aji amarillo chile paste</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 tablespoons
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">avocado oil</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 tablespoon, 2 tablespoons
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">beef tenderloin</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">bell pepper</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: red, yellow or orange, cut into ½-inch slices">(red, yellow or orange, cut into ½-inch slices)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">canola oil</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">cilantro leaves and tender stems</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">flank steak</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">garlic</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: finely chopped">(finely chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3 large cloves
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">grapeseed oil</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">jasmine rice</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">lime juice</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: fresh">(fresh)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/4 cup
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">pepper</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">red onion</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: cut into ½-inch wedges, about 1 cup">(cut into ½-inch wedges, about 1 cup)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/2 medium
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">serrano chile</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: seeded and finely chopped">(seeded and finely chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">skirt steak</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1 1/4 pounds
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">soy sauce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1/4 cup
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+
+                
+                <h2 class="text-title font-bold mt-6 mb-4 text-text">🍳 Cookware</h2>
+                <ul class="cookware-list ingredient-list space-y-2">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">skillet</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">wok</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">sheet pan</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                </ul>
+                
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="card p-6" data-recipe-path="Dinner/Lomo Saltado (Tomato Beef Stir-Fry)">
+                
+                
+                
+                <ol class="step-list space-y-4 ">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Season 
+                                        <span class="ingredient-badge">skirt steak</span>
+                                         or 
+                                        <span class="ingredient-badge">flank steak</span>
+                                         or 
+                                        <span class="ingredient-badge">beef tenderloin</span>
+                                         (cut against the grain into ½-by-2-inch slices) with 
+                                        <span class="ingredient-badge">salt</span>
+                                         and 
+                                        <span class="ingredient-badge">pepper</span>
+                                        . (If you have time, spread the steak out on a plate, uncovered, and refrigerate for at least 
+                                        <span class="timer-badge" data-timer data-timer-key="0-1-11" data-seconds="1800" data-display="30 minutes" data-section="" data-step="1" role="button" tabindex="0">⏱️ 30 minutes</span>
+                                         and up to 
+                                        <span class="timer-badge" data-timer data-timer-key="0-1-13" data-seconds="14400" data-display="4 hours" data-section="" data-step="1" role="button" tabindex="0">⏱️ 4 hours</span>
+                                        .) Cook 
+                                        <span class="ingredient-badge">French fries</span>
+                                         per package directions, season with salt and pepper and keep warm.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            skirt steak: 1 1/4 pounds,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            flank steak,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            beef tenderloin,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            pepper,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            French fries: 1 pound
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Heat a large 
+                                        <span class="cookware-badge">skillet</span>
+                                         (preferably cast-iron) or 
+                                        <span class="cookware-badge">wok</span>
+                                         over high, add 
+                                        <span class="ingredient-badge">avocado oil</span>
+                                         or 
+                                        <span class="ingredient-badge">grapeseed oil</span>
+                                         or 
+                                        <span class="ingredient-badge">canola oil</span>
+                                         and when it starts to smoke, sear the beef in three batches, until deeply caramelized, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-2-11" data-seconds="60" data-display="1 minute" data-section="" data-step="2" role="button" tabindex="0">⏱️ 1 minute</span>
+                                         per side. Transfer the seared steak to a large rimmed plate or 
+                                        <span class="cookware-badge">sheet pan</span>
+                                        .
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            avocado oil: 2 tablespoons,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            grapeseed oil,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            canola oil
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">3</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Add 
+                                        <span class="ingredient-badge">avocado oil</span>
+                                         to the hot skillet; add 
+                                        <span class="ingredient-badge">red onion</span>
+                                         and cook, undisturbed, until golden around the edges, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-3-5" data-seconds="60" data-display="1 minute" data-section="" data-step="3" role="button" tabindex="0">⏱️ 1 minute</span>
+                                        , then stir and sauté until just cooked through but still a bit crisp, 
+                                        <span class="timer-badge">⏱️ 1 - 2 minutes</span>
+                                        . Transfer to the plate with the steak. Add the remaining 
+                                        <span class="ingredient-badge">avocado oil</span>
+                                         and cook the 
+                                        <span class="ingredient-badge">bell pepper</span>
+                                         the same way; transfer to the plate.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            avocado oil: 1 tablespoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            red onion: 1/2 medium <span class="italic text-faint break-words" aria-label="preparation: cut into ½-inch wedges, about 1 cup">(cut into ½-inch wedges, about 1 cup)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            avocado oil: 1 tablespoon,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            bell pepper: 1 <span class="italic text-faint break-words" aria-label="preparation: red, yellow or orange, cut into ½-inch slices">(red, yellow or orange, cut into ½-inch slices)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">4</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Turn the heat down to low and add 
+                                        <span class="ingredient-badge">Roma tomatoes</span>
+                                        , 
+                                        <span class="ingredient-badge">garlic</span>
+                                        , 
+                                        <span class="ingredient-badge">soy sauce</span>
+                                        , 
+                                        <span class="ingredient-badge">lime juice</span>
+                                         and 
+                                        <span class="ingredient-badge">aji amarillo chile paste</span>
+                                         or 
+                                        <span class="ingredient-badge">serrano chile</span>
+                                        . Cook, stirring occasionally, until the tomatoes have softened, about 
+                                        <span class="timer-badge" data-timer data-timer-key="0-4-13" data-seconds="120" data-display="2 minutes" data-section="" data-step="4" role="button" tabindex="0">⏱️ 2 minutes</span>
+                                        . Return the steak, onion and pepper to the skillet, toss gently to combine and turn off the heat.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            Roma tomatoes: 2 <span class="italic text-faint break-words" aria-label="preparation: cut into ½-inch wedges">(cut into ½-inch wedges)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            garlic: 3 large cloves <span class="italic text-faint break-words" aria-label="preparation: finely chopped">(finely chopped)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            soy sauce: 1/4 cup,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            lime juice: 1/4 cup <span class="italic text-faint break-words" aria-label="preparation: fresh">(fresh)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            aji amarillo chile paste: 2 tablespoons,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            serrano chile <span class="italic text-faint break-words" aria-label="preparation: seeded and finely chopped">(seeded and finely chopped)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">5</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        To serve, transfer the fries to a rimmed serving platter or individual plates. Top with the stir-fried beef and vegetables and spoon the sauce over. Top with 
+                                        <span class="ingredient-badge">cilantro leaves and tender stems</span>
+                                         and more black pepper, if desired. Serve with 
+                                        <span class="ingredient-badge">jasmine rice</span>
+                                         (warm).
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            cilantro leaves and tender stems,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            jasmine rice
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="cooking-mode-data" type="application/json">
+{"image":"https://static01.nyt.com/images/2023/11/08/multimedia/CR-lomo-saltado-zfwg/CR-lomo-saltado-zfwg-videoSixteenByNineJumbo1600.jpg","name":"Lomo Saltado (Tomato Beef Stir-Fry)","noteLabel":"Note","optionalLabel":"(optional)","scale":1.0,"sections":[{"ingredients":[{"name":"garlic","note":"finely chopped","optional":false,"quantity":"3","unit":"large cloves"},{"name":"salt","note":null,"optional":false,"quantity":null,"unit":null},{"name":"French fries","note":null,"optional":false,"quantity":"1","unit":"pound"},{"name":"Roma tomatoes","note":"cut into ½-inch wedges","optional":false,"quantity":"2","unit":null},{"name":"aji amarillo chile paste","note":null,"optional":false,"quantity":"2","unit":"tablespoons"},{"name":"avocado oil","note":null,"optional":false,"quantity":"2","unit":"tablespoons"},{"name":"avocado oil","note":null,"optional":false,"quantity":"1","unit":"tablespoon"},{"name":"avocado oil","note":null,"optional":false,"quantity":"1","unit":"tablespoon"},{"name":"beef tenderloin","note":null,"optional":false,"quantity":null,"unit":null},{"name":"bell pepper","note":"red, yellow or orange, cut into ½-inch slices","optional":false,"quantity":"1","unit":null},{"name":"canola oil","note":null,"optional":false,"quantity":null,"unit":null},{"name":"cilantro leaves and tender stems","note":null,"optional":false,"quantity":null,"unit":null},{"name":"flank steak","note":null,"optional":false,"quantity":null,"unit":null},{"name":"grapeseed oil","note":null,"optional":false,"quantity":null,"unit":null},{"name":"jasmine rice","note":null,"optional":false,"quantity":null,"unit":null},{"name":"lime juice","note":"fresh","optional":false,"quantity":"1/4","unit":"cup"},{"name":"pepper","note":null,"optional":false,"quantity":null,"unit":null},{"name":"red onion","note":"cut into ½-inch wedges, about 1 cup","optional":false,"quantity":"1/2","unit":"medium"},{"name":"serrano chile","note":"seeded and finely chopped","optional":false,"quantity":null,"unit":null},{"name":"skirt steak","note":null,"optional":false,"quantity":"1 1/4","unit":"pounds"},{"name":"soy sauce","note":null,"optional":false,"quantity":"1/4","unit":"cup"}],"items":[{"globalNumber":1,"image":null,"ingredients":[{"name":"skirt steak","note":null,"quantity":"1 1/4","unit":"pounds"},{"name":"flank steak","note":null,"quantity":null,"unit":null},{"name":"beef tenderloin","note":null,"quantity":null,"unit":null},{"name":"salt","note":null,"quantity":null,"unit":null},{"name":"pepper","note":null,"quantity":null,"unit":null},{"name":"French fries","note":null,"quantity":"1","unit":"pound"}],"number":1,"type":"step"},{"globalNumber":2,"image":null,"ingredients":[{"name":"avocado oil","note":null,"quantity":"2","unit":"tablespoons"},{"name":"grapeseed oil","note":null,"quantity":null,"unit":null},{"name":"canola oil","note":null,"quantity":null,"unit":null}],"number":2,"type":"step"},{"globalNumber":3,"image":null,"ingredients":[{"name":"avocado oil","note":null,"quantity":"1","unit":"tablespoon"},{"name":"red onion","note":"cut into ½-inch wedges, about 1 cup","quantity":"1/2","unit":"medium"},{"name":"avocado oil","note":null,"quantity":"1","unit":"tablespoon"},{"name":"bell pepper","note":"red, yellow or orange, cut into ½-inch slices","quantity":"1","unit":null}],"number":3,"type":"step"},{"globalNumber":4,"image":null,"ingredients":[{"name":"Roma tomatoes","note":"cut into ½-inch wedges","quantity":"2","unit":null},{"name":"garlic","note":"finely chopped","quantity":"3","unit":"large cloves"},{"name":"soy sauce","note":null,"quantity":"1/4","unit":"cup"},{"name":"lime juice","note":"fresh","quantity":"1/4","unit":"cup"},{"name":"aji amarillo chile paste","note":null,"quantity":"2","unit":"tablespoons"},{"name":"serrano chile","note":"seeded and finely chopped","quantity":null,"unit":null}],"number":4,"type":"step"},{"globalNumber":5,"image":null,"ingredients":[{"name":"cilantro leaves and tender stems","note":null,"quantity":null,"unit":null},{"name":"jasmine rice","note":null,"quantity":null,"unit":null}],"number":5,"type":"step"}],"name":null,"stepOffset":0}]}
+</script>
+
+
+
+        </main>
+
+        
+
+        
+        <footer class="mt-12 mb-6 text-center text-sm text-faint print:hidden">
+            Built with
+            <a href="https://cooklang.org/cli/" class="text-accent-text hover:underline" target="_blank" rel="noopener">CookCLI</a>
+            
+            &middot;
+            <a href="https://github.com/robwhitlock666/recipes" class="text-accent-text hover:underline" target="_blank" rel="noopener">View source</a>
+            
+        </footer>
+        
+    </div>
+
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+
+    
+    <script>window.__PREFIX__ = "../..";</script>
+    <script src="../../static/js/search.js"></script>
+    
+
+    <!-- URL prefix for JavaScript -->
+    <script>
+        window.__PREFIX__ = "../..";
+        window.__STATIC_MODE__ = true;
+        window.__STRINGS__ = { close: "Close" };
+        // Bring the visitor back to this page after signing in.
+        document.querySelectorAll('[data-login-link]').forEach((link) => {
+            const prefix = window.__PREFIX__;
+            const path = location.pathname.startsWith(prefix)
+                ? location.pathname.slice(prefix.length)
+                : location.pathname;
+            if (path === '/login') return;
+            link.href = `${prefix}/login?next=${encodeURIComponent((path || '/') + location.search)}`;
+        });
+    </script>
+
+    <!-- Keyboard shortcuts -->
+    <script src="../../static/js/keyboard-shortcuts.js"></script>
+    <!-- Expose showShortcutsHelp globally for the help button -->
+    <script>
+        // showShortcutsHelp is defined in keyboard-shortcuts.js
+        // This ensures it's available for the onclick handler
+        if (typeof showShortcutsHelp === 'undefined') {
+            window.showShortcutsHelp = function() {
+                console.warn('Keyboard shortcuts not loaded');
+            };
+        }
+    </script>
+
+    
+<link rel="stylesheet" href="../../static/css/cooking-mode.css">
+<script src="../../static/js/cooking-mode.js"></script>
+<script src="../../static/js/timers.js"></script>
+
+</body>
+</html>

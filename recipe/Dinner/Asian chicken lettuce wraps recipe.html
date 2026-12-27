@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asian chicken lettuce wraps recipe - Cook</title>
+    <link rel="icon" type="image/x-icon" href="../../static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/apple-touch-icon.png">
+    <link rel="manifest" href="../../static/site.webmanifest">
+    
+    <link href="../../static/css/output.css" rel="stylesheet">
+    <script>
+        // Check for saved theme preference, or check for prefers-color-scheme, or default to light
+        const theme = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        // False for a guest, or a role below shopper, on a server that requires signing in.
+        window.__CAN_EDIT_LISTS__ = true;
+        // `--recipes-only` and nobody signed in: no shopping list or pantry.
+        window.__RECIPES_ONLY__ = false;
+    </script>
+    
+    <style>
+        .viewport {
+            width: 100%;
+            max-width: 72rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search result keyboard selection. --surface-sunk alone is barely
+           visible against --surface in dark mode, so the accent bar carries
+           the signal. */
+        #search-results a.search-selected {
+            background: var(--accent-soft);
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        @media print {
+            /* Token values are reset to light in input.css; this resets the
+               browser's own defaults so unstyled text is dark too. */
+            html.dark, html {
+                color-scheme: light !important;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .viewport {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide navigation and non-essential elements */
+            nav, #search-container, #search-input, #search-results, .print\:hidden, .breadcrumb {
+                display: none !important;
+            }
+
+            /* Hide all navigation links */
+            a[href="../../"] {
+                display: none !important;
+            }
+
+            /* Recipe layout for print: one column */
+            .grid {
+                display: block !important;
+            }
+
+            .md\:col-span-1, .md\:col-span-2 {
+                page-break-inside: avoid;
+                width: 100% !important;
+            }
+
+            /* Square corners on paper */
+            .card, .step-box, .ingredient-row, .recipe-note, .rounded-xl {
+                border-radius: 0 !important;
+            }
+
+            /* Step numbers */
+            .step-number {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Images */
+            img {
+                max-height: 300px !important;
+                max-width: 100% !important;
+                height: auto !important;
+                object-fit: contain !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            /* Recipe sections on same page if possible */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ol, ul {
+                page-break-inside: avoid;
+            }
+
+            /* Compact spacing */
+            .mb-8, .mb-6, .mb-4 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .p-6 {
+                padding: 0.5rem !important;
+            }
+
+            /* Recipe header */
+            h1 {
+                color: #000 !important;
+                font-size: 1.5rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Shopping list print styles */
+            .lg\:w-2\/5, .xl\:w-1\/3 {
+                display: none !important;
+            }
+
+            #shopping-list-results {
+                font-size: 11pt !important;
+                line-height: 1.2 !important;
+            }
+
+            #shopping-list-results input[type="checkbox"] {
+                display: none !important;
+            }
+
+            #shopping-list-results li .flex-1 {
+                width: auto !important;
+                flex: 1 1 0% !important;
+            }
+
+            #shopping-list-results label {
+                cursor: default !important;
+            }
+
+            #shopping-list-results h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #shopping-list-results .space-y-2 > * + *,
+            #shopping-list-results ul > * + * {
+                margin-top: 0 !important;
+            }
+
+            #shopping-list-results li {
+                padding: 0 !important;
+                line-height: 1.3 !important;
+                border-bottom: 1px dotted #ccc;
+            }
+
+            #shopping-list-results .card {
+                margin-bottom: 0.15rem !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            /* Menu print styles */
+            #menu-content {
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+            }
+
+            #menu-content h1 {
+                font-size: 14pt !important;
+                margin-bottom: 0.25rem !important;
+                color: #000 !important;
+            }
+
+            #menu-content .space-y-6 > * + * {
+                margin-top: 0.3rem !important;
+            }
+
+            #menu-content .menu-section {
+                border: 1px solid #ccc !important;
+                border-radius: 0 !important;
+                page-break-inside: avoid;
+            }
+
+            #menu-content .menu-section-header {
+                background: #eee !important;
+                color: #000 !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-header h2 {
+                font-size: 11pt !important;
+                color: #000 !important;
+            }
+
+            #menu-content .menu-section-body {
+                padding: 0.25rem 0.5rem !important;
+            }
+
+            #menu-content .menu-section-body .space-y-2 > * + *,
+            #menu-content .menu-section-body > * + * {
+                margin-top: 0.05rem !important;
+            }
+
+            #menu-content .menu-section-body h3 {
+                font-size: 10pt !important;
+                margin-top: 0.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            #menu-content .menu-section-body .pl-6 {
+                padding-left: 1rem !important;
+            }
+
+            /* Preserve word spacing in flex lines */
+            #menu-content .menu-section-body .flex {
+                gap: 0.25em !important;
+            }
+
+            #menu-content .ingredient-badge {
+                font-weight: bold !important;
+                color: #000 !important;
+            }
+
+            #menu-content a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-text">
+    <div class="viewport">
+        <nav class="nav-card relative">
+            <div class="px-3 lg:px-6 py-4 relative">
+                <div class="flex items-center justify-between flex-wrap gap-y-3">
+                    <a href="../../index.html" class="order-1 hidden md:flex items-center space-x-2">
+                        <img src="../../static/android-chrome-192x192.png" alt="Cook" class="brand-mark h-8 w-8 rounded-md" width="32" height="32">
+                    </a>
+
+                    <div class="relative z-50 order-2 flex-1 min-w-0 mr-2 md:ml-2 md:mr-4" id="search-container">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <input type="text"
+                               id="search-input"
+                               
+                               placeholder="Search recipes..."
+                               aria-label="Search recipes"
+                               class="search-input">
+                        
+                        <div id="search-results"
+                             class="absolute top-full mt-2 w-full card shadow-[var(--shadow-overlay)] hidden max-h-96 overflow-y-auto"
+                             style="z-index: 9999;">
+                        </div>
+                    </div>
+
+                    <div class="order-3 flex items-center gap-1 lg:gap-2">
+                        
+                        <div class="hidden md:flex items-center gap-1 mr-2 lg:mr-4">
+                            <a href="../../index.html"
+                               class="nav-pill active">
+                                Recipes
+                            </a>
+                            
+                            
+                        </div>
+                        
+                        <!-- Inline buttons on md+ screens -->
+                        
+                        <button onclick="showShortcutsHelp()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="toggleTheme()" class="icon-btn hidden md:inline-flex ml-2 print:hidden" aria-label="Toggle theme">
+                            <svg class="hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <svg class="block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Overflow menu for small screens -->
+                        <div class="relative md:hidden ml-auto" id="more-menu-container">
+                            <button onclick="document.getElementById('more-dropdown').classList.toggle('hidden')" class="icon-btn" aria-label="More options">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                </svg>
+                            </button>
+                            <div id="more-dropdown" class="hidden absolute right-0 mt-2 w-56 card shadow-[var(--shadow-overlay)] z-50 py-1">
+                                
+                                <a href="../../index.html" class="menu-item active">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 3.5h12a2 2 0 0 1 2 2V21H7a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 18a3 3 0 0 1 3-3h12M9 8h5M9 11h5"/>
+                                    </svg>
+                                    <span>Recipes</span>
+                                </a>
+                                
+                                
+                                <div class="border-t border-line my-1"></div>
+                                
+                                
+                                
+                                <button onclick="showShortcutsHelp(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Keyboard Shortcuts</span>
+                                </button>
+                                <button onclick="toggleTheme(); document.getElementById('more-dropdown').classList.add('hidden');" class="menu-item">
+                                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                                    <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                                    <span>Toggle Theme</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","cookTime":"PT15M","description":"Asian chicken lettuce wraps with ground chicken, shrimp, crunchy vegetables, and sauce on the side so every bite stays fresh and crisp.","image":"https://iheartumami.com/wp-content/uploads/2018/12/Keto-Chicken-Lettuce-Wraps-I-Heart-Umami.jpg","keywords":"Asian Chicken Lettuce Wraps","name":"Asian chicken lettuce wraps recipe","prepTime":"PT20M","recipeCategory":"Appetizer, Main Course, Side Dish","recipeCuisine":"American Chinese","recipeIngredient":["3 - 4 tbsp apple juice (or water to thin the sauce)","2 tbsp avocado oil","1-2 heads butterhead lettuce","1 carrot (⅔ cup chopped)","1 celery (⅔ cup chopped)","3 - 4 cloves garlic","3 thin slices ginger (finely chopped)","½ lb. ground chicken","3 tbsp peanut butter","salt","2 tbsp sauce","1 scallion (chopped)","1 shallot (finely chopped)","½ lb. shrimp (peeled and deveined)","3 tbsp toasted almond (or cashew nuts, or peanuts, roughly chopped)","5 - 6 whole canned water chestnuts (drained)","⅛ tsp white pepper"],"recipeInstructions":[{"@type":"HowToStep","text":"Finely chop garlic, shallot, and ginger. Set them aside so they are ready to use."},{"@type":"HowToStep","text":"In a food processor, pulse carrot and celery a few times until they are diced into small cubes. Do not over-process them. We want some crunch in every bite, but the pieces should be small. Transfer them to a plate and set aside."},{"@type":"HowToStep","text":"Drain water chestnuts and roughly chop them. Dice shrimp into small bite-size pieces."},{"@type":"HowToStep","text":"In a small bowl, combine the sauce ingredients, from peanut butter to apple juice. Stir until smooth. The sauce should be creamy but still pourable, not too thick."},{"@type":"HowToStep","text":"Preheat a 12-inch skillet or wok over medium-high heat until it feels warm when you place your palm about 2–3 inches above the surface. Add avocado oil, then sauté the garlic, shallot, and ginger with a pinch of salt until fragrant, about 10 seconds."},{"@type":"HowToStep","text":"Add ground chicken. Season with salt and white pepper. Sauté until the meat is cooked through and broken into small bits, about 3 minutes."},{"@type":"HowToStep","text":"Reduce the heat to medium and keep sautéing until most of the moisture has evaporated, about 2 minutes. The skillet should not look wet or watery, or the filling will taste diluted."},{"@type":"HowToStep","text":"Turn the heat back up to medium-high. Add the carrot and celery with a pinch of salt. Sauté for 1 - 2 minutes, until the vegetables release a little moisture but still keep their crunch."},{"@type":"HowToStep","text":"Add the water chestnuts and shrimp. Keep tossing and scooping for about 1 minute, or until the shrimp just turn opaque."},{"@type":"HowToStep","text":"Add sauce and stir-fry briefly to coat everything, about 10 seconds. Keep the sauce minimal so the filling stays crunchy and does not turn soggy or wet."},{"@type":"HowToStep","text":"Taste and season with more salt and white pepper if needed. Turn off the heat."},{"@type":"HowToStep","text":"Separate butterhead lettuce into individual leaves and arrange them on a large serving plate. Spoon a few tablespoons of the filling into the center of each lettuce cup."},{"@type":"HowToStep","text":"Garnish with scallion and toasted almond. Serve the extra sauce on the side. These lettuce wraps are best served warm or at room temperature."}],"recipeYield":"6"}</script>
+<div>
+    <nav class="mb-4 breadcrumb print:hidden">
+        <ol class="flex items-center space-x-2 text-sm text-muted">
+            <li><a href="../../index.html" class="hover:text-text">Recipes</a></li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <a href="../../directory/Dinner.html" class="hover:text-text">Dinner</a>
+                
+            </li>
+            
+            <li class="flex items-center">
+                <span class="mx-2 text-faint">/</span>
+                
+                    <span class="text-text">Asian chicken lettuce wraps recipe</span>
+                
+            </li>
+            
+        </ol>
+    </nav>
+
+    <div class="mb-8">
+        <!-- Recipe image if available -->
+        
+        <div class="mb-6 max-w-4xl mx-auto flex justify-center">
+            <img src="https://iheartumami.com/wp-content/uploads/2018/12/Keto-Chicken-Lettuce-Wraps-I-Heart-Umami.jpg" alt="Asian chicken lettuce wraps recipe" class="rounded-xl shadow-[var(--shadow-card)] max-w-full h-auto max-h-[500px]">
+        </div>
+        
+
+        <!-- Title bar with scale and shopping list button -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 print:flex-row print:items-center">
+            <h1 class="text-display font-bold text-text print:text-2xl">
+                Asian chicken lettuce wraps recipe
+            </h1>
+            
+            <div class="flex flex-wrap items-center gap-2 lg:gap-3 print:hidden">
+                
+                <button id="start-cooking-btn" onclick="startCookingMode()" class="btn btn-primary" title="Start Cooking">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="hidden lg:inline">Cook</span>
+                </button>
+                
+                <a href="../../recipe/Dinner/Asian chicken lettuce wraps recipe.cook" download class="btn" title="Download .cook source">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                    <span class="hidden lg:inline">.cook</span>
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Recipe info section -->
+        <div class="space-y-4">
+            <!-- Tags row -->
+            
+            <div class="flex flex-wrap gap-2">
+                
+                <a href="../../tag/asian%20chicken%20lettuce%20wraps.html" class="tag tag-link">#Asian Chicken Lettuce Wraps</a>
+                
+            </div>
+            
+
+            
+
+            <!-- Description if present -->
+            
+            <div class="recipe-note">
+                <p class="m-0">Asian chicken lettuce wraps with ground chicken, shrimp, crunchy vegetables, and sauce on the side so every bite stays fresh and crisp.</p>
+            </div>
+            
+
+            <!-- Metadata row -->
+            <div id="metadata-container" class="flex flex-wrap gap-3">
+                
+                <span class="metadata-pill metadata-servings">👥 6 servings</span>
+                
+                
+                
+                
+                
+                
+
+                
+                
+
+                
+                
+
+                
+                <span class="metadata-pill metadata-course">🍽️ Appetizer, Main Course, Side Dish</span>
+                
+
+                
+                <span class="metadata-pill metadata-prep">⏱️ Prep Time: 20 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cook">🔥 Cook Time: 15 minutes</span>
+                
+
+                
+                <span class="metadata-pill metadata-cuisine">🌍 American Chinese</span>
+                
+
+                
+                
+
+                
+                
+
+                
+<span class="metadata-pill metadata-source">📖 <a href="https://iheartumami.com/paleo-chinese-chicken-lettuce-wraps" class="text-info hover:underline ml-1" target="_blank" rel="noopener noreferrer">iheartumami.com</a></span>
+
+
+                <!-- Custom metadata -->
+                
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div id="recipe-body" class="grid md:grid-cols-3 gap-8 mb-8">
+        <div class="md:col-span-1">
+            <div class="card p-6">
+                <h2 class="text-title font-bold mb-4 text-accent-text">🥘 Ingredients</h2>
+                
+                <!-- Display ingredients grouped by section -->
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">PREP</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">apple juice</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: or water to thin the sauce">(or water to thin the sauce)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3 - 4 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">carrot</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: ⅔ cup chopped">(⅔ cup chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">celery</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: ⅔ cup chopped">(⅔ cup chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">garlic</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3 - 4 cloves
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">ginger</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: finely chopped">(finely chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3 thin slices
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">peanut butter</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">shallot</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: finely chopped">(finely chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">shrimp</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: peeled and deveined">(peeled and deveined)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ½ lb.
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">water chestnuts</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: drained">(drained)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            5 - 6 whole canned
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Sauté the aromatics</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">avocado oil</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Brown the chicken</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">ground chicken</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ½ lb.
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">white pepper</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            ⅛ tsp
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Add the vegetables</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Season the filling</h3>
+                
+                <ul class="ingredient-list space-y-3 mb-4">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">salt</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">sauce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            2 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">white pepper</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+                
+                <h3 class="text-title font-semibold mt-4 mb-2 text-accent-text">Serve</h3>
+                
+                <ul class="ingredient-list space-y-3 ">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">butterhead lettuce</span>
+                            
+                            
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1-2 heads
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">scallion</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: chopped">(chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            1
+                            
+                        </span>
+                    </li>
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            
+                            
+                            <span class="font-medium">toasted almond</span>
+                            
+                            
+                            <span class="row-note italic ml-1 break-words" aria-label="preparation: or cashew nuts, or peanuts, roughly chopped">(or cashew nuts, or peanuts, roughly chopped)</span>
+                            
+                            
+                        </div>
+                        <span class="row-value ml-2">
+                            3 tbsp
+                            
+                        </span>
+                    </li>
+                    
+                </ul>
+                
+                
+                
+
+                
+                <h2 class="text-title font-bold mt-6 mb-4 text-text">🍳 Cookware</h2>
+                <ul class="cookware-list ingredient-list space-y-2">
+                    
+                    <li class="ingredient-row">
+                        <div class="flex-1 flex items-center">
+                            <span class="font-medium">12-inch skillet</span>
+                            
+                            
+                        </div>
+                        
+                    </li>
+                    
+                </ul>
+                
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="card p-6" data-recipe-path="Dinner/Asian chicken lettuce wraps recipe">
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">PREP</h2>
+                
+                <ol class="step-list space-y-4 ">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Finely chop 
+                                        <span class="ingredient-badge">garlic</span>
+                                        , 
+                                        <span class="ingredient-badge">shallot</span>
+                                        , and 
+                                        <span class="ingredient-badge">ginger</span>
+                                        . Set them aside so they are ready to use.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            garlic: 3 - 4 cloves,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            shallot: 1 <span class="italic text-faint break-words" aria-label="preparation: finely chopped">(finely chopped)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            ginger: 3 thin slices <span class="italic text-faint break-words" aria-label="preparation: finely chopped">(finely chopped)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In a food processor, pulse 
+                                        <span class="ingredient-badge">carrot</span>
+                                         and 
+                                        <span class="ingredient-badge">celery</span>
+                                         a few times until they are diced into small cubes. Do not over-process them. We want some crunch in every bite, but the pieces should be small. Transfer them to a plate and set aside.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            carrot: 1 <span class="italic text-faint break-words" aria-label="preparation: ⅔ cup chopped">(⅔ cup chopped)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            celery: 1 <span class="italic text-faint break-words" aria-label="preparation: ⅔ cup chopped">(⅔ cup chopped)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">3</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Drain 
+                                        <span class="ingredient-badge">water chestnuts</span>
+                                         and roughly chop them. Dice 
+                                        <span class="ingredient-badge">shrimp</span>
+                                         into small bite-size pieces.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            water chestnuts: 5 - 6 whole canned <span class="italic text-faint break-words" aria-label="preparation: drained">(drained)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            shrimp: ½ lb. <span class="italic text-faint break-words" aria-label="preparation: peeled and deveined">(peeled and deveined)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">4</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        In a small bowl, combine the sauce ingredients, from 
+                                        <span class="ingredient-badge">peanut butter</span>
+                                         to 
+                                        <span class="ingredient-badge">apple juice</span>
+                                        . Stir until smooth. The sauce should be creamy but still pourable, not too thick.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            peanut butter: 3 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            apple juice: 3 - 4 tbsp <span class="italic text-faint break-words" aria-label="preparation: or water to thin the sauce">(or water to thin the sauce)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Sauté the aromatics</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Preheat a 
+                                        <span class="cookware-badge">12-inch skillet</span>
+                                         or wok over medium-high heat until it feels warm when you place your palm about 2–3 inches above the surface. Add 
+                                        <span class="ingredient-badge">avocado oil</span>
+                                        , then sauté the garlic, shallot, and ginger with a pinch of 
+                                        <span class="ingredient-badge">salt</span>
+                                         until fragrant, about 
+                                        <span class="timer-badge" data-timer data-timer-key="1-1-7" data-seconds="10" data-display="10 seconds" data-section="Sauté the aromatics" data-step="1" role="button" tabindex="0">⏱️ 10 seconds</span>
+                                        .
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            avocado oil: 2 tbsp,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Brown the chicken</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Add 
+                                        <span class="ingredient-badge">ground chicken</span>
+                                        . Season with 
+                                        <span class="ingredient-badge">salt</span>
+                                         and 
+                                        <span class="ingredient-badge">white pepper</span>
+                                        . Sauté until the meat is cooked through and broken into small bits, about 
+                                        <span class="timer-badge" data-timer data-timer-key="2-1-7" data-seconds="180" data-display="3 minutes" data-section="Brown the chicken" data-step="1" role="button" tabindex="0">⏱️ 3 minutes</span>
+                                        .
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            ground chicken: ½ lb.,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            white pepper: ⅛ tsp
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Reduce the heat to medium and keep sautéing until most of the moisture has evaporated, about 
+                                        <span class="timer-badge" data-timer data-timer-key="2-2-1" data-seconds="120" data-display="2 minutes" data-section="Brown the chicken" data-step="2" role="button" tabindex="0">⏱️ 2 minutes</span>
+                                        . The skillet should not look wet or watery, or the filling will taste diluted.
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Add the vegetables</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Turn the heat back up to medium-high. Add the carrot and celery with a pinch of 
+                                        <span class="ingredient-badge">salt</span>
+                                        . Sauté for 
+                                        <span class="timer-badge">⏱️ 1 - 2 minutes</span>
+                                        , until the vegetables release a little moisture but still keep their crunch.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Add the shrimp and water chestnuts</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Add the water chestnuts and shrimp. Keep tossing and scooping for about 
+                                        <span class="timer-badge" data-timer data-timer-key="4-1-1" data-seconds="60" data-display="1 minute" data-section="Add the shrimp and water chestnuts" data-step="1" role="button" tabindex="0">⏱️ 1 minute</span>
+                                        , or until the shrimp just turn opaque.
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Season the filling</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Add 
+                                        <span class="ingredient-badge">sauce</span>
+                                         and stir-fry briefly to coat everything, about 
+                                        <span class="timer-badge" data-timer data-timer-key="5-1-3" data-seconds="10" data-display="10 seconds" data-section="Season the filling" data-step="1" role="button" tabindex="0">⏱️ 10 seconds</span>
+                                        . Keep the sauce minimal so the filling stays crunchy and does not turn soggy or wet.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            sauce: 2 tbsp
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Taste and season with more 
+                                        <span class="ingredient-badge">salt</span>
+                                         and 
+                                        <span class="ingredient-badge">white pepper</span>
+                                         if needed. Turn off the heat.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            salt,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            white pepper
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+                
+                <h2 class="text-title font-semibold mt-6 mb-4 text-accent-text border-b border-line pb-2">Serve</h2>
+                
+                <ol class="step-list space-y-4 mt-4">
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">1</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Separate 
+                                        <span class="ingredient-badge">butterhead lettuce</span>
+                                         into individual leaves and arrange them on a large serving plate. Spoon a few tablespoons of the filling into the center of each lettuce cup.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            butterhead lettuce: 1-2 heads
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    <li class="step-box">
+                        <div class="flex flex-col gap-4">
+                            
+                            
+                            <div class="flex gap-4">
+                                <div class="step-number">2</div>
+                                <div class="flex-1">
+                                    <div class="step-body mb-2">
+                                        
+                                        Garnish with 
+                                        <span class="ingredient-badge">scallion</span>
+                                         and 
+                                        <span class="ingredient-badge">toasted almond</span>
+                                        . Serve the extra sauce on the side. These lettuce wraps are best served warm or at room temperature.
+                                    </div>
+                                    
+                                    <div class="step-refs">
+                                        
+                                        <span class="inline-block mr-3">
+                                            scallion: 1 <span class="italic text-faint break-words" aria-label="preparation: chopped">(chopped)</span>,
+                                        </span>
+                                        
+                                        <span class="inline-block mr-3">
+                                            toasted almond: 3 tbsp <span class="italic text-faint break-words" aria-label="preparation: or cashew nuts, or peanuts, roughly chopped">(or cashew nuts, or peanuts, roughly chopped)</span>
+                                        </span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                    
+                </ol>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="cooking-mode-data" type="application/json">
+{"image":"https://iheartumami.com/wp-content/uploads/2018/12/Keto-Chicken-Lettuce-Wraps-I-Heart-Umami.jpg","name":"Asian chicken lettuce wraps recipe","noteLabel":"Note","optionalLabel":"(optional)","scale":1.0,"sections":[{"ingredients":[{"name":"garlic","note":null,"optional":false,"quantity":"3 - 4","unit":"cloves"},{"name":"apple juice","note":"or water to thin the sauce","optional":false,"quantity":"3 - 4","unit":"tbsp"},{"name":"carrot","note":"⅔ cup chopped","optional":false,"quantity":"1","unit":null},{"name":"celery","note":"⅔ cup chopped","optional":false,"quantity":"1","unit":null},{"name":"ginger","note":"finely chopped","optional":false,"quantity":"3","unit":"thin slices"},{"name":"peanut butter","note":null,"optional":false,"quantity":"3","unit":"tbsp"},{"name":"shallot","note":"finely chopped","optional":false,"quantity":"1","unit":null},{"name":"shrimp","note":"peeled and deveined","optional":false,"quantity":"½ lb.","unit":null},{"name":"water chestnuts","note":"drained","optional":false,"quantity":"5 - 6","unit":"whole canned"}],"items":[{"globalNumber":1,"image":null,"ingredients":[{"name":"garlic","note":null,"quantity":"3 - 4","unit":"cloves"},{"name":"shallot","note":"finely chopped","quantity":"1","unit":null},{"name":"ginger","note":"finely chopped","quantity":"3","unit":"thin slices"}],"number":1,"type":"step"},{"globalNumber":2,"image":null,"ingredients":[{"name":"carrot","note":"⅔ cup chopped","quantity":"1","unit":null},{"name":"celery","note":"⅔ cup chopped","quantity":"1","unit":null}],"number":2,"type":"step"},{"globalNumber":3,"image":null,"ingredients":[{"name":"water chestnuts","note":"drained","quantity":"5 - 6","unit":"whole canned"},{"name":"shrimp","note":"peeled and deveined","quantity":"½ lb.","unit":null}],"number":3,"type":"step"},{"globalNumber":4,"image":null,"ingredients":[{"name":"peanut butter","note":null,"quantity":"3","unit":"tbsp"},{"name":"apple juice","note":"or water to thin the sauce","quantity":"3 - 4","unit":"tbsp"}],"number":4,"type":"step"}],"name":"PREP","stepOffset":0},{"ingredients":[{"name":"salt","note":null,"optional":false,"quantity":null,"unit":null},{"name":"avocado oil","note":null,"optional":false,"quantity":"2","unit":"tbsp"}],"items":[{"globalNumber":5,"image":null,"ingredients":[{"name":"avocado oil","note":null,"quantity":"2","unit":"tbsp"},{"name":"salt","note":null,"quantity":null,"unit":null}],"number":1,"type":"step"}],"name":"Sauté the aromatics","stepOffset":4},{"ingredients":[{"name":"salt","note":null,"optional":false,"quantity":null,"unit":null},{"name":"ground chicken","note":null,"optional":false,"quantity":"½ lb.","unit":null},{"name":"white pepper","note":null,"optional":false,"quantity":"⅛ tsp","unit":null}],"items":[{"globalNumber":6,"image":null,"ingredients":[{"name":"ground chicken","note":null,"quantity":"½ lb.","unit":null},{"name":"salt","note":null,"quantity":null,"unit":null},{"name":"white pepper","note":null,"quantity":"⅛ tsp","unit":null}],"number":1,"type":"step"},{"globalNumber":7,"image":null,"ingredients":[],"number":2,"type":"step"}],"name":"Brown the chicken","stepOffset":5},{"ingredients":[{"name":"salt","note":null,"optional":false,"quantity":null,"unit":null}],"items":[{"globalNumber":8,"image":null,"ingredients":[{"name":"salt","note":null,"quantity":null,"unit":null}],"number":1,"type":"step"}],"name":"Add the vegetables","stepOffset":7},{"ingredients":[],"items":[{"globalNumber":9,"image":null,"ingredients":[],"number":1,"type":"step"}],"name":"Add the shrimp and water chestnuts","stepOffset":8},{"ingredients":[{"name":"salt","note":null,"optional":false,"quantity":null,"unit":null},{"name":"sauce","note":null,"optional":false,"quantity":"2","unit":"tbsp"},{"name":"white pepper","note":null,"optional":false,"quantity":null,"unit":null}],"items":[{"globalNumber":10,"image":null,"ingredients":[{"name":"sauce","note":null,"quantity":"2","unit":"tbsp"}],"number":1,"type":"step"},{"globalNumber":11,"image":null,"ingredients":[{"name":"salt","note":null,"quantity":null,"unit":null},{"name":"white pepper","note":null,"quantity":null,"unit":null}],"number":2,"type":"step"}],"name":"Season the filling","stepOffset":9},{"ingredients":[{"name":"butterhead lettuce","note":null,"optional":false,"quantity":"1-2 heads","unit":null},{"name":"scallion","note":"chopped","optional":false,"quantity":"1","unit":null},{"name":"toasted almond","note":"or cashew nuts, or peanuts, roughly chopped","optional":false,"quantity":"3","unit":"tbsp"}],"items":[{"globalNumber":12,"image":null,"ingredients":[{"name":"butterhead lettuce","note":null,"quantity":"1-2 heads","unit":null}],"number":1,"type":"step"},{"globalNumber":13,"image":null,"ingredients":[{"name":"scallion","note":"chopped","quantity":"1","unit":null},{"name":"toasted almond","note":"or cashew nuts, or peanuts, roughly chopped","quantity":"3","unit":"tbsp"}],"number":2,"type":"step"}],"name":"Serve","stepOffset":11}]}
+</script>
+
+
+
+        </main>
+
+        
+
+        
+        <footer class="mt-12 mb-6 text-center text-sm text-faint print:hidden">
+            Built with
+            <a href="https://cooklang.org/cli/" class="text-accent-text hover:underline" target="_blank" rel="noopener">CookCLI</a>
+            
+            &middot;
+            <a href="https://github.com/robwhitlock666/recipes" class="text-accent-text hover:underline" target="_blank" rel="noopener">View source</a>
+            
+        </footer>
+        
+    </div>
+
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+
+    
+    <script>window.__PREFIX__ = "../..";</script>
+    <script src="../../static/js/search.js"></script>
+    
+
+    <!-- URL prefix for JavaScript -->
+    <script>
+        window.__PREFIX__ = "../..";
+        window.__STATIC_MODE__ = true;
+        window.__STRINGS__ = { close: "Close" };
+        // Bring the visitor back to this page after signing in.
+        document.querySelectorAll('[data-login-link]').forEach((link) => {
+            const prefix = window.__PREFIX__;
+            const path = location.pathname.startsWith(prefix)
+                ? location.pathname.slice(prefix.length)
+                : location.pathname;
+            if (path === '/login') return;
+            link.href = `${prefix}/login?next=${encodeURIComponent((path || '/') + location.search)}`;
+        });
+    </script>
+
+    <!-- Keyboard shortcuts -->
+    <script src="../../static/js/keyboard-shortcuts.js"></script>
+    <!-- Expose showShortcutsHelp globally for the help button -->
+    <script>
+        // showShortcutsHelp is defined in keyboard-shortcuts.js
+        // This ensures it's available for the onclick handler
+        if (typeof showShortcutsHelp === 'undefined') {
+            window.showShortcutsHelp = function() {
+                console.warn('Keyboard shortcuts not loaded');
+            };
+        }
+    </script>
+
+    
+<link rel="stylesheet" href="../../static/css/cooking-mode.css">
+<script src="../../static/js/cooking-mode.js"></script>
+<script src="../../static/js/timers.js"></script>
+
+</body>
+</html>
