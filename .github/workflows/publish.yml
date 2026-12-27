@@ -34,13 +34,20 @@ jobs:
       - name: Build recipe website
         run: cook build web --base-url /recipes/ --repo-url "https://github.com/${{ github.repository }}"
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      - name: Verify generated pages
+        run: |
+          echo "Checking Cooklang output..."
+          ls -la _site
+          ls -la _site/directory
+          test -f _site/index.html
+          test -f _site/directory/Dinner.html
+            - name: Configure Pages
+              uses: actions/configure-pages@v5
 
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./_site
+            - name: Upload website
+              uses: actions/upload-pages-artifact@v3
+              with:
+                path: ./_site
 
       - name: Deploy website
         id: deployment
