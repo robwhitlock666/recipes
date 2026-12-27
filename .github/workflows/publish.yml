@@ -41,8 +41,9 @@ jobs:
           ls -la _site/directory
           test -f _site/index.html
           test -f _site/directory/Dinner.html
-            - name: Configure Pages
-              uses: actions/configure-pages@v5
+      
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
